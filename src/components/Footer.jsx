@@ -39,7 +39,7 @@ export default function Footer({ onOpenInquiry }) {
             {PERSONAL_INFO.fullName}
           </h4>
           <span className="text-meta block mt-1">
-            BS CS (National Uni, PK) • Saylor SWE ’26 • AI, Cloud &amp; Freelance Engineer
+            BS CS (Islamabad) • Saylor SWE (86.3%) • MERN, AI &amp; AWS Cloud
           </span>
         </div>
 

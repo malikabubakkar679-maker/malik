@@ -2,9 +2,10 @@
  * @license
  * SPDX-License-Identifier: Apache-2.0
  *
- * Flagship Editorial Hero Section — Bold Enlarged Scale + GSAP Parallax + Zero Clipping
- * Desktop (>=768px): Centered 12-col composition inside max-w-7xl
- * Mobile (<768px): Prominent enlarged portrait halo + crisp editorial typography
+ * Clean Classic Editorial Hero Section
+ * - Uncluttered typography & clean portrait (no rings/border circles)
+ * - Interactive mouse-reactive AI Neural Wave Canvas background
+ * - Unified Warm Ivory + Champagne Bronze theme
  */
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -45,58 +46,40 @@ const MailIcon = ({ className = 'w-5 h-5' }) => (
   </svg>
 );
 
-const DottedGrid = ({ className = 'w-24 h-16', patternId = 'dot-pattern' }) => (
-  <svg className={className} viewBox="0 0 112 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <pattern id={patternId} x="0" y="0" width="16" height="15" patternUnits="userSpaceOnUse">
-      <circle cx="3" cy="3" r="1.7" fill="#D6A13D" fillOpacity="0.52" />
-    </pattern>
-    <rect width="112" height="68" fill={`url(#${patternId})`} />
-  </svg>
-);
-
 const NAV_LINKS = [
   { label: 'About', href: '#about' },
   { label: 'Work', href: '#projects' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Credentials', href: '#certifications' },
-  { label: 'Clients', href: '#testimonials' },
+  { label: 'Services', href: '#services' },
+  { label: 'Education', href: '#certifications' },
+  { label: 'Hackathons', href: '#hackathons' },
   { label: 'Connect', href: '#connect' },
 ];
 
 const SOCIAL_LINKS = [
-  { name: 'GitHub', href: 'https://github.com/malikabubakkar523', icon: GithubIcon, waveClass: 'anim-wave-1' },
-  { name: 'LinkedIn', href: 'https://linkedin.com/in/malikabubakkar', icon: LinkedinIcon, waveClass: 'anim-wave-2' },
-  { name: 'Projects', href: '#projects', icon: GlobeIcon, waveClass: 'anim-wave-3' },
-  { name: 'Email', href: 'mailto:malikabubakkar523@gmail.com', icon: MailIcon, waveClass: 'anim-wave-4' },
+  { name: 'GitHub', href: 'https://github.com/malikabubakkar523', icon: GithubIcon },
+  { name: 'LinkedIn', href: 'https://linkedin.com/in/malikabubakkar', icon: LinkedinIcon },
+  { name: 'Projects', href: '#projects', icon: GlobeIcon },
+  { name: 'Email', href: 'mailto:malikabubakkar523@gmail.com', icon: MailIcon },
 ];
 
 const ROTATING_ROLES = [
   { prefix: 'I build', role: 'AI & Web Systems' },
   { prefix: 'I am a', role: 'Software Engineer' },
-  { prefix: 'I architect', role: 'Cloud Solutions' },
-  { prefix: 'I am a', role: 'Freelance Developer' },
+  { prefix: 'I craft', role: 'MERN & Cloud Apps' },
+  { prefix: 'I am a', role: 'Problem Solver' },
 ];
 
-const GOLD_SPARKLES = [
-  { top: '18%', left: '22%', size: 8, delay: '0s' },
-  { top: '26%', right: '19%', size: 10, delay: '1.2s' },
-  { bottom: '28%', left: '14%', size: 7, delay: '0.6s' },
-  { bottom: '22%', right: '26%', size: 9, delay: '1.9s' },
-  { top: '62%', left: '34%', size: 6, delay: '2.4s' },
-];
-
-export default function Hero({ isIntroReady, onOpenInquiry }) {
+export default function Hero({ onOpenInquiry }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [roleIndex, setRoleIndex] = useState(0);
   const [currentText, setCurrentText] = useState('AI & Web Systems');
   const [isDeleting, setIsDeleting] = useState(false);
 
   const heroRef = useRef(null);
-  const watermarkRef = useRef(null);
+  const waveCanvasRef = useRef(null);
   const portraitWrapRef = useRef(null);
-  const outerRingRef = useRef(null);
-  const auraRef = useRef(null);
 
+  // Clean typewriter effect
   useEffect(() => {
     const targetTitle = ROTATING_ROLES[roleIndex].role;
     let timer;
@@ -123,6 +106,141 @@ export default function Hero({ isIntroReady, onOpenInquiry }) {
     return () => clearTimeout(timer);
   }, [currentText, isDeleting, roleIndex]);
 
+  // Interactive Mouse-Reactive AI Neural Wave Canvas
+  useEffect(() => {
+    const canvas = waveCanvasRef.current;
+    const section = heroRef.current;
+    if (!canvas || !section) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let animId;
+    let w = (canvas.width = section.clientWidth || window.innerWidth);
+    let h = (canvas.height = section.clientHeight || window.innerHeight);
+
+    const mouse = {
+      x: w * 0.5,
+      y: h * 0.5,
+      targetX: w * 0.5,
+      targetY: h * 0.5,
+      active: false,
+    };
+
+    const handleResize = () => {
+      if (!section) return;
+      w = canvas.width = section.clientWidth || window.innerWidth;
+      h = canvas.height = section.clientHeight || window.innerHeight;
+    };
+
+    const handleMouseMove = (e) => {
+      const rect = section.getBoundingClientRect();
+      mouse.targetX = e.clientX - rect.left;
+      mouse.targetY = e.clientY - rect.top;
+      mouse.active = true;
+    };
+
+    const handleTouchMove = (e) => {
+      if (!e.touches[0]) return;
+      const rect = section.getBoundingClientRect();
+      mouse.targetX = e.touches[0].clientX - rect.left;
+      mouse.targetY = e.touches[0].clientY - rect.top;
+      mouse.active = true;
+    };
+
+    const handleMouseLeave = () => {
+      mouse.active = false;
+    };
+
+    window.addEventListener('resize', handleResize);
+    section.addEventListener('mousemove', handleMouseMove, { passive: true });
+    section.addEventListener('touchmove', handleTouchMove, { passive: true });
+    section.addEventListener('mouseleave', handleMouseLeave);
+
+    const waveConfigs = [
+      { baseY: 0.42, amp: 24, freq: 0.0032, speed: 0.015, color: 'rgba(168, 121, 56, 0.22)', width: 1.4 },
+      { baseY: 0.48, amp: 32, freq: 0.0026, speed: 0.011, color: 'rgba(214, 161, 61, 0.26)', width: 1.6 },
+      { baseY: 0.54, amp: 22, freq: 0.0040, speed: 0.018, color: 'rgba(22, 24, 29, 0.09)', width: 1.1 },
+      { baseY: 0.60, amp: 28, freq: 0.0029, speed: 0.013, color: 'rgba(182, 134, 59, 0.18)', width: 1.3 },
+      { baseY: 0.68, amp: 18, freq: 0.0045, speed: 0.016, color: 'rgba(168, 121, 56, 0.14)', width: 1.0 },
+    ];
+
+    let phase = 0;
+
+    const draw = () => {
+      ctx.clearRect(0, 0, w, h);
+      if (!prefersReduced) phase += 1;
+
+      mouse.x += (mouse.targetX - mouse.x) * 0.07;
+      mouse.y += (mouse.targetY - mouse.y) * 0.07;
+
+      const influenceRadius = Math.min(280, w * 0.35);
+
+      waveConfigs.forEach((wc, wi) => {
+        ctx.beginPath();
+        ctx.lineWidth = wc.width;
+        ctx.strokeStyle = wc.color;
+
+        const basePy = h * wc.baseY;
+        const stepX = w < 640 ? 18 : 14;
+
+        for (let x = 0; x <= w; x += stepX) {
+          const sine1 = Math.sin(x * wc.freq + phase * wc.speed + wi * 1.1) * wc.amp;
+          const sine2 = Math.cos(x * wc.freq * 0.65 - phase * wc.speed * 0.8 + wi) * (wc.amp * 0.45);
+
+          // Mouse-reactive vertical displacement & gentle wave ripple
+          const dx = x - mouse.x;
+          const dy = basePy - mouse.y;
+          const dist = Math.hypot(dx, dy);
+          let cursorPull = 0;
+          if (dist < influenceRadius) {
+            const norm = 1 - dist / influenceRadius;
+            const sign = mouse.y > basePy ? -1 : 1;
+            cursorPull = sign * Math.pow(norm, 2) * (mouse.active ? 44 : 18);
+          }
+
+          const y = basePy + sine1 + sine2 + cursorPull;
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Subtle glowing node riding along the hero wave
+        if (wi === 1 || wi === 3) {
+          const nodeX = ((phase * (wi === 1 ? 1.8 : 1.3) + wi * 320) % (w + 80)) - 40;
+          const nDist = Math.hypot(nodeX - mouse.x, basePy - mouse.y);
+          const nPull = nDist < influenceRadius ? Math.pow(1 - nDist / influenceRadius, 2) * (mouse.y > basePy ? -40 : 40) : 0;
+          const nodeY =
+            basePy +
+            Math.sin(nodeX * wc.freq + phase * wc.speed + wi * 1.1) * wc.amp +
+            Math.cos(nodeX * wc.freq * 0.65 - phase * wc.speed * 0.8 + wi) * (wc.amp * 0.45) +
+            nPull;
+
+          ctx.fillStyle = 'rgba(168, 121, 56, 0.55)';
+          ctx.beginPath();
+          ctx.arc(nodeX, nodeY, 2.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      if (!prefersReduced) {
+        animId = requestAnimationFrame(draw);
+      }
+    };
+
+    draw();
+
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      section.removeEventListener('mousemove', handleMouseMove);
+      section.removeEventListener('touchmove', handleTouchMove);
+      section.removeEventListener('mouseleave', handleMouseLeave);
+      if (animId) cancelAnimationFrame(animId);
+    };
+  }, []);
+
+  // Crisp Entrance & Subtle Parallax
   useEffect(() => {
     const section = heroRef.current;
     if (!section) return;
@@ -131,16 +249,15 @@ export default function Hero({ isIntroReady, onOpenInquiry }) {
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      // Deterministic one-time entrance (never traps elements at opacity 0 across state transitions)
       gsap.fromTo(
         '.hero-stagger-in',
-        { y: 20, opacity: 0.05 },
+        { y: 18, opacity: 0.08 },
         {
           y: 0,
           opacity: 1,
           duration: 0.72,
-          stagger: 0.055,
-          delay: 0.1,
+          stagger: 0.06,
+          delay: 0.08,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
         }
@@ -148,77 +265,21 @@ export default function Hero({ isIntroReady, onOpenInquiry }) {
 
       gsap.fromTo(
         '.hero-portrait-reveal',
-        { y: 26, opacity: 0.05, scale: 0.97 },
+        { y: 24, opacity: 0.08, scale: 0.98 },
         {
           y: 0,
           opacity: 1,
           scale: 1,
           duration: 0.85,
-          delay: 0.12,
+          delay: 0.1,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
         }
       );
 
-      gsap.to('.hero-orbit-dashed', {
-        rotation: 360,
-        duration: 46,
-        repeat: -1,
-        ease: 'none',
-      });
-
-      gsap.to('.hero-orbit-reverse', {
-        rotation: -360,
-        duration: 62,
-        repeat: -1,
-        ease: 'none',
-      });
-
-      if (watermarkRef.current) {
-        gsap.to(watermarkRef.current, {
-          xPercent: -14,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 0.75,
-          },
-        });
-      }
-
       if (portraitWrapRef.current) {
         gsap.to(portraitWrapRef.current, {
-          y: -42,
-          scale: 1.04,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 0.75,
-          },
-        });
-      }
-
-      if (outerRingRef.current) {
-        gsap.to(outerRingRef.current, {
-          y: 26,
-          rotation: 22,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top top',
-            end: 'bottom top',
-            scrub: 0.75,
-          },
-        });
-      }
-
-      if (auraRef.current) {
-        gsap.to(auraRef.current, {
-          scale: 1.15,
-          opacity: 0.65,
+          y: -28,
           ease: 'none',
           scrollTrigger: {
             trigger: section,
@@ -247,103 +308,48 @@ export default function Hero({ isIntroReady, onOpenInquiry }) {
     <section
       id="hero"
       ref={heroRef}
-      className="relative w-full min-h-[100dvh] bg-[#FAF7F0] text-[#1A1C23] select-none overflow-hidden flex flex-col justify-between"
+      className="relative w-full min-h-[100dvh] bg-[#FAF8F5] text-[#16181D] select-none overflow-hidden flex flex-col justify-between"
       style={{
         background:
-          'radial-gradient(ellipse 85% 65% at 50% 40%, #FFFDF8 0%, #FAF6EC 48%, #F1E5CF 85%, #EADBC2 100%)',
+          'radial-gradient(ellipse 90% 70% at 50% 35%, #FFFDF9 0%, #FAF7F0 55%, #F2EAE0 100%)',
       }}
     >
-      {/* LAYER 0: RICH WARM ARCHITECTURAL & AMBIENT BACKDROP */}
-      <div className="absolute inset-0 pointer-events-none select-none overflow-hidden z-0" aria-hidden="true">
-        {/* Multi-layered subtle gold halos */}
-        <div
-          ref={auraRef}
-          className="absolute top-[38%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[540px] lg:w-[820px] lg:h-[820px] rounded-full opacity-80"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(214, 161, 61, 0.16) 0%, rgba(235, 220, 194, 0.28) 45%, transparent 72%)',
-            filter: 'blur(36px)',
-          }}
-        />
-        <div className="hidden lg:block absolute -top-[160px] -right-[110px] w-[660px] h-[660px] rounded-full border border-[#D6A13D]/18" />
-        <div className="hidden lg:block absolute top-[22%] -right-[170px] w-[540px] h-[540px] rounded-full border border-[#D6A13D]/12" />
-        <div className="hidden lg:block absolute -bottom-[150px] -left-[130px] w-[620px] h-[620px] rounded-full border border-[#D6A13D]/14" />
+      {/* LAYER 0: INTERACTIVE MOUSE-REACTIVE AI WAVE BACKGROUND */}
+      <canvas
+        ref={waveCanvasRef}
+        className="absolute inset-0 w-full h-full pointer-events-none z-0"
+        aria-hidden="true"
+      />
 
-        {/* Subtle warm graph accent */}
-        <div
-          className="absolute inset-0 opacity-[0.22]"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, rgba(168,121,56,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(168,121,56,0.06) 1px, transparent 1px)',
-            backgroundSize: '88px 88px',
-            maskImage: 'radial-gradient(ellipse at 50% 45%, black 20%, transparent 78%)',
-            WebkitMaskImage: 'radial-gradient(ellipse at 50% 45%, black 20%, transparent 78%)',
-          }}
-        />
+      {/* Soft Warm Radial Spotlight Behind Portrait (NO circles/rings!) */}
+      <div
+        className="absolute top-[46%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[360px] h-[360px] lg:w-[560px] lg:h-[560px] rounded-full pointer-events-none z-0 opacity-75"
+        style={{
+          background: 'radial-gradient(circle, rgba(236, 222, 198, 0.55) 0%, transparent 68%)',
+          filter: 'blur(32px)',
+        }}
+        aria-hidden="true"
+      />
 
-        {/* Delicate floating gold stars */}
-        {GOLD_SPARKLES.map((sp, i) => (
-          <svg
-            key={i}
-            viewBox="0 0 24 24"
-            fill="#C99438"
-            className="hidden md:block absolute opacity-35 anim-float-reverse"
-            style={{
-              top: sp.top,
-              left: sp.left,
-              right: sp.right,
-              bottom: sp.bottom,
-              width: sp.size * 1.5,
-              height: sp.size * 1.5,
-              animationDelay: sp.delay,
-            }}
-          >
-            <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z" />
-          </svg>
-        ))}
-
-        {/* Scrubbed Moving Typographic Watermark */}
-        <div
-          ref={watermarkRef}
-          className="hidden md:flex absolute top-[46%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[160%] justify-center items-center opacity-[0.045] will-change-transform"
-        >
-          <span className="font-display font-black text-[clamp(5.2rem,11.5vw,10.5rem)] tracking-tight uppercase whitespace-nowrap text-[#1A1C23]">
-            ABUBAKAR — AI &amp; CLOUD — SOFTWARE ENGINEER — ABUBAKAR
-          </span>
-        </div>
-
-        {/* Dotted Grids */}
-        <div className="hidden lg:block absolute left-8 xl:left-14 top-28 opacity-80">
-          <DottedGrid className="w-28 h-20" patternId="dot-tl" />
-        </div>
-        <div className="hidden lg:block absolute right-10 xl:right-16 bottom-24 opacity-85">
-          <DottedGrid className="w-28 h-20" patternId="dot-br" />
-        </div>
-        <div className="lg:hidden absolute right-4 top-22 opacity-60">
-          <DottedGrid className="w-18 h-12" patternId="dot-mob" />
-        </div>
-      </div>
-
-      {/* LAYER 1: ENLARGED EDITORIAL HEADER & PILL NAVBAR */}
-      <header className="relative z-40 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 pt-4 sm:pt-6 lg:pt-7 flex items-center justify-between gap-3 pointer-events-auto shrink-0">
-        {/* Monogram Brand Logo */}
+      {/* LAYER 1: CLEAN HEADER */}
+      <header className="relative z-40 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-10 pt-5 sm:pt-7 flex items-center justify-between gap-3 pointer-events-auto shrink-0">
         <a
           href="/"
-          className="hero-stagger-in inline-flex items-center gap-3 group transition-transform duration-300 hover:scale-105 shrink-0"
+          className="hero-stagger-in inline-flex items-center group transition-transform duration-300 hover:scale-105 shrink-0"
           aria-label="Abubakar — Home"
         >
           <Logo
             monogramOnly
-            bgStroke="#FAF7F0"
-            colorM="#1A1C23"
-            colorA="#D6A13D"
-            className="w-14 sm:w-18 md:w-20 lg:w-24 h-auto drop-shadow-sm transition-transform duration-300 group-hover:scale-105"
+            bgStroke="#FAF8F5"
+            colorM="#16181D"
+            colorA="#B6863B"
+            className="w-13 sm:w-16 md:w-18 lg:w-20 h-auto drop-shadow-2xs transition-transform duration-300"
           />
         </a>
 
-        {/* Prominent Pill Navigation Bar (Desktop) */}
+        {/* Clean Pill Navbar */}
         <nav
-          className="hero-stagger-in hidden lg:flex items-center gap-7 xl:gap-8 px-7 py-2.5 rounded-full bg-white/80 backdrop-blur-md border border-[#D6A13D]/30 shadow-[0_8px_24px_rgba(32,35,43,0.05)]"
+          className="hero-stagger-in hidden lg:flex items-center gap-7 px-7 py-2.5 rounded-full bg-white/85 backdrop-blur-md border border-[#E5DAC6] shadow-[0_6px_22px_rgba(22,24,29,0.04)]"
           aria-label="Primary Navigation"
         >
           {NAV_LINKS.map((link) => (
@@ -351,17 +357,17 @@ export default function Hero({ isIntroReady, onOpenInquiry }) {
               key={link.label}
               href={link.href}
               onClick={(e) => handleSmoothScroll(e, link.href)}
-              className="text-[13px] font-mono font-bold uppercase tracking-[0.14em] text-[#4E515B] hover:text-[#1A1C23] transition-colors relative py-1 group"
+              className="text-xs font-mono font-bold uppercase tracking-[0.14em] text-[#525560] hover:text-[#16181D] transition-colors relative py-1 group"
             >
               {link.label}
-              <span className="absolute -bottom-0.5 left-0 w-0 h-[2px] bg-[#D6A13D] rounded-full transition-all duration-300 group-hover:w-full" />
+              <span className="absolute -bottom-0.5 left-0 w-0 h-[1.5px] bg-[#A87938] transition-all duration-300 group-hover:w-full" />
             </a>
           ))}
         </nav>
 
-        {/* Tablet Compact Nav (md only) */}
+        {/* Tablet Compact Nav */}
         <nav
-          className="hero-stagger-in hidden md:flex lg:hidden items-center gap-4 px-5 py-2 rounded-full bg-white/80 border border-[#D6A13D]/25"
+          className="hero-stagger-in hidden md:flex lg:hidden items-center gap-4 px-5 py-2 rounded-full bg-white/85 border border-[#E5DAC6]"
           aria-label="Tablet Navigation"
         >
           {NAV_LINKS.slice(0, 4).map((link) => (
@@ -369,14 +375,14 @@ export default function Hero({ isIntroReady, onOpenInquiry }) {
               key={link.label}
               href={link.href}
               onClick={(e) => handleSmoothScroll(e, link.href)}
-              className="text-xs font-mono font-bold uppercase tracking-wider text-[#4E515B] hover:text-[#1A1C23]"
+              className="text-xs font-mono font-bold uppercase tracking-wider text-[#525560] hover:text-[#16181D]"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        {/* Right Actions: Larger Social Pills + Let's Talk + Mobile Trigger */}
+        {/* Actions */}
         <div className="hero-stagger-in flex items-center gap-2 sm:gap-2.5 shrink-0">
           <div className="flex items-center gap-1.5 sm:gap-2">
             {SOCIAL_LINKS.map((item) => {
@@ -389,180 +395,137 @@ export default function Hero({ isIntroReady, onOpenInquiry }) {
                   onClick={isHash ? (e) => handleSmoothScroll(e, item.href) : undefined}
                   target={isExternal ? '_blank' : undefined}
                   rel={isExternal ? 'noopener noreferrer' : undefined}
-                  className={`${item.waveClass} w-9 h-9 sm:w-11 sm:h-11 rounded-full border border-[#1A1C23]/15 bg-white/85 backdrop-blur-sm text-[#1A1C23] hover:text-[#FFFFFF] hover:border-[#D6A13D] hover:bg-[#1A1C23] hover:scale-110 hover:shadow-lg hover:shadow-[#D6A13D]/25 transition-all duration-300 flex items-center justify-center`}
+                  className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#E5DAC6] bg-white/90 text-[#16181D] hover:text-white hover:border-[#16181D] hover:bg-[#16181D] hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center shadow-2xs"
                   aria-label={item.name}
                   title={item.name}
                 >
-                  <item.icon className="w-4 h-4 sm:w-5 sm:h-5" />
+                  <item.icon className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
                 </a>
               );
             })}
           </div>
 
-          {/* Enlarged Desktop/Tablet CTA */}
           <button
             onClick={() => {
-              if (onOpenInquiry) {
-                onOpenInquiry();
-              } else {
-                const el = document.getElementById('connect');
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
-              }
+              if (onOpenInquiry) onOpenInquiry();
+              else document.getElementById('connect')?.scrollIntoView({ behavior: 'smooth' });
             }}
-            className="hidden sm:inline-flex items-center gap-2 px-5 lg:px-6 py-2.5 lg:py-3 rounded-full bg-[#1A1C23] text-white hover:bg-[#D6A13D] hover:text-[#121214] text-xs lg:text-[13px] font-mono font-bold uppercase tracking-wider transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5 group cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#16181D] text-white hover:bg-[#A87938] text-xs font-mono font-bold uppercase tracking-wider transition-all duration-300 shadow-sm hover:-translate-y-0.5 cursor-pointer"
           >
             <span>Let&apos;s Talk</span>
-            <span className="text-[#D6A13D] group-hover:text-[#121214] group-hover:translate-x-0.5 transition-all">→</span>
+            <span>→</span>
           </button>
 
-          {/* Mobile Drawer Trigger */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden w-10 h-10 rounded-full border border-[#1A1C23]/18 bg-white/85 flex items-center justify-center text-[#1A1C23] hover:bg-white transition-colors shadow-xs"
+            className="md:hidden w-9.5 h-9.5 rounded-full border border-[#E5DAC6] bg-white/90 flex items-center justify-center text-[#16181D] shadow-2xs"
             aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isMobileMenuOpen}
           >
-            <div className="w-4.5 h-3.5 flex flex-col justify-between">
-              <span className={`block h-[2px] w-full bg-[#1A1C23] transition-transform duration-300 ${isMobileMenuOpen ? 'rotate-45 translate-y-[6px]' : ''}`} />
-              <span className={`block h-[2px] w-full bg-[#1A1C23] transition-opacity duration-300 ${isMobileMenuOpen ? 'opacity-0' : ''}`} />
-              <span className={`block h-[2px] w-full bg-[#1A1C23] transition-transform duration-300 ${isMobileMenuOpen ? '-rotate-45 -translate-y-[6px]' : ''}`} />
+            <div className="w-4 h-3.5 flex flex-col justify-between">
+              <span className={`block h-[2px] w-full bg-[#16181D] transition-transform duration-300 ${isMobileMenuOpen ? 'rotate-45 translate-y-[6px]' : ''}`} />
+              <span className={`block h-[2px] w-full bg-[#16181D] transition-opacity duration-300 ${isMobileMenuOpen ? 'opacity-0' : ''}`} />
+              <span className={`block h-[2px] w-full bg-[#16181D] transition-transform duration-300 ${isMobileMenuOpen ? '-rotate-45 -translate-y-[6px]' : ''}`} />
             </div>
           </button>
         </div>
       </header>
 
-      {/* Mobile Drawer Navigation */}
+      {/* Mobile Drawer */}
       {isMobileMenuOpen && (
-        <div className="md:hidden fixed inset-0 top-[74px] z-50 bg-[#FAF7F0]/98 backdrop-blur-lg px-6 py-7 flex flex-col justify-between border-t border-[#D6A13D]/25 overflow-y-auto">
+        <div className="md:hidden fixed inset-0 top-[74px] z-50 bg-[#FAF8F5]/98 backdrop-blur-lg px-6 py-7 flex flex-col justify-between border-t border-[#E5DAC6] overflow-y-auto">
           <nav className="flex flex-col gap-3">
             {NAV_LINKS.map((link, idx) => (
               <a
                 key={link.label}
                 href={link.href}
                 onClick={(e) => handleSmoothScroll(e, link.href)}
-                className="text-xl font-serif font-bold text-[#1A1C23] hover:text-[#A87938] transition-colors py-2.5 border-b border-[#1A1C23]/10 flex items-center justify-between"
+                className="text-xl font-serif font-bold text-[#16181D] hover:text-[#A87938] transition-colors py-2.5 border-b border-[#E5DAC6] flex items-center justify-between"
               >
                 <span>
                   <span className="font-mono text-xs text-[#A87938] mr-3">0{idx + 1}</span>
                   {link.label}
                 </span>
-                <span className="text-base font-sans text-[#D6A13D]">→</span>
+                <span className="text-base font-sans text-[#A87938]">→</span>
               </a>
             ))}
           </nav>
 
-          <div className="flex flex-col gap-3 pt-5 border-t border-[#D6A13D]/20">
+          <div className="pt-5 border-t border-[#E5DAC6]">
             <button
               onClick={() => {
                 setIsMobileMenuOpen(false);
                 if (onOpenInquiry) onOpenInquiry();
               }}
-              className="w-full py-3.5 rounded-full bg-[#1A1C23] text-white text-sm font-mono font-bold uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-[#D6A13D] hover:text-[#121214] transition-colors cursor-pointer"
+              className="w-full py-3.5 rounded-full bg-[#16181D] text-white text-sm font-mono font-bold uppercase tracking-wider cursor-pointer"
             >
-              <span>Start a Project</span>
-              <span>→</span>
+              Let&apos;s Talk →
             </button>
           </div>
         </div>
       )}
 
-      {/* LAYER 2: DESKTOP & TABLET COMPOSITION (>= 768px) — ENLARGED 12-COL STAGE */}
-      <div className="hidden md:grid relative z-20 flex-1 w-full max-w-7xl mx-auto px-6 lg:px-10 grid-cols-12 items-center gap-4 lg:gap-8 min-h-0 py-2">
-        {/* LEFT COLUMN (Cols 1-4): Larger Intro & Strong Positioning */}
-        <div className="col-span-4 flex flex-col justify-center items-start text-left z-20 min-w-0">
-          <div className="hero-stagger-in inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-[#D6A13D]/40 backdrop-blur-sm font-medium text-[#1A1C23] shadow-xs mb-4 max-w-full">
-            <span className="relative flex h-2 w-2 shrink-0">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-            </span>
-            <span className="text-xs lg:text-[13px] font-semibold text-[#1A1C23] truncate">
-              Open for Freelance &amp; AI Projects
-            </span>
-          </div>
+      {/* LAYER 2: CLEAN DESKTOP & TABLET COMPOSITION (>= 768px) */}
+      <div className="hidden md:grid relative z-20 flex-1 w-full max-w-7xl mx-auto px-6 lg:px-10 grid-cols-12 items-center gap-6 lg:gap-10 min-h-0 py-4">
+        {/* LEFT COLUMN (Cols 1-4): Crystal-Clear Identity & CTA */}
+        <div className="col-span-4 flex flex-col justify-center items-start text-left min-w-0">
+          <span className="hero-stagger-in inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 border border-[#E5DAC6] text-xs font-mono font-semibold text-[#525560] mb-4">
+            <span className="w-2 h-2 rounded-full bg-emerald-500" />
+            Available for AI &amp; Web Projects
+          </span>
 
-          <span className="hero-stagger-in block font-serif italic text-xl lg:text-[1.65rem] text-[#3F424D] leading-none mb-2">
+          <span className="hero-stagger-in block font-serif italic text-xl lg:text-2xl text-[#525560] leading-none mb-2">
             Hi, I&apos;m
           </span>
 
-          <h1 className="hero-stagger-in font-serif leading-[0.94] tracking-tight mb-3.5 w-full">
-            <span className="block text-4xl lg:text-[3.35rem] xl:text-[4rem] font-bold text-[#1A1C23]">
+          <h1 className="hero-stagger-in font-serif leading-[0.95] tracking-tight mb-4 w-full">
+            <span className="block text-4xl lg:text-[3.45rem] xl:text-[4.15rem] font-bold text-[#16181D]">
               Malik
             </span>
-            <span className="block text-4xl lg:text-[3.35rem] xl:text-[4rem] font-bold text-gold-shimmer">
+            <span className="block text-4xl lg:text-[3.45rem] xl:text-[4.15rem] font-bold text-[#A87938]">
               Abubakar
             </span>
           </h1>
 
-          {/* Dynamic Typewriter Role */}
-          <div className="hero-stagger-in text-base lg:text-xl xl:text-[1.4rem] font-bold tracking-tight mb-3 flex items-center min-h-[2rem] flex-wrap">
-            <span className="text-[#1A1C23]">{ROTATING_ROLES[roleIndex].prefix}&nbsp;</span>
+          {/* Clear Typewriter Role */}
+          <div className="hero-stagger-in text-base lg:text-xl xl:text-[1.38rem] font-bold tracking-tight mb-3 flex items-center min-h-[2rem] flex-wrap">
+            <span className="text-[#16181D]">{ROTATING_ROLES[roleIndex].prefix}&nbsp;</span>
             <span className="text-[#A87938]">{currentText}</span>
-            <span className="inline-block w-[2.5px] h-[0.95em] bg-[#D6A13D] ml-1 align-middle animate-pulse" />
+            <span className="inline-block w-[2px] h-[0.92em] bg-[#A87938] ml-1 align-middle animate-pulse" />
           </div>
 
-          <p className="hero-stagger-in text-[#4A4D58] text-sm lg:text-[0.98rem] leading-relaxed max-w-[360px] font-normal mb-6">
-            BS Computer Science scholar (National University, PK) &amp; Saylor SWE ’26 building scalable{' '}
-            <strong className="font-semibold text-[#1A1C23]">Web Apps, AI Systems &amp; Cloud Solutions</strong> with 3+ years engineering craft.
+          <p className="hero-stagger-in text-[#4A4D58] text-sm lg:text-[1rem] leading-relaxed max-w-[360px] mb-6">
+            BS Computer Science scholar (Islamabad) &amp; Saylor SWE (86.3%) crafting scalable MERN apps, AI integrations, and AWS cloud-ready software.
           </p>
 
           <div className="hero-stagger-in flex flex-wrap items-center gap-3">
             <a
               href="#projects"
               onClick={(e) => handleSmoothScroll(e, '#projects')}
-              className="inline-flex items-center gap-2 px-5 lg:px-6 py-2.5 lg:py-3 rounded-full bg-[#1A1C23] text-white text-xs lg:text-[13px] font-mono font-bold uppercase tracking-wider hover:bg-[#D6A13D] hover:text-[#121214] transition-all duration-300 shadow-md hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#16181D] text-white text-xs font-mono font-bold uppercase tracking-wider hover:bg-[#A87938] transition-all duration-300 shadow-sm hover:-translate-y-0.5"
             >
-              <span>Explore Work</span>
+              <span>View Work</span>
               <span>↗</span>
             </a>
             <a
               href="#connect"
               onClick={(e) => handleSmoothScroll(e, '#connect')}
-              className="inline-flex items-center gap-1.5 px-5 lg:px-6 py-2.5 lg:py-3 rounded-full border border-[#1A1C23]/25 bg-white/85 text-[#1A1C23] text-xs lg:text-[13px] font-mono font-bold uppercase tracking-wider hover:border-[#D6A13D] hover:bg-[#D6A13D]/12 hover:text-[#8E6122] transition-all duration-300 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-6 py-3 rounded-full border border-[#16181D]/20 bg-white/90 text-[#16181D] text-xs font-mono font-bold uppercase tracking-wider hover:border-[#A87938] hover:text-[#A87938] transition-all duration-300 cursor-pointer"
             >
-              <span>Connect With Me</span>
+              <span>Connect</span>
             </a>
           </div>
         </div>
 
-        {/* CENTER COLUMN (Cols 5-8): Larger Portrait + Dual Concentric Orbital Halo */}
+        {/* CENTER COLUMN (Cols 5-8): Clean Portrait Without Any Circles */}
         <div
           ref={portraitWrapRef}
-          className="col-span-4 relative flex items-center justify-center h-full min-h-[430px] lg:min-h-[540px] xl:min-h-[600px] pointer-events-none will-change-transform"
+          className="col-span-4 relative flex items-center justify-center h-full min-h-[430px] lg:min-h-[530px] pointer-events-none will-change-transform"
         >
-          {/* Warm Radial Halo Glow */}
-          <div
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[290px] h-[290px] lg:w-[400px] lg:h-[400px] xl:w-[450px] xl:h-[450px] rounded-full pointer-events-none z-0"
-            style={{
-              background:
-                'radial-gradient(circle, rgba(242, 224, 192, 0.96) 0%, rgba(250, 247, 240, 0.4) 62%, transparent 78%)',
-              filter: 'blur(20px)',
-            }}
-          />
-
-          {/* Outer Rotating Dashed Orbit */}
-          <div
-            ref={outerRingRef}
-            className="hero-orbit-dashed absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[295px] h-[295px] lg:w-[410px] lg:h-[410px] xl:w-[465px] xl:h-[465px] rounded-full border-[1.5px] border-dashed border-[#D6A13D]/45 pointer-events-none z-10"
-          />
-
-          {/* Secondary Counter-Rotating Accent Arc */}
-          <div
-            className="hero-orbit-reverse absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[275px] h-[275px] lg:w-[385px] lg:h-[385px] xl:w-[435px] xl:h-[435px] rounded-full border border-dotted border-[#A87938]/25 pointer-events-none z-10"
-          />
-
-          {/* Crisp Solid Gold Ring */}
-          <div
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[260px] h-[260px] lg:w-[365px] lg:h-[365px] xl:w-[415px] xl:h-[415px] rounded-full border-[1.5px] border-[#D6A13D]/65 pointer-events-none z-10"
-            style={{
-              boxShadow: 'inset 0 0 28px rgba(214, 161, 61, 0.12), 0 0 36px rgba(214, 161, 61, 0.14)',
-            }}
-          />
-
-          {/* Enlarged Portrait Cutout */}
           <img
             src="/images/hero-portrait-cutout.png"
             alt="Malik Abubakar Portrait"
-            className="hero-portrait-reveal relative z-20 w-full max-w-[325px] lg:max-w-[430px] xl:max-w-[485px] max-h-[63vh] lg:max-h-[70vh] h-auto object-contain object-bottom pointer-events-none select-none drop-shadow-[0_24px_48px_rgba(32,35,43,0.18)] translate-y-2"
+            className="hero-portrait-reveal relative z-20 w-full max-w-[330px] lg:max-w-[435px] xl:max-w-[485px] max-h-[64vh] lg:max-h-[70vh] h-auto object-contain object-bottom pointer-events-none select-none drop-shadow-[0_24px_48px_rgba(22,24,29,0.14)] translate-y-2"
             style={{
               maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
               WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
@@ -572,118 +535,84 @@ export default function Hero({ isIntroReady, onOpenInquiry }) {
           />
         </div>
 
-        {/* RIGHT COLUMN (Cols 9-12): Larger Editorial Statement & Credentials */}
-        <div className="col-span-4 flex flex-col justify-center items-start text-left pl-2 lg:pl-7 xl:pl-10 z-20 min-w-0">
-          <span className="hero-stagger-in block w-14 lg:w-16 h-[2.5px] bg-[#D6A13D] mb-4 rounded-full" aria-hidden="true" />
+        {/* RIGHT COLUMN (Cols 9-12): Minimal Editorial Statement */}
+        <div className="col-span-4 flex flex-col justify-center items-start text-left pl-2 lg:pl-8 xl:pl-10 min-w-0">
+          <span className="hero-stagger-in block w-12 h-[2px] bg-[#A87938] mb-4 rounded-full" aria-hidden="true" />
 
-          <h2 className="hero-stagger-in font-serif text-3xl lg:text-[2.6rem] xl:text-[3.05rem] font-bold leading-[1.06] tracking-tight text-[#1A1C23]">
+          <h2 className="hero-stagger-in font-serif text-3xl lg:text-[2.65rem] xl:text-[3.1rem] font-bold leading-[1.06] tracking-tight text-[#16181D]">
             Turning Ideas
             <span className="block text-[#A87938]">
               Into Reality
             </span>
           </h2>
 
-          <p className="hero-stagger-in mt-3.5 text-sm lg:text-base font-semibold tracking-wide text-[#4A4D58]">
-            Architect. Automate. Scale.
+          <p className="hero-stagger-in mt-3.5 text-sm lg:text-base text-[#525560] leading-relaxed max-w-[300px]">
+            3+ years building full-stack products &amp; AI workflows, 2+ years freelance consulting, and hackathon winner.
           </p>
 
-          <svg className="hero-stagger-in w-28 lg:w-34 h-4 text-[#D6A13D]/80 mt-2.5" viewBox="0 0 120 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M2 12C35 4 75 14 118 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          </svg>
-
-          {/* Engineering Credential Pills */}
-          <div className="hero-stagger-in mt-5 flex flex-wrap gap-2">
-            <span className="px-3 py-1.5 rounded-full bg-white/85 border border-[#D6A13D]/35 font-mono text-[11px] font-bold uppercase tracking-wider text-[#1A1C23] shadow-2xs">
-              3+ Yrs Web &amp; AI
-            </span>
-            <span className="px-3 py-1.5 rounded-full bg-white/85 border border-[#D6A13D]/35 font-mono text-[11px] font-bold uppercase tracking-wider text-[#A87938] shadow-2xs">
-              2+ Yrs Freelance
-            </span>
-            <span className="px-3 py-1.5 rounded-full bg-[#1A1C23]/92 border border-[#1A1C23] font-mono text-[11px] font-bold uppercase tracking-wider text-[#FAF7F0] shadow-2xs">
-              Cloud Computing
-            </span>
-          </div>
+          <a
+            href="#certifications"
+            onClick={(e) => handleSmoothScroll(e, '#certifications')}
+            className="hero-stagger-in mt-5 inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[#A87938] hover:text-[#16181D] transition-colors"
+          >
+            <span>Explore Education &amp; Wins</span>
+            <span>→</span>
+          </a>
         </div>
       </div>
 
-      {/* LAYER 3: MOBILE HERO VIEWPORT (< 768px) — ENLARGED, ZERO CLIPPING */}
+      {/* LAYER 3: CLEAN MOBILE VIEWPORT (< 768px) — NO RINGS, CLEAR TYPOGRAPHY */}
       <div className="md:hidden relative z-20 flex-1 w-full flex flex-col items-center justify-center px-4 py-3 text-center">
-        <div className="hero-stagger-in inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 border border-[#D6A13D]/40 backdrop-blur-sm text-xs font-semibold text-[#1A1C23] shadow-xs mb-3">
-          <span className="relative flex h-2 w-2 shrink-0">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-          </span>
-          <span>Available • Web, AI &amp; Cloud</span>
+        <span className="hero-stagger-in inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-[#E5DAC6] text-[11px] font-mono font-semibold text-[#525560] mb-3">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+          Open for AI, Web &amp; Cloud Work
+        </span>
+
+        <div className="relative flex items-center justify-center my-1 pointer-events-none">
+          <img
+            src="/images/hero-portrait-cutout.png"
+            alt="Malik Abubakar Portrait"
+            className="hero-portrait-reveal relative z-20 w-[210px] sm:w-[240px] h-auto object-contain select-none drop-shadow-[0_18px_32px_rgba(22,24,29,0.16)]"
+            style={{
+              maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+              WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
+            }}
+            loading="eager"
+            decoding="async"
+          />
         </div>
 
-        {/* Centerpiece Enlarged Portrait inside Golden Halo */}
-        <div className="relative w-full max-w-[350px] flex items-center justify-center my-1">
-          <span className="hidden xs:inline-block font-mono text-[9.5px] font-semibold tracking-[0.22em] text-[#A87938] uppercase -rotate-90 shrink-0 mr-1 opacity-85">
-            AI // CLOUD
-          </span>
-
-          <div className="relative flex items-center justify-center w-[215px] h-[215px] sm:w-[245px] sm:h-[245px] pointer-events-none">
-            <div
-              className="absolute inset-0 rounded-full"
-              style={{
-                background:
-                  'radial-gradient(circle, rgba(242, 224, 192, 0.96) 0%, rgba(250, 247, 240, 0.35) 64%, transparent 78%)',
-                filter: 'blur(12px)',
-              }}
-            />
-            <div className="hero-orbit-dashed absolute inset-0 rounded-full border-[1.5px] border-dashed border-[#D6A13D]/45" />
-            <div className="absolute inset-2.5 rounded-full border-[1.5px] border-[#D6A13D]/65 shadow-[inset_0_0_18px_rgba(214,161,61,0.14)]" />
-
-            <img
-              src="/images/hero-portrait-cutout.png"
-              alt="Malik Abubakar Portrait"
-              className="hero-portrait-reveal relative z-20 w-[205px] sm:w-[235px] h-auto object-contain select-none drop-shadow-[0_16px_28px_rgba(32,35,43,0.2)] translate-y-2"
-              style={{
-                maskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
-                WebkitMaskImage: 'linear-gradient(to bottom, black 82%, transparent 100%)',
-              }}
-              loading="eager"
-              decoding="async"
-            />
-          </div>
-
-          <span className="hidden xs:inline-block font-mono text-[9.5px] font-semibold tracking-[0.22em] text-[#A87938] uppercase rotate-90 shrink-0 ml-1 opacity-85">
-            SWE ’26
-          </span>
-        </div>
-
-        {/* Enlarged Mobile Editorial Typography */}
-        <div className="mt-3 flex flex-col items-center max-w-[345px]">
-          <span className="hero-stagger-in font-serif italic text-lg text-[#3F424D] leading-none mb-1.5">
+        <div className="mt-2.5 flex flex-col items-center max-w-[340px]">
+          <span className="hero-stagger-in font-serif italic text-lg text-[#525560] leading-none mb-1">
             Hi, I&apos;m
           </span>
 
-          <h1 className="hero-stagger-in font-serif text-[2.35rem] sm:text-5xl font-bold leading-[0.96] tracking-tight text-[#1A1C23]">
-            Malik <span className="text-gold-shimmer">Abubakar</span>
+          <h1 className="hero-stagger-in font-serif text-[2.3rem] sm:text-5xl font-bold leading-[0.96] tracking-tight text-[#16181D]">
+            Malik <span className="text-[#A87938]">Abubakar</span>
           </h1>
 
-          <div className="hero-stagger-in mt-2.5 px-3.5 py-1.5 rounded-full bg-white/88 border border-[#D6A13D]/35 text-xs sm:text-sm font-bold tracking-tight flex items-center justify-center min-h-[1.9rem] shadow-2xs">
-            <span className="text-[#1A1C23]">{ROTATING_ROLES[roleIndex].prefix}&nbsp;</span>
+          <div className="hero-stagger-in mt-2.5 px-3.5 py-1 rounded-full bg-white/90 border border-[#E5DAC6] text-xs sm:text-sm font-bold tracking-tight flex items-center justify-center min-h-[1.85rem]">
+            <span className="text-[#16181D]">{ROTATING_ROLES[roleIndex].prefix}&nbsp;</span>
             <span className="text-[#A87938]">{currentText}</span>
-            <span className="inline-block w-[2px] h-[0.9em] bg-[#D6A13D] ml-1 align-middle animate-pulse" />
+            <span className="inline-block w-[1.5px] h-[0.85em] bg-[#A87938] ml-1 align-middle animate-pulse" />
           </div>
 
-          <p className="hero-stagger-in text-[#4A4D58] text-[13px] leading-relaxed mt-2.5 px-1">
-            BS Computer Science (National University, PK) • Saylor SWE ’26 • 3+ yrs Web &amp; AI • Cloud &amp; Freelance Engineer.
+          <p className="hero-stagger-in text-[#525560] text-[13px] leading-relaxed mt-2.5 px-1">
+            BS CS (National University, Islamabad) • Saylor SWE (86.3%) • MERN, AI &amp; Cloud Engineer.
           </p>
 
           <div className="hero-stagger-in flex items-center justify-center gap-3 mt-4">
             <a
               href="#projects"
               onClick={(e) => handleSmoothScroll(e, '#projects')}
-              className="px-5 py-2.5 rounded-full bg-[#1A1C23] text-white text-xs font-mono font-bold uppercase tracking-wider shadow-md"
+              className="px-5 py-2.5 rounded-full bg-[#16181D] text-white text-xs font-mono font-bold uppercase tracking-wider shadow-sm"
             >
-              Explore Work ↗
+              View Work ↗
             </a>
             <a
               href="#connect"
               onClick={(e) => handleSmoothScroll(e, '#connect')}
-              className="px-5 py-2.5 rounded-full border border-[#1A1C23]/25 bg-white/90 text-[#1A1C23] text-xs font-mono font-bold uppercase tracking-wider cursor-pointer"
+              className="px-5 py-2.5 rounded-full border border-[#E5DAC6] bg-white/90 text-[#16181D] text-xs font-mono font-bold uppercase tracking-wider cursor-pointer"
             >
               Connect
             </a>
@@ -691,27 +620,17 @@ export default function Hero({ isIntroReady, onOpenInquiry }) {
         </div>
       </div>
 
-      {/* LAYER 4: BOTTOM SCROLL CUE & WARM CHAMPAGNE DUNES */}
-      <div className="relative w-full flex flex-col items-center pointer-events-none z-20 shrink-0">
-        <div className="flex flex-col items-center mb-1 pointer-events-auto">
-          <span className="h-3 sm:h-4 w-[1px] bg-[#D6A13D]/60" aria-hidden="true" />
+      {/* LAYER 4: BOTTOM SCROLL CUE */}
+      <div className="relative w-full flex flex-col items-center pointer-events-none z-20 shrink-0 pb-4">
+        <div className="flex flex-col items-center pointer-events-auto">
           <a
             href="#statement"
             onClick={(e) => handleSmoothScroll(e, '#statement')}
-            className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-[#D6A13D]/65 bg-white/90 backdrop-blur-sm flex items-center justify-center text-[#1A1C23] hover:bg-[#1A1C23] hover:text-white hover:border-[#1A1C23] transition-all duration-300 shadow-sm cursor-pointer animate-bounce"
-            aria-label="Scroll down to Statement"
+            className="w-8 h-8 rounded-full border border-[#E5DAC6] bg-white/90 flex items-center justify-center text-[#16181D] hover:bg-[#16181D] hover:text-white transition-all duration-300 shadow-2xs cursor-pointer animate-bounce"
+            aria-label="Scroll down to Next Section"
           >
             <span className="text-xs leading-none">⌄</span>
           </a>
-          <span className="h-2 sm:h-3 w-[1px] bg-[#D6A13D]/60" aria-hidden="true" />
-        </div>
-
-        <div className="w-full h-[38px] sm:h-[54px] lg:h-[68px] overflow-hidden pointer-events-none">
-          <svg className="w-full h-full" viewBox="0 0 1440 180" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M0 120 C 320 60, 680 160, 1100 80 C 1260 50, 1380 90, 1440 110 L 1440 180 L 0 180 Z" fill="#F2E9DA" fillOpacity="0.85" />
-            <path d="M0 140 C 260 90, 580 170, 940 110 C 1180 70, 1340 130, 1440 135 L 1440 180 L 0 180 Z" fill="#EADCC6" fillOpacity="0.8" />
-            <path d="M0 165 C 380 130, 820 180, 1220 145 C 1340 135, 1400 155, 1440 160 L 1440 180 L 0 180 Z" fill="#FAF8F5" fillOpacity="1" />
-          </svg>
         </div>
       </div>
     </section>

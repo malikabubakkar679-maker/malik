@@ -143,29 +143,25 @@ export default function TestimonialsSection({ onOpenInquiry }) {
                   onClick={() => handleSelect(idx)}
                   className={`w-full text-left p-4 sm:p-5 rounded-2xl border transition-all duration-300 cursor-pointer flex items-center justify-between gap-3 ${
                     isSelected
-                      ? "bg-[#121214] text-white border-[#121214] shadow-lg"
-                      : "bg-white/90 text-[#121214] border-[#E5DAC6] hover:border-[#D6A13D]"
+                      ? "bg-[#F3EAD8] text-[#16181D] border-[#A87938] shadow-sm"
+                      : "bg-white/95 text-[#16181D] border-[#E5DAC6] hover:border-[#A87938]"
                   }`}
                 >
                   <div className="min-w-0">
-                    <span
-                      className={`font-mono text-[10px] font-bold uppercase tracking-widest block mb-0.5 ${
-                        isSelected ? "text-[#D6A13D]" : "text-[#A87938]"
-                      }`}
-                    >
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-widest block mb-0.5 text-[#A87938]">
                       0{idx + 1} // {item.project}
                     </span>
                     <span className="font-bold text-sm sm:text-base block truncate">
                       {item.company}
                     </span>
-                    <span className={`text-xs block truncate ${isSelected ? "text-white/75" : "text-[#686A73]"}`}>
+                    <span className="text-xs block truncate text-[#525560]">
                       {item.impact}
                     </span>
                   </div>
 
                   <span
                     className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 font-mono text-xs font-bold ${
-                      isSelected ? "bg-[#D6A13D] text-[#121214]" : "bg-[#FAF6EE] text-[#A87938]"
+                      isSelected ? "bg-[#16181D] text-white" : "bg-[#FAF6EE] text-[#A87938]"
                     }`}
                   >
                     →

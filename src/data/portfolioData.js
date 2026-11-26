@@ -4,29 +4,29 @@ export const PERSONAL_INFO = {
   name: "ABUBAKAR",
   fullName: "Malik Abubakar",
   initials: "MA",
-  taglineRole: "SOFTWARE ENGINEER • AI & CLOUD DEVELOPER • FREELANCER",
-  role: "Software Engineer • Web & AI Developer • Cloud Architecture • Freelance Consultant",
-  location: "Pakistan • Serving Global Clients",
-  status: "AVAILABLE FOR FREELANCE, AI SYSTEMS & FULL-STACK COMMISSIONS",
+  taglineRole: "SOFTWARE ENGINEER • MERN & AI DEVELOPER • CLOUD COMPUTING",
+  role: "BS CS Scholar (National University, Islamabad) • Saylor SWE (86.3%) • Web, AI & Cloud Engineer",
+  location: "Islamabad & Peshawar, Pakistan • Serving Clients Globally",
+  status: "AVAILABLE FOR FREELANCE, FULL-STACK, AI & CLOUD COMMISSIONS",
   email: "malikabubakkar523@gmail.com",
   heroImage: "/images/hero-portrait-cutout.png",
   aboutImage: "/images/abubakar-podium.jpg",
   workingImage: "/images/malik-working.webp",
   heroIntro:
-    "Hi, I'm Abubakar — a BS Computer Science scholar at National University, Pakistan and Saylor University Software Engineering graduate (2026) with 3+ years building Web Apps, AI systems, and Cloud architectures.",
-  editorialStatement: "I DESIGN, ENGINEER AND SOLVE COMPLEX DIGITAL PROBLEMS WITH PRECISION.",
+    "Hi, I'm Abubakar — a 3rd-semester BS Computer Science scholar at National University of Pakistan (Islamabad), Saylor Software Engineering graduate (86.3%), AWS Cloud learner, and Full-Stack MERN & AI Engineer with 3+ years of hands-on craft.",
+  editorialStatement: "CLEAN ARCHITECTURE, THOUGHTFUL DESIGN AND MEASURABLE IMPACT.",
   aboutStatement:
-    "Bridging Computer Science rigor, Cloud scalability, and AI engineering with craft-level interactive interfaces.",
+    "Turning complex ideas into scalable web platforms, intelligent AI products, and reliable cloud-ready software.",
   aboutParagraphs: [
-    "My name is Abubakar — I am a Software Engineer pursuing my BS in Computer Science at National University, Pakistan, alongside completing Software Engineering at Saylor University (USA, 2026) and advancing deeply in Cloud Computing.",
-    "With 3+ years of hands-on experience in modern Web Applications & Artificial Intelligence and 2+ years of independent freelancing, I deliver production SaaS platforms, intelligent automation tools, and high-converting digital experiences.",
-    "From cloud-native microservices, Docker deployments, and LLM workflows to GSAP motion and pixel-accurate UI systems, I turn ambitious ideas into fast, maintainable products.",
+    "My name is Abubakar. I am currently pursuing my BS in Computer Science (3rd Semester) at the National University of Pakistan, Islamabad — building upon my FSc/FA from Federal Government College (2023–2025) and Matriculation from Itefaq Model School (2023).",
+    "Beyond university academics, I earned 86.3% in Software Engineering from Saylor University (USA), hold CIT & DIT diplomas from American Language & Computer Science Institute (Peshawar), trained in AWS Cloud Computing, and advance daily in MERN & Web Application development at SMIT (Saylani).",
+    "With 3+ years of practical experience in Web Applications & AI Systems and 2+ years of Freelancing, I have also won 1st Position at the Cerebras & OpenAI Hackathon and National Competition (Peshawar), plus 2nd Position at Clerk & Supabase and Saylani Events.",
   ],
   stats: [
-    { number: "24+", label: "Projects Delivered", detail: "Production web apps, ERPs & AI platforms" },
-    { number: "03+", label: "Years Web & AI", detail: "Full-stack systems, LLMs & cloud workflows" },
-    { number: "02+", label: "Years Freelancing", detail: "Global client delivery & product consulting" },
-    { number: "16+", label: "Cloud & Core Stack", detail: "React, Next.js, Node, Python, Docker & Cloud" },
+    { number: "05+", label: "Hackathon Awards", detail: "1st Place OpenAI/Cerebras & National Comp" },
+    { number: "03+", label: "Years Web & AI", detail: "MERN stack, Next.js, LLMs & APIs" },
+    { number: "02+", label: "Years Freelancing", detail: "End-to-end client software delivery" },
+    { number: "86.3%", label: "Saylor SWE Grade", detail: "US Software Engineering + AWS Cloud" },
   ],
   socials: [
     { label: "GitHub", url: "https://github.com/malikabubakkar523", handle: "@malikabubakkar523" },
@@ -38,198 +38,291 @@ export const PERSONAL_INFO = {
 export const SERVICES = [
   {
     number: "01",
-    title: "FULL-STACK WEB APPS",
-    tagline: "Scalable Production Systems & SaaS",
+    category: "AI & INTELLIGENCE",
+    title: "AI ENGINEERING & LLM APPS",
+    tagline: "RAG Pipelines, Agents & Intelligent Workflows",
     description:
-      "Designing and engineering high-speed React, Next.js, and Node.js web platforms with clean database architecture, role-based security, and resilient REST/GraphQL APIs.",
+      "Designing practical AI-powered applications integrating OpenAI, Cerebras ultra-fast inference, Gemini APIs, semantic document search, and automated decision workflows.",
+    deliverables: ["OpenAI & Cerebras APIs", "Custom RAG Search", "AI Workflow Automation"],
   },
   {
     number: "02",
-    title: "AI & LLM INTEGRATION",
-    tagline: "Intelligent Workflows, RAG & Automation",
+    category: "WEB ARCHITECTURE",
+    title: "FULL-STACK MERN & NEXT.JS",
+    tagline: "Scalable Production Applications & APIs",
     description:
-      "Embedding practical AI capabilities into real products — semantic search, conversational copilots, automated document pipelines, and custom Gemini/OpenAI workflows.",
+      "Engineering end-to-end React, Next.js, TypeScript, Node.js, and Express platforms backed by MongoDB, PostgreSQL, or Supabase with crisp maintainability.",
+    deliverables: ["React / Next.js SSR", "Node.js & REST APIs", "Supabase & MongoDB"],
   },
   {
     number: "03",
-    title: "CLOUD COMPUTING & DEVOPS",
-    tagline: "Containerized, Serverless & Edge Scale",
+    category: "CLOUD & INFRA",
+    title: "CLOUD COMPUTING & DEPLOY",
+    tagline: "AWS Foundations, Serverless & Edge Scale",
     description:
-      "Architecting cloud-native infrastructure using Docker, automated CI/CD pipelines, distributed storage, and edge-cached deployments built for 99.9% uptime.",
+      "Structuring resilient cloud deployments aligned with AWS cloud principles — secure object storage, role-based access, caching layers, and CI/CD delivery pipelines.",
+    deliverables: ["AWS Cloud Architecture", "Docker & CI/CD", "High-Availability Edge"],
   },
   {
     number: "04",
-    title: "CREATIVE FRONTEND & GSAP",
-    tagline: "Editorial UI/UX, WebGL & Motion Physics",
+    category: "INTERFACE CRAFT",
+    title: "CLASSIC UI/UX & GSAP MOTION",
+    tagline: "Figma Systems, Fluid Scroll & Interactive UI",
     description:
-      "Crafting flagship user interfaces powered by ScrollTrigger choreography, Three.js shaders, fluid responsive design systems, and tactile micro-interactions.",
+      "Translating refined visual concepts into responsive, accessible digital interfaces powered by clean design tokens, ScrollTrigger choreography, and interactive canvases.",
+    deliverables: ["Design Systems", "GSAP ScrollTrigger", "Mobile-First Polish"],
   },
   {
     number: "05",
+    category: "ENTERPRISE SYSTEMS",
+    title: "ACADEMIC ERPS & E-COMMERCE",
+    tagline: "LMS Platforms, Portals & Storefronts",
+    description:
+      "Delivering multi-role dashboards, school/university administration ERPs, online course portals, and high-converting storefronts built for real organizational impact.",
+    deliverables: ["Multi-Role Dashboards", "Checkout & Payments", "Automated PDFs & Analytics"],
+  },
+  {
+    number: "06",
+    category: "PARTNERSHIP",
     title: "FREELANCE MVP & CONSULTING",
-    tagline: "Rapid Product Launch for Founders",
+    tagline: "2+ Years Global Product Delivery",
     description:
-      "Partnering directly with founders and institutions (2+ years freelance track record) to scope, design, build, and launch investor-ready software on schedule.",
+      "Partnering directly with startups, educators, and founders to scope requirements accurately, build rapid validated MVPs, and iterate smoothly into scale.",
+    deliverables: ["Clear Milestones", "Rapid Prototyping", "Dedicated Support"],
   },
 ];
 
-export const SKILLS_CATEGORIES = [
+export const EDUCATION_TIMELINE = [
   {
-    category: "DEVELOPMENT",
-    description: "Core programming languages, frameworks, and web architectures.",
-    skills: ["React", "Next.js", "TypeScript", "JavaScript (ES6+)", "Node.js", "Python", "TailwindCSS", "REST & GraphQL"],
+    period: "2025 — Present",
+    badge: "3RD SEMESTER • ONGOING",
+    degree: "BS Computer Science (BSCS)",
+    institution: "National University of Pakistan, Islamabad",
+    highlights:
+      "Studying core computer science principles — Data Structures & Algorithms, Object-Oriented Programming, Artificial Intelligence, and Modern Distributed Systems.",
+    subjects: ["BS Computer Science", "Semester 03", "DSA & Systems", "AI & Computing"],
   },
   {
-    category: "AI & INTELLIGENT APPS",
-    description: "Applied AI workflows, LLM orchestration, and smart automation.",
-    skills: ["Gemini & OpenAI API", "LangChain & RAG", "Prompt Engineering", "Vector Search", "AI Agents & Tools", "Automation Pipelines"],
+    period: "2023 — 2025",
+    badge: "COMPLETED",
+    degree: "Intermediate (FA / FSc)",
+    institution: "Federal Government College",
+    highlights:
+      "Completed higher-secondary college education building strong mathematical and analytical rigor alongside pursuing technical IT diplomas and web engineering.",
+    subjects: ["FA / FSc", "Analytical Logic", "College Foundations"],
   },
   {
-    category: "CLOUD COMPUTING & BACKEND",
-    description: "Cloud-native infrastructure, databases, and deployment pipelines.",
-    skills: ["Cloud Architecture", "Docker & Containers", "AWS & GCP Basics", "PostgreSQL & Prisma", "MongoDB", "CI/CD & Edge Deploy"],
-  },
-  {
-    category: "UI/UX & CREATIVE MOTION",
-    description: "Scroll choreography, 3D WebGL shaders, and design systems.",
-    skills: ["GSAP ScrollTrigger", "Three.js & WebGL", "Figma Design Systems", "Framer Motion", "Lenis Smooth Scroll", "Responsive Scaling"],
-  },
-];
-
-export const EXPERIENCE_TIMELINE = [
-  {
-    year: "2026",
-    role: "Software Engineering — Academic Credential",
-    organization: "Saylor University (USA)",
-    period: "Completed 2026",
-    description:
-      "Completed formal Software Engineering curriculum covering software architecture, design patterns, requirements engineering, automated testing, and production SDLC.",
-    technologies: ["Software Engineering", "System Architecture", "Design Patterns", "Testing & QA"],
-  },
-  {
-    year: "2024 — Present",
-    role: "Freelance Full-Stack, AI & Cloud Engineer",
-    organization: "Independent Global Client Commissions (2+ Years)",
-    period: "2024 — Present",
-    description:
-      "Delivering commercial SaaS platforms, school ERPs, e-commerce storefronts, and AI-enhanced dashboards for international clients while advancing cloud-native infrastructure.",
-    technologies: ["Next.js", "TypeScript", "Node.js", "AI / LLMs", "Cloud Computing", "Docker"],
-  },
-  {
-    year: "2023 — Present",
-    role: "BS Computer Science Scholar & Technical Builder",
-    organization: "National University, Pakistan (3+ Years Web & AI)",
-    period: "2023 — Present",
-    description:
-      "Pursuing BS Computer Science with deep focus on Algorithms, Operating Systems, Artificial Intelligence, and Cloud Computing — alongside leading university tech talks and project builds.",
-    technologies: ["Computer Science", "Artificial Intelligence", "Cloud Computing", "Python", "DSA"],
-  },
-  {
-    year: "2023 — 2024",
-    role: "Frontend, UI/UX & Interactive Web Developer",
-    organization: "Digital Product & Web Engineering Collaborations",
-    period: "2023 — 2024",
-    description:
-      "Built modular design systems, responsive React interfaces, GSAP motion experiences, and high-converting web storefronts with strong Lighthouse performance.",
-    technologies: ["React", "TailwindCSS", "GSAP", "Figma", "REST APIs", "Three.js"],
+    period: "2023",
+    badge: "COMPLETED",
+    degree: "Matriculation (SSC)",
+    institution: "Itefaq Model School",
+    highlights:
+      "Graduated in 2023 with strong foundations in computer studies and mathematics, immediately advancing into Diploma in IT (DIT) and frontend engineering.",
+    subjects: ["Matriculation", "Computer Studies", "Science Foundation"],
   },
 ];
 
-export const CERTIFICATIONS = [
+export const COURSES_AND_CERTS = [
   {
     id: "saylor-swe",
-    code: "CREDENTIAL 01",
-    badge: "SAYLOR UNIVERSITY • 2026",
+    year: "2026",
+    grade: "86.3% GRADE",
     title: "Software Engineering",
     issuer: "Saylor University (USA)",
-    year: "2026",
-    status: "Graduated / Completed",
-    highlight: "Formal US-accredited curriculum in software design & engineering discipline.",
-    modules: ["Object-Oriented Architecture", "SDLC & Agile Engineering", "Requirements & Validation", "Modular System Design"],
-    accent: "gold",
+    summary:
+      "Completed the accredited Software Engineering program from Saylor University (USA) achieving an 86.3% final grade across architecture, SDLC, and testing.",
+    tags: ["86.3% Score", "Software Architecture", "SDLC & QA", "USA Credential"],
+    image: "/images/achievements/academic-certificate-crest.jpg",
   },
   {
-    id: "national-uni-bscs",
-    code: "CREDENTIAL 02",
-    badge: "NATIONAL UNIVERSITY, PAKISTAN",
-    title: "BS Computer Science",
-    issuer: "National University, Pakistan",
-    year: "In Progress",
-    status: "Active CS Scholar",
-    highlight: "Core theoretical & applied foundation in computing, algorithms, AI, and distributed systems.",
-    modules: ["Data Structures & Algorithms", "Operating Systems & DBMS", "Artificial Intelligence", "Computer Networks"],
-    accent: "dark",
+    id: "aws-cloud",
+    year: "CLOUD TRACK",
+    grade: "AWS CLOUD",
+    title: "Cloud Computing & Infrastructure",
+    issuer: "Amazon Web Services (AWS) Curriculum",
+    summary:
+      "Hands-on Cloud Computing training focused on AWS cloud architecture, virtual compute, scalable storage, cloud security, and production hosting.",
+    tags: ["AWS Services", "Cloud Architecture", "Scalable Deployments"],
+    image: "/images/achievements/cloud-database-hack.jpg",
   },
   {
-    id: "cloud-computing-track",
-    code: "CREDENTIAL 03",
-    badge: "CLOUD ARCHITECTURE TRACK",
-    title: "Cloud Computing & Scalable Systems",
-    issuer: "Cloud Engineering & DevOps Specialization",
-    year: "2025 — 2026",
-    status: "Active Specialization",
-    highlight: "Engineering resilient cloud deployments with containers, serverless functions, and CI/CD.",
-    modules: ["Cloud Infrastructure (AWS / GCP)", "Docker & Containerization", "Serverless & Edge Functions", "Distributed Caching"],
-    accent: "gold",
+    id: "smit-mern",
+    year: "ONGOING",
+    grade: "SMIT • SAYLANI",
+    title: "Web App & MERN Stack Development",
+    issuer: "Saylani Mass IT Training (SMIT) & Online",
+    summary:
+      "Advancing full-stack Web Application engineering and the MERN Stack (MongoDB, Express, React, Node.js) through practical builds at Saylani Institute (SMIT) & online labs.",
+    tags: ["MERN Stack", "React & Node.js", "MongoDB & Express", "Web Apps"],
+    image: "/images/achievements/community-sprint-award.jpg",
   },
   {
-    id: "ai-engineering-track",
-    code: "CREDENTIAL 04",
-    badge: "3+ YEARS APPLIED TRACK",
-    title: "Web Apps & Applied AI Engineering",
-    issuer: "Production Web & Generative AI Track",
-    year: "2023 — 2026",
-    status: "Production Verified",
-    highlight: "Three years of hands-on full-stack web engineering paired with modern LLM & RAG workflows.",
-    modules: ["Gemini / OpenAI Tool Calling", "RAG & Vector Retrieval", "Full-Stack TypeScript", "Performance Engineering"],
-    accent: "dark",
+    id: "haris-web",
+    year: "FOUNDATION",
+    grade: "HARIS INSTITUTE",
+    title: "Frontend Web Foundations (HTML, CSS & JS)",
+    issuer: "Haris Institute",
+    summary:
+      "Started structured web development training at Haris Institute, building semantic HTML5, responsive CSS3 layouts, and interactive core JavaScript.",
+    tags: ["HTML5", "CSS3", "Core JavaScript", "Responsive UI"],
+    image: "/images/achievements/ai-hackathon-win.jpg",
+  },
+  {
+    id: "dit-american",
+    year: "2023",
+    grade: "DIPLOMA (DIT)",
+    title: "Diploma in Information Technology (DIT)",
+    issuer: "American Language & Computer Science Institute, Saddar Peshawar",
+    summary:
+      "Completed one-year Diploma in Information Technology right after Matriculation in 2023 — strengthening core databases, computing systems, and IT engineering.",
+    tags: ["DIT Diploma", "IT Systems", "Databases", "Peshawar"],
+    image: "/images/achievements/academic-certificate-crest.jpg",
+  },
+  {
+    id: "cit-media-american",
+    year: "2022",
+    grade: "CIT & DESIGN",
+    title: "CIT, Graphic Design & Video Editing",
+    issuer: "American Language & Computer Science Institute, Saddar Peshawar",
+    summary:
+      "Earned multi-disciplinary certification in Certificate in Information Technology (CIT), Graphic Design, and Video Editing — building strong visual & product sensibility early on.",
+    tags: ["CIT Certificate", "Graphic Design", "Video Editing", "Visual Craft"],
+    image: "/images/achievements/national-comp-trophy.jpg",
   },
 ];
 
 export const HACKATHONS = [
   {
     number: "01",
-    tag: "AI & AGENTS SPRINT",
-    title: "Autonomous Academic & Code Copilot",
-    role: "Lead Architect & AI Engineer",
-    duration: "48-Hour Build",
+    rank: "1ST POSITION",
+    event: "Cerebras & OpenAI Hackathon",
+    title: "1st Place — High-Speed AI Systems Build",
+    location: "Global / AI Sprint",
+    highlight: "Winner • 1st Position",
     summary:
-      "Architected an AI study and code-review assistant combining document chunking, context-aware Q&A, and instant quiz generation with sub-second streaming responses.",
-    stack: ["Next.js", "Gemini API", "RAG Pipeline", "TailwindCSS"],
-    outcome: "Rapid prototype-to-demo delivery under tight hackathon constraints",
+      "Engineered a flagship real-time AI application combining Cerebras rapid inference speed with OpenAI reasoning workflows — standing out among competing builders to clinch 1st Position.",
+    insight:
+      "Speed in AI unlocks entirely new user experiences: when intelligence responds instantaneously, software feels genuinely alive.",
+    stack: ["Cerebras API", "OpenAI", "Next.js", "Streaming AI"],
+    image: "/images/achievements/ai-hackathon-win.jpg",
   },
   {
     number: "02",
-    tag: "CLOUD INFRASTRUCTURE",
-    title: "Distributed Dispatch & Telemetry Hub",
-    role: "Cloud & Backend Lead",
-    duration: "36-Hour Sprint",
+    rank: "1ST POSITION",
+    event: "National Competition — Peshawar",
+    title: "1st Place — National Tech & Coding Competition",
+    location: "Peshawar, Pakistan",
+    highlight: "Champion • 1st Position",
     summary:
-      "Built a multi-service telemetry and real-time order dispatch engine using containerized REST/WebSocket workers and automated health probes for high concurrency.",
-    stack: ["Node.js", "Docker", "PostgreSQL", "Edge Cache"],
-    outcome: "Zero dropped events under simulated burst load testing",
+      "Competed at the National Peshawar competition event, delivering clean software engineering problem-solving and system design precision to earn 1st Position overall.",
+    insight:
+      "Preparation meets clarity under pressure — simple, reliable code always outperforms over-engineered complexity.",
+    stack: ["Full-Stack Systems", "Problem Solving", "Architecture", "Presentation"],
+    image: "/images/achievements/national-comp-trophy.jpg",
   },
   {
     number: "03",
-    tag: "ED-TECH CHALLENGE",
-    title: "Campus ERP & Smart Attendance Engine",
-    role: "Full-Stack System Designer",
-    duration: "Product Hackathon",
+    rank: "2ND POSITION",
+    event: "Clerk & Supabase Hackathon",
+    title: "2nd Place — Full-Stack Auth & Realtime Platform",
+    location: "Product Build Sprint",
+    highlight: "Runner-Up • 2nd Position",
     summary:
-      "Prototyped a unified student portal automating faculty attendance, instant GPA calculation, and printable academic transcripts that evolved into a shipped production ERP.",
-    stack: ["React", "Express", "MongoDB", "Chart.js"],
-    outcome: "Turned hackathon concept into production deployment",
+      "Designed and shipped an end-to-end authenticated web application powered by Clerk multi-session auth and Supabase PostgreSQL realtime tables, securing 2nd Position.",
+    insight:
+      "Secure identity plus reactive cloud data transforms a weekend idea into a scalable software product.",
+    stack: ["Clerk Auth", "Supabase", "React", "PostgreSQL"],
+    image: "/images/achievements/cloud-database-hack.jpg",
   },
   {
     number: "04",
-    tag: "STAGE & LEADERSHIP",
-    title: "University Tech Keynote & Engineering Talks",
-    role: "Speaker & Technical Mentor",
-    duration: "National University, PK",
+    rank: "2ND POSITION",
+    event: "Saylani (SMIT) Hackathon Event",
+    title: "2nd Place — Saylani Tech & Web Build Event",
+    location: "Saylani Institute (SMIT)",
+    highlight: "Runner-Up • 2nd Position",
     summary:
-      "Speaking on stage and mentoring CS peers on modern Software Engineering, AI workflows, cloud deployment practices, and breaking into international freelance consulting.",
-    stack: ["Software Architecture", "AI Workflows", "Cloud Career", "Mentorship"],
-    outcome: "Guiding emerging developers from classroom code to shipped products",
+      "Built a clean, high-utility web product using the MERN architecture during the Saylani Mass IT Training (SMIT) tech event, earning 2nd Position recognition.",
+    insight:
+      "Community hackathons sharpen real-world collaboration, clean handoffs, and user-first execution.",
+    stack: ["MERN Stack", "React", "Node.js", "UI/UX"],
+    image: "/images/achievements/community-sprint-award.jpg",
+  },
+  {
+    number: "05",
+    rank: "4TH POSITION",
+    event: "Notion Peshawar Hackathon",
+    title: "Top 4 — Notion Productivity & Workflow Hackathon",
+    location: "Peshawar, Pakistan",
+    highlight: "Top 4 Finish • 4th Position",
+    summary:
+      "Prototyped a structured productivity workspace & automation concept at the Notion Peshawar Hackathon, placing 4th overall in a highly competitive builder lineup.",
+    insight:
+      "Every intense sprint adds sharper architectural judgment, faster prototyping discipline, and clearer product thinking.",
+    stack: ["Workflow Automation", "React", "Productivity UI", "Pitching"],
+    image: "/images/achievements/academic-certificate-crest.jpg",
+  },
+];
+
+export const SKILLS_CATEGORIES = [
+  {
+    category: "WEB & MERN STACK",
+    description: "Core frontend & backend engineering technologies for modern web apps.",
+    skills: ["React", "Next.js", "TypeScript", "JavaScript (ES6+)", "Node.js & Express", "MongoDB", "PostgreSQL / Supabase", "TailwindCSS"],
+  },
+  {
+    category: "AI & INTELLIGENT SYSTEMS",
+    description: "Fast AI inference, agentic workflows, and LLM product development.",
+    skills: ["OpenAI APIs", "Cerebras Inference", "Gemini API", "RAG & Vector Search", "Prompt Architecture", "Clerk Auth Workflows", "Python Foundations", "Streaming AI UIs"],
+  },
+  {
+    category: "CLOUD COMPUTING & DEVOPS",
+    description: "Cloud architecture foundations and reliable deployment systems.",
+    skills: ["AWS Cloud Core", "Docker & Containers", "REST & GraphQL APIs", "Serverless Edge", "Git & GitHub CI/CD", "Database Modeling", "Cloud Storage & Auth", "Performance Tuning"],
+  },
+  {
+    category: "DESIGN, MEDIA & MOTION",
+    description: "Editorial UI design, GSAP choreography, graphics, and visual polish.",
+    skills: ["GSAP ScrollTrigger", "Figma Design Systems", "Three.js & Canvas", "Graphic Design", "Video Editing", "Responsive Scaling", "Clean Typography", "Micro-Interactions"],
+  },
+];
+
+export const EXPERIENCE_TIMELINE = [
+  {
+    year: "2025 — Present",
+    role: "BS Computer Science (3rd Semester) & MERN / Web Developer",
+    organization: "National University of Pakistan (Islamabad) & SMIT (Saylani)",
+    period: "2025 — Present",
+    description:
+      "Pursuing BS Computer Science in Islamabad while advancing full-stack MERN & Web Application development at Saylani (SMIT) and winning podium placements across national & global hackathons.",
+    technologies: ["BS CS (Sem 3)", "MERN Stack", "OpenAI / Cerebras", "Clerk & Supabase"],
+  },
+  {
+    year: "2024 — Present",
+    role: "Freelance Web, AI & Full-Stack Engineer",
+    organization: "Independent Global Client Commissions (2+ Years)",
+    period: "2024 — Present",
+    description:
+      "Delivered school ERP portals, online learning platforms, live pizza dispatch ordering apps, and editorial e-commerce storefronts for clients with responsive polish and high uptime.",
+    technologies: ["Next.js", "React", "Node.js", "TailwindCSS", "AWS Cloud", "GSAP"],
+  },
+  {
+    year: "2023 — 2026",
+    role: "Software Engineering (86.3%) & AWS Cloud Computing Track",
+    organization: "Saylor University (USA) • AWS • FSc College • Haris Institute",
+    period: "2023 — 2026",
+    description:
+      "Completed FSc/FA (Federal Govt College, 2023–2025), earned 86.3% in Software Engineering from Saylor University (USA), trained in AWS Cloud Computing, and built frontend roots at Haris Institute.",
+    technologies: ["Saylor SWE 86.3%", "AWS Cloud", "HTML/CSS/JS", "FSc College"],
+  },
+  {
+    year: "2022 — 2023",
+    role: "DIT Diploma, CIT, Graphic Design & Video Editing",
+    organization: "American Language & Computer Science Institute (Saddar Peshawar) & Itefaq Model School",
+    period: "2022 — 2023",
+    description:
+      "Earned CIT, Graphic Design & Video Editing certification (2022), completed Matriculation at Itefaq Model School (2023), followed immediately by Diploma in Information Technology (DIT, 2023).",
+    technologies: ["DIT (2023)", "Matric (2023)", "CIT (2022)", "Graphic & Video"],
   },
 ];
 
@@ -280,19 +373,18 @@ export const CLIENT_TESTIMONIALS = [
   },
 ];
 
-// Backward-compatible alias if any component imports TESTIMONIALS
 export const TESTIMONIALS = CLIENT_TESTIMONIALS.map((t) => ({
   ...t,
   avatar: "/images/abubakar-podium.jpg",
 }));
 
 export const CREATIVE_PROCESS = [
-  { number: "01", name: "DISCOVER", detail: "Deep dive into product goals, AI/cloud fit, and technical constraints." },
-  { number: "02", name: "ARCHITECT", detail: "Design database schemas, API contracts, and cloud deployment strategy." },
-  { number: "03", name: "DESIGN", detail: "Shape editorial typography, visual hierarchy, and responsive components." },
-  { number: "04", name: "ENGINEER", detail: "Build clean, type-safe full-stack code, AI pipelines, and GSAP motion." },
-  { number: "05", name: "VERIFY", detail: "Rigorous cross-device testing, security checks, and speed profiling." },
-  { number: "06", name: "SHIP & SCALE", detail: "Zero-downtime cloud deployment, CI/CD monitoring, and post-launch support." },
+  { number: "01", name: "DISCOVER", detail: "Clarify goals, user bottlenecks, AI/cloud opportunities, and scope." },
+  { number: "02", name: "ARCHITECT", detail: "Design schemas, Clerk/Supabase auth models, and API contracts." },
+  { number: "03", name: "DESIGN", detail: "Craft clean typography, cohesive color harmony, and intuitive flows." },
+  { number: "04", name: "ENGINEER", detail: "Write modular MERN/Next.js code, LLM pipelines, and GSAP motion." },
+  { number: "05", name: "VERIFY", detail: "Audit mobile responsiveness, console health, speed, and security." },
+  { number: "06", name: "LAUNCH", detail: "Deploy cleanly to AWS/cloud edge with lasting post-launch support." },
 ];
 
 export const CATEGORIES = ["ALL", "SOFTWARE", "WEB & APPS", "DESIGN SYSTEMS", "CREATIVE & 3D"];
@@ -551,7 +643,7 @@ export const PROJECTS = [
     title: "National University Digital Campus",
     tagline: "Higher-education university web portal with research repository & student hub",
     category: "SOFTWARE",
-    year: "2024",
+    year: "2025",
     client: "National University System",
     role: "Full-Stack Software Engineer",
     timeline: "3 Months",

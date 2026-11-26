@@ -1,68 +1,39 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Flame, Terminal, Zap, Mic } from "lucide-react";
+import { Trophy, ChevronLeft, ChevronRight, Quote, MapPin, Sparkles } from "lucide-react";
 import { HACKATHONS } from "../data/portfolioData";
+import { soundEngine } from "../utils/audioUtils";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export default function HackathonsSection() {
   const sectionRef = useRef(null);
-  const marqueeRef = useRef(null);
-  const cardsRef = useRef([]);
+  const slideStageRef = useRef(null);
+  const [activeIdx, setActiveIdx] = useState(0);
+
+  const current = HACKATHONS[activeIdx];
 
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
-
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        ".hack-head-reveal",
-        { y: 30, opacity: 0 },
+        ".hack-reveal",
+        { y: 26, opacity: 0.12 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.9,
-          stagger: 0.1,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: section,
-            start: "top 80%",
-            once: true,
-          },
-        }
-      );
-
-      if (marqueeRef.current) {
-        gsap.to(marqueeRef.current, {
-          xPercent: -15,
-          ease: "none",
-          scrollTrigger: {
-            trigger: section,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 0.9,
-          },
-        });
-      }
-
-      gsap.fromTo(
-        cardsRef.current.filter(Boolean),
-        { y: 24, opacity: 0.15, scale: 0.98 },
-        {
-          y: 0,
-          opacity: 1,
-          scale: 1,
-          duration: 0.52,
-          stagger: 0.055,
+          duration: 0.75,
+          stagger: 0.08,
           ease: "power3.out",
           clearProps: "transform,opacity",
           scrollTrigger: {
-            trigger: ".hack-cards-grid",
-            start: "top 92%",
+            trigger: section,
+            start: "top 86%",
             once: true,
           },
         }
@@ -72,132 +43,186 @@ export default function HackathonsSection() {
     return () => ctx.revert();
   }, []);
 
+  const animateSlideChange = (nextIdx) => {
+    soundEngine.playClick();
+    setActiveIdx(nextIdx);
+    if (slideStageRef.current) {
+      gsap.fromTo(
+        slideStageRef.current,
+        { opacity: 0.25, y: 14, scale: 0.99 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out", clearProps: "transform,opacity" }
+      );
+    }
+  };
+
+  const handlePrev = () => {
+    animateSlideChange(activeIdx === 0 ? HACKATHONS.length - 1 : activeIdx - 1);
+  };
+
+  const handleNext = () => {
+    animateSlideChange((activeIdx + 1) % HACKATHONS.length);
+  };
+
   return (
     <section
       id="hackathons"
       ref={sectionRef}
-      className="relative w-full bg-[#0D111C] text-[#FAF8F5] py-18 sm:py-24 lg:py-28 px-5 sm:px-8 lg:px-14 overflow-hidden"
+      className="relative w-full bg-[#F5EFE4] text-[#16181D] py-18 sm:py-24 lg:py-28 px-5 sm:px-8 lg:px-14 border-y border-[#E5DAC6] overflow-hidden"
     >
-      {/* Background Subtle Architectural Grid */}
-      <div
-        className="absolute inset-0 opacity-[0.14] pointer-events-none"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, rgba(214,161,61,0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(214,161,61,0.18) 1px, transparent 1px)",
-          backgroundSize: "76px 76px",
-        }}
-        aria-hidden="true"
-      />
-
-      {/* Scrubbed Typographic Banner */}
-      <div
-        ref={marqueeRef}
-        className="hidden md:block whitespace-nowrap font-display text-[5.5rem] lg:text-[7.5rem] font-black uppercase tracking-tight text-white/[0.03] leading-none pointer-events-none select-none mb-2"
-        aria-hidden="true"
-      >
-        HACKATHONS • AI SPRINTS • CLOUD ARCHITECTURE • RAPID BUILDS • KEYNOTES •
-      </div>
-
-      <div className="relative z-10 max-w-7xl mx-auto">
-        {/* Top Split Header + Podium Keynote Callout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12 sm:mb-16">
-          <div className="lg:col-span-7 hack-head-reveal">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/8 border border-[#D6A13D]/40 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#F2CE84] mb-4">
-              <Flame className="w-3.5 h-3.5 text-[#D6A13D]" />
-              <span>HACKATHONS &amp; RAPID INNOVATION</span>
+      <div className="max-w-7xl mx-auto">
+        {/* Clean Editorial Section Header */}
+        <div className="hack-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+          <div>
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-[#E5DAC6] font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#A87938] mb-3.5 shadow-2xs">
+              <Trophy className="w-3.5 h-3.5 text-[#A87938]" />
+              <span>COMPETITIVE SPRINT WINS • 01 — 05</span>
             </div>
-
-            <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.5rem] font-black uppercase tracking-tight text-white leading-[1.02]">
-              SHIPPING UNDER <span className="text-[#D6A13D]">PRESSURE.</span>
+            <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.4rem] font-black uppercase tracking-tight text-[#16181D] leading-[1.02]">
+              HACKATHONS &amp; <span className="text-[#A87938]">PODIUMS</span>
             </h2>
-
-            <p className="text-sm sm:text-base lg:text-lg text-[#AEB6C8] mt-4 max-w-2xl leading-relaxed">
-              Beyond client production systems, I thrive in rapid AI &amp; cloud build sprints, campus engineering talks, and architecture challenges — turning raw concepts into working prototypes within hours.
-            </p>
           </div>
 
-          <div className="lg:col-span-5 hack-head-reveal">
-            <div className="flex items-center gap-4 p-4 sm:p-5 rounded-3xl bg-[#151B2B] border border-[#D6A13D]/35 shadow-lg">
-              <img
-                src="/images/abubakar-podium.jpg"
-                alt="Abubakar speaking on stage"
-                className="w-20 h-24 sm:w-24 sm:h-28 rounded-2xl object-cover object-top shrink-0 border border-[#D6A13D]/45"
-                loading="lazy"
-              />
-              <div className="min-w-0">
-                <div className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#D6A13D] mb-1">
-                  <Mic className="w-3 h-3" />
-                  <span>TECH SPEAKER &amp; BUILDER</span>
-                </div>
-                <h3 className="font-serif text-lg sm:text-xl font-bold text-white leading-snug">
-                  From Stage Keynotes to Live Code
-                </h3>
-                <p className="text-xs text-[#9CA6BA] mt-1 leading-relaxed">
-                  Mentoring students &amp; pitching AI/Cloud prototypes at National University, Pakistan.
-                </p>
-              </div>
-            </div>
-          </div>
+          <p className="text-sm sm:text-base text-[#525560] max-w-md leading-relaxed">
+            Real competition milestones — from <strong className="text-[#16181D]">1st Position at Cerebras &amp; OpenAI</strong> and <strong className="text-[#16181D]">Peshawar National Competition</strong> to <strong className="text-[#16181D]">Clerk/Supabase</strong>, <strong className="text-[#16181D]">Saylani</strong>, and <strong className="text-[#16181D]">Notion</strong>.
+          </p>
         </div>
 
-        {/* 4 Hackathon Cards Grid */}
-        <div className="hack-cards-grid grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-          {HACKATHONS.map((item, idx) => (
-            <article
-              key={item.number}
-              ref={(el) => (cardsRef.current[idx] = el)}
-              className="group relative rounded-3xl p-6 sm:p-8 bg-[#141A29]/90 border border-white/10 hover:border-[#D6A13D]/60 transition-all duration-300 hover:-translate-y-1 flex flex-col justify-between overflow-hidden"
-            >
-              <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#D6A13D] via-[#F2CE84] to-transparent opacity-40 group-hover:opacity-100 transition-opacity" />
-
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                  <div className="inline-flex items-center gap-2">
-                    <span className="font-mono text-xs font-bold text-[#D6A13D]">
-                      {item.number} //
-                    </span>
-                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-white/75">
-                      {item.tag}
-                    </span>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/6 border border-white/12 font-mono text-[10px] font-semibold text-[#F2CE84]">
-                    <Zap className="w-3 h-3 text-[#D6A13D]" />
-                    {item.duration}
-                  </span>
-                </div>
-
-                <h3 className="font-display text-xl sm:text-2xl font-extrabold text-white tracking-tight mb-2 group-hover:text-[#F2CE84] transition-colors">
-                  {item.title}
-                </h3>
-
-                <span className="block font-mono text-xs text-[#D6A13D] mb-3">
-                  Role: {item.role}
+        {/* Clickable Numbered Selector Bar */}
+        <div className="hack-reveal flex flex-wrap items-center gap-2 mb-6 sm:mb-8">
+          {HACKATHONS.map((item, idx) => {
+            const isActive = idx === activeIdx;
+            return (
+              <button
+                key={item.number}
+                onClick={() => animateSlideChange(idx)}
+                className={`px-3.5 sm:px-4.5 py-2 rounded-full font-mono text-xs font-bold transition-all duration-300 cursor-pointer flex items-center gap-2 border ${
+                  isActive
+                    ? "bg-[#16181D] text-white border-[#16181D] shadow-sm"
+                    : "bg-white text-[#525560] border-[#E5DAC6] hover:border-[#A87938] hover:text-[#16181D]"
+                }`}
+              >
+                <span className={isActive ? "text-[#D6A13D]" : "text-[#A87938]"}>
+                  {item.number}
                 </span>
+                <span className="truncate max-w-[160px] sm:max-w-none">{item.event}</span>
+                <span
+                  className={`hidden sm:inline px-2 py-0.5 rounded-full text-[9.5px] ${
+                    isActive ? "bg-white/15 text-[#F4D594]" : "bg-[#FAF6EE] text-[#A87938]"
+                  }`}
+                >
+                  {item.rank}
+                </span>
+              </button>
+            );
+          })}
+        </div>
 
-                <p className="text-sm text-[#B2BACB] leading-relaxed mb-5">
-                  {item.summary}
-                </p>
+        {/* Main Interactive Animated Slider Card */}
+        <div
+          ref={slideStageRef}
+          className="hack-reveal rounded-3xl bg-white border border-[#E5DAC6] shadow-[0_20px_55px_rgba(22,24,29,0.06)] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch"
+        >
+          {/* Left Visual Image Showcase */}
+          <div className="lg:col-span-5 relative min-h-[250px] sm:min-h-[320px] lg:min-h-[420px] bg-[#FAF6EE] border-b lg:border-b-0 lg:border-r border-[#E5DAC6] overflow-hidden">
+            <img
+              src={current.image}
+              alt={`${current.event} showcase`}
+              className="w-full h-full object-cover"
+              loading="eager"
+            />
+            <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#16181D] text-white font-mono text-[11px] font-bold uppercase tracking-wider shadow-md">
+              <Trophy className="w-3.5 h-3.5 text-[#D6A13D]" />
+              <span>{current.rank}</span>
+            </div>
+            <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2 px-3.5 py-2 rounded-2xl bg-white/92 backdrop-blur-sm border border-[#E5DAC6]">
+              <span className="font-mono text-[11px] font-bold text-[#16181D] truncate">
+                {current.highlight}
+              </span>
+              <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[#A87938] shrink-0">
+                <MapPin className="w-3 h-3" />
+                {current.location}
+              </span>
+            </div>
+          </div>
+
+          {/* Right Narrative, Tech & Reflection Quote */}
+          <div className="lg:col-span-7 p-6 sm:p-9 lg:p-11 flex flex-col justify-between gap-6">
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[#A87938]">
+                  {current.number} // {current.event}
+                </span>
+                <span className="font-mono text-xs font-semibold text-[#686A73]">
+                  {activeIdx + 1} / {HACKATHONS.length}
+                </span>
               </div>
 
-              <div>
-                <div className="flex flex-wrap gap-1.5 mb-4">
-                  {item.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2.5 py-1 rounded-lg bg-[#0D111C] border border-white/10 font-mono text-[10.5px] font-semibold text-[#DCE2EE]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+              <h3 className="font-serif text-2xl sm:text-3xl lg:text-[2.2rem] font-bold text-[#16181D] leading-snug mb-3">
+                {current.title}
+              </h3>
 
-                <div className="pt-3.5 border-t border-white/10 flex items-center gap-2 text-xs font-mono text-[#F2CE84]">
-                  <Terminal className="w-3.5 h-3.5 shrink-0 text-[#D6A13D]" />
-                  <span>{item.outcome}</span>
+              <p className="text-sm sm:text-base text-[#4A4D58] leading-relaxed mb-6">
+                {current.summary}
+              </p>
+
+              {/* Thoughtful Engineering Insight ("Achi Bate") */}
+              <div className="p-4 sm:p-5 rounded-2xl bg-[#FAF6EE] border border-[#E5DAC6] mb-6">
+                <div className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-widest text-[#A87938] mb-1.5">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>KEY TAKEAWAY</span>
                 </div>
+                <blockquote className="font-serif italic text-sm sm:text-base text-[#23252E] leading-relaxed flex items-start gap-2">
+                  <Quote className="w-4 h-4 text-[#A87938] shrink-0 mt-1" />
+                  <span>“{current.insight}”</span>
+                </blockquote>
               </div>
-            </article>
-          ))}
+
+              <div className="flex flex-wrap gap-2">
+                {current.stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-3 py-1 rounded-full bg-[#FAF8F5] border border-[#E5DAC6] font-mono text-[11px] font-semibold text-[#16181D]"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Slider Controls */}
+            <div className="pt-5 border-t border-[#E5DAC6] flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                {HACKATHONS.map((_, idx) => (
+                  <button
+                    key={idx}
+                    onClick={() => animateSlideChange(idx)}
+                    aria-label={`Go to hackathon slide ${idx + 1}`}
+                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                      idx === activeIdx ? "w-7 bg-[#A87938]" : "w-2 bg-[#D8CBB3] hover:bg-[#A87938]/60"
+                    }`}
+                  />
+                ))}
+              </div>
+
+              <div className="flex items-center gap-2.5">
+                <button
+                  onClick={handlePrev}
+                  className="w-10 h-10 rounded-full border border-[#E5DAC6] bg-[#FAF8F5] hover:bg-[#16181D] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                  aria-label="Previous Hackathon"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  onClick={handleNext}
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#16181D] hover:bg-[#A87938] text-white font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                  aria-label="Next Hackathon"
+                >
+                  <span>Next</span>
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

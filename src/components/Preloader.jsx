@@ -67,7 +67,7 @@ export default function Preloader({ onComplete }) {
         </div>
 
         {/* Animated Subtitle */}
-        <div className="preloader-sub">SOFTWARE ENGINEER / WEB DEVELOPER</div>
+        <div className="preloader-sub">SOFTWARE ENGINEER • AI &amp; MERN STACK</div>
       </div>
     </div>
   );

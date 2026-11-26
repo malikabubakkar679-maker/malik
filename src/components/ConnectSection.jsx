@@ -23,15 +23,15 @@ import { sendContactEmail } from "../utils/resendEmail";
 gsap.registerPlugin(ScrollTrigger);
 
 const PROJECT_TOPICS = [
-  { id: "fullstack", label: "Full-Stack Web App", icon: Laptop },
+  { id: "fullstack", label: "MERN / Full-Stack Web", icon: Laptop },
   { id: "ai", label: "AI & LLM System", icon: Cpu },
-  { id: "cloud", label: "Cloud & Backend API", icon: Cloud },
-  { id: "uiux", label: "GSAP UI & Design", icon: Palette },
+  { id: "cloud", label: "AWS & Cloud Architecture", icon: Cloud },
+  { id: "uiux", label: "Classic UI & Motion", icon: Palette },
 ];
 
 export default function ConnectSection() {
   const sectionRef = useRef(null);
-  const [selectedTopic, setSelectedTopic] = useState("Full-Stack Web App");
+  const [selectedTopic, setSelectedTopic] = useState("MERN / Full-Stack Web");
   const [copied, setCopied] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
@@ -50,16 +50,17 @@ export default function ConnectSection() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ".connect-reveal",
-        { y: 34, opacity: 0 },
+        { y: 28, opacity: 0.12 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.9,
-          stagger: 0.12,
+          duration: 0.75,
+          stagger: 0.1,
           ease: "power3.out",
+          clearProps: "transform,opacity",
           scrollTrigger: {
             trigger: section,
-            start: "top 82%",
+            start: "top 86%",
             once: true,
           },
         }
@@ -98,7 +99,7 @@ export default function ConnectSection() {
           particleCount: 90,
           spread: 75,
           origin: { y: 0.65 },
-          colors: ["#D6A13D", "#121214", "#FAF8F5", "#10B981"],
+          colors: ["#D6A13D", "#16181D", "#FAF8F5", "#10B981"],
         });
       } catch {
         // Safe fallback
@@ -112,74 +113,68 @@ export default function ConnectSection() {
     <section
       id="connect"
       ref={sectionRef}
-      className="relative w-full bg-[#F4ECE0] text-[#121214] py-18 sm:py-24 lg:py-28 px-5 sm:px-8 lg:px-14 border-t border-[#D6A13D]/30 overflow-hidden"
+      className="relative w-full bg-[#F5EFE4] text-[#16181D] py-18 sm:py-24 lg:py-28 px-5 sm:px-8 lg:px-14 border-t border-[#E5DAC6] overflow-hidden"
     >
-      <div
-        className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_top,rgba(214,161,61,0.14)_0%,transparent_65%)]"
-        aria-hidden="true"
-      />
-
       <div className="relative z-10 max-w-7xl mx-auto">
-        {/* Section Title */}
         <div className="connect-reveal text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#D6A13D]/40 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#A87938] mb-4 shadow-xs">
-            <Sparkles className="w-3.5 h-3.5 text-[#D6A13D]" />
-            <span>LET&apos;S CONNECT &amp; COLLABORATE</span>
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-[#E5DAC6] font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#A87938] mb-4 shadow-2xs">
+            <Sparkles className="w-3.5 h-3.5 text-[#A87938]" />
+            <span>LET&apos;S CONNECT</span>
           </div>
 
-          <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.7rem] font-black uppercase tracking-tight text-[#121214] leading-[1.02]">
+          <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.5rem] font-black uppercase tracking-tight text-[#16181D] leading-[1.02]">
             START YOUR NEXT{" "}
             <span className="font-serif italic font-semibold text-[#A87938] normal-case tracking-normal">
               Project With Me.
             </span>
           </h2>
 
-          <p className="text-sm sm:text-base lg:text-lg text-[#4A4D58] mt-4 leading-relaxed">
-            Need a scalable web platform, AI integration, cloud system, or full-time engineering partner? Reach out directly and let&apos;s build something remarkable.
+          <p className="text-sm sm:text-base lg:text-lg text-[#525560] mt-4 leading-relaxed">
+            Looking for a full-stack MERN developer, AI integration engineer, AWS cloud collaborator, or freelance partner? Let&apos;s connect.
           </p>
         </div>
 
-        {/* Split Connect Workspace */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-9 items-stretch">
-          {/* Left Panel: Dark Luxury Connect Console */}
-          <div className="connect-reveal lg:col-span-5 rounded-3xl p-7 sm:p-9 bg-[#12141C] text-[#FAF8F5] border border-[#282D3D] shadow-[0_24px_60px_rgba(12,15,24,0.16)] flex flex-col justify-between gap-7">
+        {/* Unified Clean Warm Ivory Split Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          {/* Left Panel: Clean Champagne Card */}
+          <div className="connect-reveal lg:col-span-5 rounded-3xl p-7 sm:p-9 bg-[#FFFDF9] border border-[#E5DAC6] shadow-[0_14px_40px_rgba(22,24,29,0.04)] flex flex-col justify-between gap-7">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/12 border border-emerald-400/35 text-emerald-300 font-mono text-[10.5px] font-bold uppercase tracking-wider mb-5">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>AVAILABLE FOR WORK • FREELANCE &amp; REMOTE</span>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-mono text-[10.5px] font-bold uppercase tracking-wider mb-5">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span>AVAILABLE FOR FREELANCE &amp; REMOTE WORK</span>
               </div>
 
-              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white leading-snug mb-2">
+              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#16181D] leading-snug mb-2">
                 Direct Channels
               </h3>
-              <p className="text-sm text-[#A5AEC0] leading-relaxed">
-                Abubakar responds personally within 24 hours with project architecture ideas, scope clarity, and delivery timeline.
+              <p className="text-sm text-[#525560] leading-relaxed">
+                Abubakar reviews every message personally and replies within 24 hours with technical clarity and timelines.
               </p>
 
               {/* Email Copy Box */}
-              <div className="mt-6 p-4 rounded-2xl bg-white/6 border border-white/10">
-                <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#D6A13D] block mb-1.5">
+              <div className="mt-6 p-4 rounded-2xl bg-[#FAF6EE] border border-[#E5DAC6]">
+                <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#A87938] block mb-1.5">
                   DIRECT INBOX
                 </span>
                 <div className="flex items-center justify-between gap-2">
                   <a
                     href={`mailto:${PERSONAL_INFO.email}`}
-                    className="font-sans text-sm sm:text-base font-bold text-white hover:text-[#F2CE84] transition-colors truncate"
+                    className="font-sans text-sm sm:text-base font-bold text-[#16181D] hover:text-[#A87938] transition-colors truncate"
                   >
                     {PERSONAL_INFO.email}
                   </a>
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="p-2.5 rounded-xl bg-white/10 hover:bg-[#D6A13D] hover:text-[#121214] text-white transition-colors shrink-0 cursor-pointer"
+                    className="p-2.5 rounded-xl bg-white border border-[#E5DAC6] hover:bg-[#16181D] hover:text-white text-[#16181D] transition-colors shrink-0 cursor-pointer"
                     aria-label="Copy email address"
                     title="Copy email"
                   >
-                    {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                    {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
                   </button>
                 </div>
                 {copied && (
-                  <span className="text-xs text-emerald-400 font-medium mt-1.5 block">
+                  <span className="text-xs text-emerald-600 font-medium mt-1.5 block">
                     ✓ Copied to clipboard!
                   </span>
                 )}
@@ -193,41 +188,41 @@ export default function ConnectSection() {
                     href={soc.url}
                     target={soc.url.startsWith("http") ? "_blank" : undefined}
                     rel={soc.url.startsWith("http") ? "noopener noreferrer" : undefined}
-                    className="flex items-center justify-between px-4 py-3 rounded-xl bg-white/5 hover:bg-white/12 border border-white/10 hover:border-[#D6A13D]/60 text-xs sm:text-sm font-semibold text-white transition-all"
+                    className="flex items-center justify-between px-4 py-3 rounded-xl bg-[#FAF8F5] hover:bg-[#16181D] border border-[#E5DAC6] hover:border-[#16181D] text-xs sm:text-sm font-semibold text-[#16181D] hover:text-white transition-all group"
                   >
                     <span>{soc.label}</span>
-                    <ArrowUpRight className="w-4 h-4 text-[#D6A13D]" />
+                    <ArrowUpRight className="w-4 h-4 text-[#A87938] group-hover:text-white" />
                   </a>
                 ))}
               </div>
             </div>
 
-            <div className="pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#9BA5BA]">
+            <div className="pt-5 border-t border-[#E5DAC6] flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#525560]">
               <span className="inline-flex items-center gap-1.5">
-                <Globe className="w-3.5 h-3.5 text-[#D6A13D]" />
+                <Globe className="w-3.5 h-3.5 text-[#A87938]" />
                 {PERSONAL_INFO.location}
               </span>
-              <span className="text-[#F2CE84] font-bold">24H REPLY GUARANTEE</span>
+              <span className="text-[#A87938] font-bold">24H REPLY</span>
             </div>
           </div>
 
-          {/* Right Panel: Interactive Project Inquiry Form */}
-          <div className="connect-reveal lg:col-span-7 rounded-3xl p-7 sm:p-10 bg-white border border-[#E5DAC6] shadow-[0_20px_55px_rgba(32,35,43,0.06)]">
+          {/* Right Panel: Clean Project Inquiry Form */}
+          <div className="connect-reveal lg:col-span-7 rounded-3xl p-7 sm:p-10 bg-white border border-[#E5DAC6] shadow-[0_14px_40px_rgba(22,24,29,0.04)]">
             {status === "success" ? (
               <div className="h-full min-h-[340px] flex flex-col items-center justify-center text-center py-8">
                 <div className="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 mb-5 shadow-xs">
                   <CheckCircle2 className="w-8 h-8" />
                 </div>
-                <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#121214]">
+                <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#16181D]">
                   Message Sent Successfully!
                 </h3>
                 <p className="text-sm sm:text-base text-[#525560] max-w-md mt-3 leading-relaxed">
-                  Thank you for connecting with Abubakar. Your brief is saved and I will get back to you within 24 hours.
+                  Thank you for connecting with Abubakar. Your project details are saved and I will respond shortly.
                 </p>
                 <button
                   type="button"
                   onClick={() => setStatus("idle")}
-                  className="mt-7 px-6 py-3 rounded-full bg-[#121214] text-white hover:bg-[#D6A13D] hover:text-[#121214] font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                  className="mt-7 px-6 py-3 rounded-full bg-[#16181D] text-white hover:bg-[#A87938] font-mono text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
                 >
                   Send Another Message
                 </button>
@@ -236,7 +231,7 @@ export default function ConnectSection() {
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div>
                   <label className="block font-mono text-[11px] font-bold uppercase tracking-widest text-[#525560] mb-2.5">
-                    01. WHAT WOULD YOU LIKE TO BUILD?
+                    01. PROJECT CATEGORY
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {PROJECT_TOPICS.map((topic) => {
@@ -252,8 +247,8 @@ export default function ConnectSection() {
                           }}
                           className={`flex items-center gap-2.5 px-4 py-3 rounded-xl border text-xs sm:text-sm font-semibold text-left transition-all cursor-pointer ${
                             active
-                              ? "bg-[#121214] text-white border-[#121214] shadow-sm"
-                              : "bg-[#FAF8F5] text-[#2A2C34] border-[#E5DAC6] hover:border-[#D6A13D]"
+                              ? "bg-[#16181D] text-white border-[#16181D] shadow-2xs"
+                              : "bg-[#FAF8F5] text-[#2A2C34] border-[#E5DAC6] hover:border-[#A87938]"
                           }`}
                         >
                           <TopicIcon className={`w-4 h-4 shrink-0 ${active ? "text-[#D6A13D]" : "text-[#A87938]"}`} />
@@ -275,7 +270,7 @@ export default function ConnectSection() {
                       placeholder="e.g. Alex Morgan"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#E5DAC6] text-[#121214] placeholder-neutral-400 text-sm focus:outline-none focus:border-[#A87938] focus:bg-white transition-all"
+                      className="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#E5DAC6] text-[#16181D] placeholder-neutral-400 text-sm focus:outline-none focus:border-[#A87938] focus:bg-white transition-all"
                     />
                   </div>
                   <div>
@@ -288,19 +283,19 @@ export default function ConnectSection() {
                       placeholder="alex@company.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#E5DAC6] text-[#121214] placeholder-neutral-400 text-sm focus:outline-none focus:border-[#A87938] focus:bg-white transition-all"
+                      className="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#E5DAC6] text-[#16181D] placeholder-neutral-400 text-sm focus:outline-none focus:border-[#A87938] focus:bg-white transition-all"
                     />
                   </div>
                 </div>
 
                 <div>
                   <label className="block font-mono text-[11px] font-bold uppercase tracking-widest text-[#525560] mb-2">
-                    ESTIMATED SCOPE / BUDGET
+                    ESTIMATED BUDGET
                   </label>
                   <select
                     value={formData.budget}
                     onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#E5DAC6] text-[#121214] text-sm font-medium focus:outline-none focus:border-[#A87938] focus:bg-white transition-all"
+                    className="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#E5DAC6] text-[#16181D] text-sm font-medium focus:outline-none focus:border-[#A87938] focus:bg-white transition-all"
                   >
                     <option value="Under $2k (Sprint / Consultation)">Under $2k (Sprint / Consultation)</option>
                     <option value="$2k – $8k (Freelance MVP)">$2k – $8k (Freelance MVP)</option>
@@ -311,25 +306,25 @@ export default function ConnectSection() {
 
                 <div>
                   <label className="block font-mono text-[11px] font-bold uppercase tracking-widest text-[#525560] mb-2">
-                    PROJECT BRIEF &amp; GOALS *
+                    PROJECT DETAILS *
                   </label>
                   <textarea
                     rows={4}
                     required
-                    placeholder="Share your goals, timeline, AI/cloud requirements, or collaboration idea..."
+                    placeholder="Tell me about your goals, timeline, or collaboration idea..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    className="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#E5DAC6] text-[#121214] placeholder-neutral-400 text-sm focus:outline-none focus:border-[#A87938] focus:bg-white transition-all resize-y"
+                    className="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#E5DAC6] text-[#16181D] placeholder-neutral-400 text-sm focus:outline-none focus:border-[#A87938] focus:bg-white transition-all resize-y"
                   />
                 </div>
 
                 <button
                   type="submit"
                   disabled={status === "sending"}
-                  className="w-full py-4 rounded-xl bg-[#121214] hover:bg-[#D6A13D] text-white hover:text-[#121214] font-mono text-xs sm:text-sm font-bold uppercase tracking-widest flex items-center justify-center gap-2.5 transition-all duration-300 shadow-md cursor-pointer disabled:opacity-60"
+                  className="w-full py-4 rounded-xl bg-[#16181D] hover:bg-[#A87938] text-white font-mono text-xs sm:text-sm font-bold uppercase tracking-widest flex items-center justify-center gap-2.5 transition-all duration-300 shadow-sm cursor-pointer disabled:opacity-60"
                 >
                   <Mail className="w-4 h-4" />
-                  <span>{status === "sending" ? "SENDING MESSAGE..." : "SEND MESSAGE TO ABUBAKAR"}</span>
+                  <span>{status === "sending" ? "SENDING..." : "SEND MESSAGE"}</span>
                   <Send className="w-4 h-4" />
                 </button>
               </form>

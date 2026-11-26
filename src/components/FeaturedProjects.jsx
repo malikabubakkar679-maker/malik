@@ -1102,18 +1102,14 @@ export default function FeaturedProjects() {
     <section
       id="projects"
       ref={sectionRef}
-      className="relative w-full py-14 md:py-20 text-neutral-900 select-none overflow-hidden flex flex-col items-center"
-      style={{
-        background:
-          "linear-gradient(180deg, #FAF8F5 0%, #F7EFE2 35%, #F2E7D5 68%, #FAF8F5 100%)",
-      }}
+      className="relative w-full py-14 md:py-20 bg-[#FAF8F5] text-[#16181D] select-none overflow-hidden flex flex-col items-center border-t border-[#E5DAC6]/70"
     >
-      {/* Warm Radial Spotlight Behind 3D Stage */}
+      {/* Clean Subtle Spotlight Behind Stage */}
       <div
-        className="absolute inset-x-0 top-[24%] h-[560px] pointer-events-none z-0"
+        className="absolute inset-x-0 top-[24%] h-[500px] pointer-events-none z-0"
         style={{
           background:
-            "radial-gradient(ellipse 68% 54% at 50% 48%, rgba(214, 161, 61, 0.17) 0%, rgba(236, 222, 200, 0.45) 48%, transparent 76%)",
+            "radial-gradient(ellipse 65% 50% at 50% 48%, rgba(235, 224, 206, 0.55) 0%, transparent 72%)",
         }}
         aria-hidden="true"
       />
@@ -1149,14 +1145,6 @@ export default function FeaturedProjects() {
         ref={containerRef}
         className="projects-reveal relative w-full h-[380px] sm:h-[450px] md:h-[530px] overflow-hidden"
       >
-        <div
-          className="absolute inset-x-0 bottom-0 h-28 pointer-events-none z-0"
-          style={{
-            background: "linear-gradient(to top, rgba(242, 231, 213, 0.72) 0%, transparent 100%)",
-          }}
-          aria-hidden="true"
-        />
-
         <canvas
           ref={canvasRef}
           id="gl"
