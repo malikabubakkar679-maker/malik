@@ -25,20 +25,24 @@ export function useSmoothScroll(isLocked = false) {
 
     lenisRef.current = lenis;
 
-    // Connect Lenis to GSAP ScrollTrigger
+    // Connect Lenis to GSAP ScrollTrigger cleanly without duplicate ticker leaks
     lenis.on("scroll", ScrollTrigger.update);
 
-    gsap.ticker.add((time) => {
+    const tick = (time) => {
       lenis.raf(time * 1000);
-    });
+    };
 
+    gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(500, 33);
+
+    // Refresh ScrollTrigger once web fonts finish loading so pin heights stay accurate
+    document.fonts?.ready?.then(() => {
+      ScrollTrigger.refresh();
+    });
 
     return () => {
       lenis.destroy();
-      gsap.ticker.remove((time) => {
-        lenis.raf(time * 1000);
-      });
+      gsap.ticker.remove(tick);
     };
   }, []);
 

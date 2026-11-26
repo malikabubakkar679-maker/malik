@@ -3,7 +3,7 @@ import { useParams, Link, useNavigate } from "react-router-dom";
 import { useProjects } from "../utils/projectStore";
 import { soundEngine } from "../utils/audioUtils";
 import Lightbox from "./Lightbox";
-import { ArrowLeft, ArrowUpRight, ExternalLink, Code2, Sparkles, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, ExternalLink, Code2 } from "lucide-react";
 
 export default function ProjectDetail() {
   const { slug } = useParams();
@@ -53,7 +53,10 @@ export default function ProjectDetail() {
         <button
           onClick={() => {
             soundEngine.playClick();
-            navigate("/#work");
+            navigate("/");
+            setTimeout(() => {
+              document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
+            }, 120);
           }}
           className="case-study-back-btn"
           data-cursor="link"

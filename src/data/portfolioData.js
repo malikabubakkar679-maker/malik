@@ -1,34 +1,36 @@
-// Centralized Portfolio Content & Architecture for Malik Abubakkar
+// Centralized Portfolio Content & Architecture for Abubakar (Malik Abubakar)
 
 export const PERSONAL_INFO = {
-  name: "MALIK ABUBAKKAR",
+  name: "ABUBAKAR",
+  fullName: "Malik Abubakar",
   initials: "MA",
-  taglineRole: "SOFTWARE ENGINEER / WEB DEVELOPER / PROBLEM SOLVER",
-  role: "Software Engineer • Web Developer • Problem Solver • Creative Developer",
-  location: "Lahore, Pakistan • Available Globally",
-  status: "AVAILABLE FOR SELECT PROJECTS & FULL-TIME COMMISSIONS",
+  taglineRole: "SOFTWARE ENGINEER • AI & CLOUD DEVELOPER • FREELANCER",
+  role: "Software Engineer • Web & AI Developer • Cloud Architecture • Freelance Consultant",
+  location: "Pakistan • Serving Global Clients",
+  status: "AVAILABLE FOR FREELANCE, AI SYSTEMS & FULL-STACK COMMISSIONS",
   email: "malikabubakkar523@gmail.com",
-  heroImage: "/images/malik-cutout-transparent.png",
+  heroImage: "/images/hero-portrait-cutout.png",
+  aboutImage: "/images/abubakar-podium.jpg",
   workingImage: "/images/malik-working.webp",
   heroIntro:
-    "I build thoughtful digital experiences, modern web applications and interactive interfaces with a strong focus on performance, usability and visual quality.",
-  editorialStatement: "I DESIGN, DEVELOP AND SOLVE DIGITAL PROBLEMS.",
+    "Hi, I'm Abubakar — a BS Computer Science scholar at National University, Pakistan and Saylor University Software Engineering graduate (2026) with 3+ years building Web Apps, AI systems, and Cloud architectures.",
+  editorialStatement: "I DESIGN, ENGINEER AND SOLVE COMPLEX DIGITAL PROBLEMS WITH PRECISION.",
   aboutStatement:
-    "I enjoy turning complex ideas into simple, useful and visually engaging digital experiences.",
+    "Bridging Computer Science rigor, Cloud scalability, and AI engineering with craft-level interactive interfaces.",
   aboutParagraphs: [
-    "I am a Software Engineer and Creative Web Developer passionate about building robust, scalable applications and high-fidelity digital products.",
-    "My workflow bridges software engineering discipline with modern editorial design, crafting accessible interfaces, high-performance web systems, and interactive motion that elevate user experiences.",
-    "From conceptual wireframing in Figma to full-stack implementation with React, Next.js, and WebGL, I focus on clean architecture, precision performance, and problem solving.",
+    "My name is Abubakar — I am a Software Engineer pursuing my BS in Computer Science at National University, Pakistan, alongside completing Software Engineering at Saylor University (USA, 2026) and advancing deeply in Cloud Computing.",
+    "With 3+ years of hands-on experience in modern Web Applications & Artificial Intelligence and 2+ years of independent freelancing, I deliver production SaaS platforms, intelligent automation tools, and high-converting digital experiences.",
+    "From cloud-native microservices, Docker deployments, and LLM workflows to GSAP motion and pixel-accurate UI systems, I turn ambitious ideas into fast, maintainable products.",
   ],
   stats: [
-    { number: "24+", label: "Projects Delivered", detail: "Web applications & digital platforms" },
-    { number: "16+", label: "Modern Technologies", detail: "Full-stack & creative development" },
-    { number: "30+", label: "Interactive Experiments", detail: "Shaders, physics & UI prototypes" },
-    { number: "04+", label: "Years of Craft", detail: "Software engineering & web architecture" },
+    { number: "24+", label: "Projects Delivered", detail: "Production web apps, ERPs & AI platforms" },
+    { number: "03+", label: "Years Web & AI", detail: "Full-stack systems, LLMs & cloud workflows" },
+    { number: "02+", label: "Years Freelancing", detail: "Global client delivery & product consulting" },
+    { number: "16+", label: "Cloud & Core Stack", detail: "React, Next.js, Node, Python, Docker & Cloud" },
   ],
   socials: [
-    { label: "GitHub", url: "https://github.com/malikabubakkar523", handle: "@malikabubakkar" },
-    { label: "LinkedIn", url: "https://linkedin.com/in/malikabubakkar", handle: "malik-abubakkar" },
+    { label: "GitHub", url: "https://github.com/malikabubakkar523", handle: "@malikabubakkar523" },
+    { label: "LinkedIn", url: "https://linkedin.com/in/malikabubakkar", handle: "malik-abubakar" },
     { label: "Email", url: "mailto:malikabubakkar523@gmail.com", handle: "malikabubakkar523@gmail.com" },
   ],
 };
@@ -36,38 +38,38 @@ export const PERSONAL_INFO = {
 export const SERVICES = [
   {
     number: "01",
-    title: "SOFTWARE ENGINEERING",
-    tagline: "Scalable Architecture & Clean Code",
+    title: "FULL-STACK WEB APPS",
+    tagline: "Scalable Production Systems & SaaS",
     description:
-      "Designing and engineering reliable, maintainable software systems with modern architecture, type safety, modular structures, and automated workflows.",
+      "Designing and engineering high-speed React, Next.js, and Node.js web platforms with clean database architecture, role-based security, and resilient REST/GraphQL APIs.",
   },
   {
     number: "02",
-    title: "WEB DEVELOPMENT",
-    tagline: "Modern Full-Stack Applications",
+    title: "AI & LLM INTEGRATION",
+    tagline: "Intelligent Workflows, RAG & Automation",
     description:
-      "Building high-performance, responsive web applications and SaaS platforms powered by React, Next.js, robust API integrations, and optimal database models.",
+      "Embedding practical AI capabilities into real products — semantic search, conversational copilots, automated document pipelines, and custom Gemini/OpenAI workflows.",
   },
   {
     number: "03",
-    title: "FRONTEND DEVELOPMENT",
-    tagline: "High-Fidelity Interfaces & UX",
+    title: "CLOUD COMPUTING & DEVOPS",
+    tagline: "Containerized, Serverless & Edge Scale",
     description:
-      "Translating complex Figma designs into pixel-perfect, accessible, and ultra-fast web interfaces with fluid responsiveness across every screen size.",
+      "Architecting cloud-native infrastructure using Docker, automated CI/CD pipelines, distributed storage, and edge-cached deployments built for 99.9% uptime.",
   },
   {
     number: "04",
-    title: "CREATIVE DEVELOPMENT",
-    tagline: "Motion & Interactive WebGL",
+    title: "CREATIVE FRONTEND & GSAP",
+    tagline: "Editorial UI/UX, WebGL & Motion Physics",
     description:
-      "Crafting memorable digital moments through GSAP scroll choreography, Three.js shaders, Web Audio micro-interactions, and fluid physics.",
+      "Crafting flagship user interfaces powered by ScrollTrigger choreography, Three.js shaders, fluid responsive design systems, and tactile micro-interactions.",
   },
   {
     number: "05",
-    title: "PROBLEM SOLVING",
-    tagline: "Technical Strategy & Optimization",
+    title: "FREELANCE MVP & CONSULTING",
+    tagline: "Rapid Product Launch for Founders",
     description:
-      "Deconstructing complex product requirements, resolving performance bottlenecks, and engineering practical, elegant solutions for real-world impact.",
+      "Partnering directly with founders and institutions (2+ years freelance track record) to scope, design, build, and launch investor-ready software on schedule.",
   },
 ];
 
@@ -75,78 +77,222 @@ export const SKILLS_CATEGORIES = [
   {
     category: "DEVELOPMENT",
     description: "Core programming languages, frameworks, and web architectures.",
-    skills: ["JavaScript (ES6+)", "TypeScript", "React", "Next.js", "Node.js", "HTML5 & CSS3", "TailwindCSS", "REST & GraphQL", "Git & CI/CD"],
+    skills: ["React", "Next.js", "TypeScript", "JavaScript (ES6+)", "Node.js", "Python", "TailwindCSS", "REST & GraphQL"],
   },
   {
-    category: "MOTION & INTERACTION",
-    description: "Frame-rate locked animations, smooth scrolling, and tactile feedback.",
-    skills: ["GSAP (GreenSock)", "ScrollTrigger", "Framer Motion", "Lenis Scroll", "CSS Transitions & Keyframes", "Micro-Interactions"],
+    category: "AI & INTELLIGENT APPS",
+    description: "Applied AI workflows, LLM orchestration, and smart automation.",
+    skills: ["Gemini & OpenAI API", "LangChain & RAG", "Prompt Engineering", "Vector Search", "AI Agents & Tools", "Automation Pipelines"],
   },
   {
-    category: "DESIGN & SYSTEMS",
-    description: "Visual communication, design tokens, and user experience strategy.",
-    skills: ["Figma Mastery", "UI/UX Prototyping", "Design Systems", "Typography & Layout", "Wireframing", "Component Architecture"],
+    category: "CLOUD COMPUTING & BACKEND",
+    description: "Cloud-native infrastructure, databases, and deployment pipelines.",
+    skills: ["Cloud Architecture", "Docker & Containers", "AWS & GCP Basics", "PostgreSQL & Prisma", "MongoDB", "CI/CD & Edge Deploy"],
   },
   {
-    category: "3D & CREATIVE",
-    description: "Real-time graphics, canvas manipulation, and shaders.",
-    skills: ["Three.js", "WebGL & GLSL Basics", "HTML5 Canvas 2D", "Web Audio API", "Blender 3D Concepts", "Performance Profiling"],
+    category: "UI/UX & CREATIVE MOTION",
+    description: "Scroll choreography, 3D WebGL shaders, and design systems.",
+    skills: ["GSAP ScrollTrigger", "Three.js & WebGL", "Figma Design Systems", "Framer Motion", "Lenis Smooth Scroll", "Responsive Scaling"],
   },
-];
-
-export const FIGMA_WORKFLOW = [
-  { step: "01", title: "IDEA & BRIEF", desc: "Understanding the problem, user requirements, and technical constraints." },
-  { step: "02", title: "WIREFRAMING", desc: "Mapping information architecture, content hierarchy, and UX user flows." },
-  { step: "03", title: "FIGMA DESIGN", desc: "Crafting modern editorial visual systems, typography tokens, and high-fidelity mockups." },
-  { step: "04", title: "COMPONENT SPECS", desc: "Documenting interactive states, responsive grids, and design tokens for engineering handoff." },
 ];
 
 export const EXPERIENCE_TIMELINE = [
   {
-    year: "2025 — Present",
-    role: "Lead Software & Creative Web Developer",
-    organization: "Independent Client Commissions & Digital Products",
-    period: "2025 — Present",
+    year: "2026",
+    role: "Software Engineering — Academic Credential",
+    organization: "Saylor University (USA)",
+    period: "Completed 2026",
     description:
-      "Engineering full-stack web applications, custom enterprise dashboards, scalable platforms, and bespoke interactive web experiences for international clients.",
-    technologies: ["React", "Next.js", "TypeScript", "Node.js", "TailwindCSS", "WebGL", "GSAP"],
+      "Completed formal Software Engineering curriculum covering software architecture, design patterns, requirements engineering, automated testing, and production SDLC.",
+    technologies: ["Software Engineering", "System Architecture", "Design Patterns", "Testing & QA"],
   },
   {
-    year: "2024",
-    role: "Full-Stack Web Developer",
-    organization: "Tech & Agency Collaborations",
+    year: "2024 — Present",
+    role: "Freelance Full-Stack, AI & Cloud Engineer",
+    organization: "Independent Global Client Commissions (2+ Years)",
+    period: "2024 — Present",
+    description:
+      "Delivering commercial SaaS platforms, school ERPs, e-commerce storefronts, and AI-enhanced dashboards for international clients while advancing cloud-native infrastructure.",
+    technologies: ["Next.js", "TypeScript", "Node.js", "AI / LLMs", "Cloud Computing", "Docker"],
+  },
+  {
+    year: "2023 — Present",
+    role: "BS Computer Science Scholar & Technical Builder",
+    organization: "National University, Pakistan (3+ Years Web & AI)",
+    period: "2023 — Present",
+    description:
+      "Pursuing BS Computer Science with deep focus on Algorithms, Operating Systems, Artificial Intelligence, and Cloud Computing — alongside leading university tech talks and project builds.",
+    technologies: ["Computer Science", "Artificial Intelligence", "Cloud Computing", "Python", "DSA"],
+  },
+  {
+    year: "2023 — 2024",
+    role: "Frontend, UI/UX & Interactive Web Developer",
+    organization: "Digital Product & Web Engineering Collaborations",
     period: "2023 — 2024",
     description:
-      "Developed high-performance web systems, responsive e-commerce storefronts, REST API services, and intuitive admin dashboards.",
-    technologies: ["JavaScript", "React", "Node.js", "MongoDB", "REST APIs", "Figma"],
-  },
-  {
-    year: "2023",
-    role: "Frontend & UI/UX Specialist",
-    organization: "Digital Studio & Product Labs",
-    period: "2022 — 2023",
-    description:
-      "Engineered design systems, reusable component libraries, responsive layouts, and engaging micro-interactions for web products.",
-    technologies: ["JavaScript", "HTML5/CSS3", "TailwindCSS", "Git", "Figma", "UI/UX"],
-  },
-  {
-    year: "2022",
-    role: "Software Engineering & Computer Science Foundation",
-    organization: "Academic & Open-Source Projects",
-    period: "2021 — 2022",
-    description:
-      "Focused on algorithms, data structures, software architecture patterns, and creative web development fundamentals.",
-    technologies: ["Algorithms", "Object-Oriented Design", "Web Standards", "Problem Solving"],
+      "Built modular design systems, responsive React interfaces, GSAP motion experiences, and high-converting web storefronts with strong Lighthouse performance.",
+    technologies: ["React", "TailwindCSS", "GSAP", "Figma", "REST APIs", "Three.js"],
   },
 ];
 
+export const CERTIFICATIONS = [
+  {
+    id: "saylor-swe",
+    code: "CREDENTIAL 01",
+    badge: "SAYLOR UNIVERSITY • 2026",
+    title: "Software Engineering",
+    issuer: "Saylor University (USA)",
+    year: "2026",
+    status: "Graduated / Completed",
+    highlight: "Formal US-accredited curriculum in software design & engineering discipline.",
+    modules: ["Object-Oriented Architecture", "SDLC & Agile Engineering", "Requirements & Validation", "Modular System Design"],
+    accent: "gold",
+  },
+  {
+    id: "national-uni-bscs",
+    code: "CREDENTIAL 02",
+    badge: "NATIONAL UNIVERSITY, PAKISTAN",
+    title: "BS Computer Science",
+    issuer: "National University, Pakistan",
+    year: "In Progress",
+    status: "Active CS Scholar",
+    highlight: "Core theoretical & applied foundation in computing, algorithms, AI, and distributed systems.",
+    modules: ["Data Structures & Algorithms", "Operating Systems & DBMS", "Artificial Intelligence", "Computer Networks"],
+    accent: "dark",
+  },
+  {
+    id: "cloud-computing-track",
+    code: "CREDENTIAL 03",
+    badge: "CLOUD ARCHITECTURE TRACK",
+    title: "Cloud Computing & Scalable Systems",
+    issuer: "Cloud Engineering & DevOps Specialization",
+    year: "2025 — 2026",
+    status: "Active Specialization",
+    highlight: "Engineering resilient cloud deployments with containers, serverless functions, and CI/CD.",
+    modules: ["Cloud Infrastructure (AWS / GCP)", "Docker & Containerization", "Serverless & Edge Functions", "Distributed Caching"],
+    accent: "gold",
+  },
+  {
+    id: "ai-engineering-track",
+    code: "CREDENTIAL 04",
+    badge: "3+ YEARS APPLIED TRACK",
+    title: "Web Apps & Applied AI Engineering",
+    issuer: "Production Web & Generative AI Track",
+    year: "2023 — 2026",
+    status: "Production Verified",
+    highlight: "Three years of hands-on full-stack web engineering paired with modern LLM & RAG workflows.",
+    modules: ["Gemini / OpenAI Tool Calling", "RAG & Vector Retrieval", "Full-Stack TypeScript", "Performance Engineering"],
+    accent: "dark",
+  },
+];
+
+export const HACKATHONS = [
+  {
+    number: "01",
+    tag: "AI & AGENTS SPRINT",
+    title: "Autonomous Academic & Code Copilot",
+    role: "Lead Architect & AI Engineer",
+    duration: "48-Hour Build",
+    summary:
+      "Architected an AI study and code-review assistant combining document chunking, context-aware Q&A, and instant quiz generation with sub-second streaming responses.",
+    stack: ["Next.js", "Gemini API", "RAG Pipeline", "TailwindCSS"],
+    outcome: "Rapid prototype-to-demo delivery under tight hackathon constraints",
+  },
+  {
+    number: "02",
+    tag: "CLOUD INFRASTRUCTURE",
+    title: "Distributed Dispatch & Telemetry Hub",
+    role: "Cloud & Backend Lead",
+    duration: "36-Hour Sprint",
+    summary:
+      "Built a multi-service telemetry and real-time order dispatch engine using containerized REST/WebSocket workers and automated health probes for high concurrency.",
+    stack: ["Node.js", "Docker", "PostgreSQL", "Edge Cache"],
+    outcome: "Zero dropped events under simulated burst load testing",
+  },
+  {
+    number: "03",
+    tag: "ED-TECH CHALLENGE",
+    title: "Campus ERP & Smart Attendance Engine",
+    role: "Full-Stack System Designer",
+    duration: "Product Hackathon",
+    summary:
+      "Prototyped a unified student portal automating faculty attendance, instant GPA calculation, and printable academic transcripts that evolved into a shipped production ERP.",
+    stack: ["React", "Express", "MongoDB", "Chart.js"],
+    outcome: "Turned hackathon concept into production deployment",
+  },
+  {
+    number: "04",
+    tag: "STAGE & LEADERSHIP",
+    title: "University Tech Keynote & Engineering Talks",
+    role: "Speaker & Technical Mentor",
+    duration: "National University, PK",
+    summary:
+      "Speaking on stage and mentoring CS peers on modern Software Engineering, AI workflows, cloud deployment practices, and breaking into international freelance consulting.",
+    stack: ["Software Architecture", "AI Workflows", "Cloud Career", "Mentorship"],
+    outcome: "Guiding emerging developers from classroom code to shipped products",
+  },
+];
+
+export const CLIENT_TESTIMONIALS = [
+  {
+    id: "client-school-erp",
+    quote:
+      "Abubakar transformed our manual student records, fee tracking, and report generation into one fast, reliable digital portal. Our faculty saves dozens of hours every single term.",
+    author: "Principal & Administration Lead",
+    role: "Client Commission",
+    company: "Hayatabad Model School System",
+    impact: "40+ Hours Saved / Term",
+    rating: 5,
+    project: "Hayatabad School ERP",
+  },
+  {
+    id: "client-foodie-dispatch",
+    quote:
+      "Clean communication, rapid iterations, and serious frontend polish. The redesigned ordering flow and live cart drawer noticeably lifted our mobile customer checkouts.",
+    author: "Product Founder",
+    role: "Freelance E-Commerce Client",
+    company: "Foodie Pizza Platform",
+    impact: "+34% Mobile Checkout Lift",
+    rating: 5,
+    project: "Foodie Pizza Delivery",
+  },
+  {
+    id: "client-emerging-edge",
+    quote:
+      "He delivered both the backend tracking logic and a smooth student interface ahead of schedule. Video progress sync works reliably across every device our learners use.",
+    author: "Ed-Tech Program Director",
+    role: "Platform Commission",
+    company: "Emerging Edge Tech School",
+    impact: "95%+ Learner Completion",
+    rating: 5,
+    project: "Emerging Edge LMS",
+  },
+  {
+    id: "client-veloce-studio",
+    quote:
+      "Rare mix of deep software engineering thinking and refined visual taste. The animations feel silky-smooth on both desktop and phone without sacrificing speed.",
+    author: "Brand & Digital Lead",
+    role: "Creative Storefront Client",
+    company: "Veloce Footwear Studio",
+    impact: "98/100 Lighthouse Score",
+    rating: 5,
+    project: "Veloce Luxury Storefront",
+  },
+];
+
+// Backward-compatible alias if any component imports TESTIMONIALS
+export const TESTIMONIALS = CLIENT_TESTIMONIALS.map((t) => ({
+  ...t,
+  avatar: "/images/abubakar-podium.jpg",
+}));
+
 export const CREATIVE_PROCESS = [
-  { number: "01", name: "DISCOVER", detail: "Deep dive into objectives, user personas, and technical boundaries." },
-  { number: "02", name: "PLAN", detail: "Define system architecture, tech stack selection, and milestone roadmaps." },
-  { number: "03", name: "DESIGN", detail: "Create the editorial aesthetic, visual system, typography, and Figma components." },
-  { number: "04", name: "DEVELOP", detail: "Write clean, modular, scalable code with component-driven architecture." },
-  { number: "05", name: "TEST", detail: "Rigorous performance auditing, cross-browser verification, and UX refinement." },
-  { number: "06", name: "LAUNCH", detail: "Zero-downtime deployment, SEO optimization, and post-launch telemetry." },
+  { number: "01", name: "DISCOVER", detail: "Deep dive into product goals, AI/cloud fit, and technical constraints." },
+  { number: "02", name: "ARCHITECT", detail: "Design database schemas, API contracts, and cloud deployment strategy." },
+  { number: "03", name: "DESIGN", detail: "Shape editorial typography, visual hierarchy, and responsive components." },
+  { number: "04", name: "ENGINEER", detail: "Build clean, type-safe full-stack code, AI pipelines, and GSAP motion." },
+  { number: "05", name: "VERIFY", detail: "Rigorous cross-device testing, security checks, and speed profiling." },
+  { number: "06", name: "SHIP & SCALE", detail: "Zero-downtime cloud deployment, CI/CD monitoring, and post-launch support." },
 ];
 
 export const CATEGORIES = ["ALL", "SOFTWARE", "WEB & APPS", "DESIGN SYSTEMS", "CREATIVE & 3D"];
