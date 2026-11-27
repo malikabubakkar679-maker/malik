@@ -29,7 +29,7 @@ export const PERSONAL_INFO = {
     { number: "86.3%", label: "Saylor SWE Grade", detail: "US Software Engineering + AWS Cloud" },
   ],
   socials: [
-    { label: "GitHub", url: "https://github.com/malikabubakkar523", handle: "@malikabubakkar523" },
+    { label: "GitHub", url: "https://github.com/malikabubakkar523-eng", handle: "@malikabubakkar523-eng" },
     { label: "LinkedIn", url: "https://linkedin.com/in/malikabubakkar", handle: "malik abubakkar" },
     { label: "Instagram", url: "https://instagram.com/malikabubakkar768", handle: "@malikabubakkar768" },
     { label: "Facebook", url: "https://facebook.com/malikabbakkar", handle: "malikabbakkar" },
@@ -419,7 +419,7 @@ export const PROJECTS = [
     technologies: ["React", "Next.js", "Node.js", "MongoDB", "TailwindCSS", "REST APIs"],
     services: ["ERP Architecture", "Full-Stack Development", "Database Optimization", "UI/UX Engineering"],
     liveUrl: "https://hyatabadschool.vercel.app/",
-    githubUrl: "https://github.com/malikabubakkar523/hayatabad-school",
+    githubUrl: "https://github.com/malikabubakkar523-eng/hayatabad-school",
     result: "Automated report card generation saving 40+ hours per term for faculty.",
     metrics: [
       { value: "99.8%", label: "System Uptime" },
@@ -460,7 +460,7 @@ export const PROJECTS = [
     technologies: ["React", "TypeScript", "TailwindCSS", "Redux", "Framer Motion", "Stripe"],
     services: ["Frontend Engineering", "E-Commerce Checkout", "UI/UX Design", "Mobile Optimization"],
     liveUrl: "https://foodie-pizza.vercel.app/",
-    githubUrl: "https://github.com/malikabubakkar523/foodie-pizza",
+    githubUrl: "https://github.com/malikabubakkar523-eng/foodie-pizza",
     result: "Increased mobile order completion rates by 34% with seamless instant checkout.",
     metrics: [
       { value: "34%", label: "Conversion Lift" },
@@ -501,7 +501,7 @@ export const PROJECTS = [
     technologies: ["Next.js", "React", "TailwindCSS", "GSAP", "Shopify API", "WebGL"],
     services: ["E-Commerce Storefront", "Editorial Design", "Performance Tuning", "Interaction Design"],
     liveUrl: "https://veloce-me.vercel.app/",
-    githubUrl: "https://github.com/malikabubakkar523/veloce-footwear",
+    githubUrl: "https://github.com/malikabubakkar523-eng/veloce-footwear",
     result: "Achieved a 98/100 Lighthouse performance score with ultra-smooth scrolling.",
     metrics: [
       { value: "98/100", label: "Lighthouse Score" },
@@ -542,7 +542,7 @@ export const PROJECTS = [
     technologies: ["React", "Node.js", "PostgreSQL", "Video.js", "TailwindCSS", "AWS S3"],
     services: ["LMS Architecture", "Video Streaming Integration", "Full-Stack Engineering", "UI/UX"],
     liveUrl: "https://school.emergingedge.tech/",
-    githubUrl: "https://github.com/malikabubakkar523/emerging-edge-lms",
+    githubUrl: "https://github.com/malikabubakkar523-eng/emerging-edge-lms",
     result: "Delivered video course playback to thousands of active learners with instant resume capability.",
     metrics: [
       { value: "95%+", label: "Course Completion Rate" },
@@ -583,7 +583,7 @@ export const PROJECTS = [
     technologies: ["React", "GSAP ScrollTrigger", "TailwindCSS", "Mapbox GL", "Vanilla CSS"],
     services: ["Creative Development", "Interactive Maps", "Visual Design", "Travel Booking Flow"],
     liveUrl: "https://travel-tripora.vercel.app/",
-    githubUrl: "https://github.com/malikabubakkar523/travel-tripora",
+    githubUrl: "https://github.com/malikabubakkar523-eng/travel-tripora",
     result: "Increased tour inquiry leads by 42% in the first quarter of deployment.",
     metrics: [
       { value: "+42%", label: "Inquiry Growth" },
@@ -624,7 +624,7 @@ export const PROJECTS = [
     technologies: ["React", "Node.js", "MongoDB", "Express", "Role-Based Auth", "Chart.js"],
     services: ["Portal Development", "Security & Auth", "Database Design", "Faculty Tools"],
     liveUrl: "https://fedralportal.oneapp.dev/",
-    githubUrl: "https://github.com/malikabubakkar523/federal-college-portal",
+    githubUrl: "https://github.com/malikabubakkar523-eng/federal-college-portal",
     result: "Reduced on-campus registration queues by 85% through digital self-service.",
     metrics: [
       { value: "85%", label: "Queue Reduction" },
@@ -663,7 +663,7 @@ export const PROJECTS = [
     technologies: ["Next.js", "TypeScript", "TailwindCSS", "PostgreSQL", "REST APIs", "Prisma"],
     services: ["University Web Systems", "Search Architecture", "Accessibility Auditing"],
     liveUrl: "https://fedralportal.oneapp.dev/",
-    githubUrl: "https://github.com/malikabubakkar523/national-university",
+    githubUrl: "https://github.com/malikabubakkar523-eng/national-university",
     result: "Unified 14 academic departments under a single, cohesive digital experience.",
     metrics: [
       { value: "14", label: "Departments Unified" },

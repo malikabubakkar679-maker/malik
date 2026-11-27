@@ -173,7 +173,7 @@ export default function AdminPanel() {
       technologies: "React, Next.js, TypeScript, Node.js",
       services: "Software Engineering, Architecture",
       liveUrl: "https://",
-      githubUrl: "https://github.com/malikabubakkar523/",
+      githubUrl: "https://github.com/malikabubakkar523-eng/",
       result: "Delivered scalable production system with fast latency.",
     });
     setIsProjectModalOpen(true);

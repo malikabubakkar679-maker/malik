@@ -74,7 +74,7 @@ const WORKSPACE_INDEX = [
 ];
 
 const SOCIAL_LINKS = [
-  { name: "GitHub", href: "https://github.com/malikabubakkar523", icon: GithubIcon, showOnMobile: true },
+  { name: "GitHub", href: "https://github.com/malikabubakkar523-eng", icon: GithubIcon, showOnMobile: true },
   { name: "LinkedIn", href: "https://linkedin.com/in/malikabubakkar", icon: LinkedinIcon, showOnMobile: true },
   { name: "Instagram", href: "https://instagram.com/malikabubakkar768", icon: InstagramIcon, showOnMobile: true },
   { name: "Facebook", href: "https://facebook.com/malikabbakkar", icon: FacebookIcon, showOnMobile: false },
