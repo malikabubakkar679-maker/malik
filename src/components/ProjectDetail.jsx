@@ -21,10 +21,13 @@ export default function ProjectDetail() {
   const nextIndex = (projectIndex + 1) % (projects.length || 1);
   const nextProject = projects[nextIndex] || projects[0] || {};
 
-  // Scroll to top on slug change
+  // Scroll to top & update page SEO title on slug change
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [slug]);
+    if (project?.title) {
+      document.title = `${project.title} — Case Study by Abubakar Zewar`;
+    }
+  }, [slug, project?.title]);
 
   const openLightbox = (img, index) => {
     soundEngine.playWhoosh("open");

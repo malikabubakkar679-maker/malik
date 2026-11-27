@@ -47,7 +47,7 @@ export default function Preloader({ onComplete }) {
       <div className="preloader-box">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#F7F6F3] border border-[#E7E5E0] font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5C5A55]">
           <span className="w-1.5 h-1.5 rounded-full bg-[#B07D32] animate-pulse" />
-          <span>workspace / malik-abubakar</span>
+          <span>workspace / abubakar-zewar</span>
         </div>
 
         <div className="preloader-monogram text-[#191919]">{PERSONAL_INFO.initials}</div>

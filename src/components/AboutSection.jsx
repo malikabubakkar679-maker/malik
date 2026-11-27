@@ -158,7 +158,7 @@ export default function AboutSection() {
       <div className="relative z-20 w-full max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5 border-b border-[#E7E5E0] pb-3.5 shrink-0 mb-6 lg:mb-0">
         <div className="inline-flex items-center gap-2 font-mono text-[11px] sm:text-xs font-bold uppercase tracking-[0.16em] text-[#B07D32]">
           <UserCheck className="w-3.5 h-3.5" />
-          <span>02 • ABOUT ABUBAKAR</span>
+          <span>02 • ABOUT ABUBAKAR ZEWAR</span>
         </div>
 
         {/* Desktop clickable chapter bar */}
@@ -206,7 +206,7 @@ export default function AboutSection() {
           >
             <img
               src="/images/abubakar-podium.jpg"
-              alt="Malik Abubakar speaking at podium"
+              alt="Abubakar Zewar speaking at podium"
               className="w-full h-full object-cover object-top"
               loading="eager"
               decoding="async"
@@ -214,7 +214,7 @@ export default function AboutSection() {
             <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#191919]/88 via-[#191919]/40 to-transparent pointer-events-none" />
             <div className="absolute inset-x-4 bottom-3.5 flex items-center justify-between text-white pointer-events-none">
               <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#F3D79B]">
-                MALIK ABUBAKAR
+                ABUBAKAR ZEWAR
               </span>
               <span className="font-mono text-[10px] uppercase tracking-wider text-white/90">
                 ISLAMABAD • PESHAWAR
@@ -233,8 +233,8 @@ export default function AboutSection() {
             <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#B07D32] mb-2.5">
               01 // SOFTWARE ENGINEER &amp; TECH SPEAKER
             </span>
-            <h2 className="font-display text-[3.6rem] font-black uppercase tracking-tight text-[#191919] leading-[0.96]">
-              I&apos;M <span className="text-[#B07D32]">ABUBAKAR</span>
+            <h2 className="font-display text-[3.1rem] xl:text-[3.5rem] font-black uppercase tracking-tight text-[#191919] leading-[0.96]">
+              ABUBAKAR <span className="text-[#B07D32]">ZEWAR</span>
             </h2>
             <div className="mt-5 p-6 rounded-2xl bg-white border border-[#E7E5E0] shadow-2xs max-w-2xl">
               <p className="font-serif italic text-[1.6rem] text-[#2F2E2B] leading-snug">
@@ -333,7 +333,7 @@ export default function AboutSection() {
           <div className="relative w-full max-w-[270px] sm:max-w-[310px] aspect-[4/5] rounded-2xl overflow-hidden border border-[#E7E5E0] bg-white shadow-[0_16px_40px_rgba(25,25,25,0.08)]">
             <img
               src="/images/abubakar-podium.jpg"
-              alt="Malik Abubakar at Podium"
+              alt="Abubakar Zewar at Podium"
               className="w-full h-full object-cover object-top"
               loading="eager"
               decoding="async"
@@ -341,7 +341,7 @@ export default function AboutSection() {
             <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#191919]/85 via-[#191919]/35 to-transparent" />
             <div className="absolute inset-x-3.5 bottom-3 flex items-center justify-between text-white">
               <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#F3D79B]">
-                MALIK ABUBAKAR
+                ABUBAKAR ZEWAR
               </span>
               <span className="font-mono text-[9.5px] uppercase text-white/85">
                 ENGINEER • SPEAKER
@@ -361,7 +361,7 @@ export default function AboutSection() {
                 01 // SOFTWARE ENGINEER
               </span>
               <h2 className="font-display text-2xl sm:text-3xl font-black uppercase text-[#191919] mb-2.5">
-                I&apos;M <span className="text-[#B07D32]">ABUBAKAR</span>
+                ABUBAKAR <span className="text-[#B07D32]">ZEWAR</span>
               </h2>
               <p className="font-serif italic text-base sm:text-lg text-[#5C5A55] leading-relaxed">
                 “A 3rd-semester BS Computer Science scholar, Saylor SWE graduate (86.3%), and MERN &amp; AI Engineer turning bold concepts into scalable software.”

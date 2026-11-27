@@ -355,7 +355,7 @@ export default function Hero({ onOpenInquiry }) {
             <a
               href="/"
               className="inline-flex items-center group transition-transform duration-300 hover:scale-105"
-              aria-label="Malik Abubakar — Home"
+              aria-label="Abubakar Zewar — Home"
             >
               <Logo
                 monogramOnly
@@ -367,9 +367,9 @@ export default function Hero({ onOpenInquiry }) {
             </a>
             <div className="hidden xl:flex items-center gap-2 pl-3 border-l border-[#E7E5E0] font-mono text-xs text-[#5C5A55]">
               <FileText className="w-3.5 h-3.5 text-[#B07D32]" />
-              <span className="font-semibold text-[#191919]">abubakar</span>
+              <span className="font-semibold text-[#191919]">abubakar-zewar</span>
               <span className="text-[#8C8982]">/</span>
-              <span>portfolio-v2</span>
+              <span>portfolio</span>
             </div>
           </div>
 
@@ -525,12 +525,12 @@ export default function Hero({ onOpenInquiry }) {
           <h1 className="font-serif leading-[0.94] tracking-tight mb-4 w-full">
             <span className="block overflow-hidden">
               <span className="hero-mask-line block text-4xl lg:text-[3.5rem] xl:text-[4.2rem] font-bold text-[#191919]">
-                Malik
+                Abubakar
               </span>
-            </span>
+            </span>{" "}
             <span className="block overflow-hidden">
               <span className="hero-mask-line block text-4xl lg:text-[3.5rem] xl:text-[4.2rem] font-bold text-[#B07D32]">
-                Abubakar
+                Zewar
               </span>
             </span>
           </h1>
@@ -573,7 +573,7 @@ export default function Hero({ onOpenInquiry }) {
         >
           <img
             src="/images/hero-portrait-cutout.png"
-            alt="Malik Abubakar Portrait"
+            alt="Abubakar Zewar Portrait"
             className="hero-portrait-reveal relative z-20 w-full max-w-[325px] lg:max-w-[425px] xl:max-w-[470px] max-h-[64vh] lg:max-h-[70vh] h-auto object-contain object-bottom pointer-events-none select-none drop-shadow-[0_24px_45px_rgba(25,25,25,0.12)] translate-y-2"
             style={{
               maskImage: "linear-gradient(to bottom, black 82%, transparent 100%)",
@@ -644,7 +644,7 @@ export default function Hero({ onOpenInquiry }) {
         <div className="relative flex items-center justify-center my-1 pointer-events-none">
           <img
             src="/images/hero-portrait-cutout.png"
-            alt="Malik Abubakar Portrait"
+            alt="Abubakar Zewar Portrait"
             className="hero-portrait-reveal relative z-20 w-[195px] sm:w-[225px] h-auto object-contain select-none drop-shadow-[0_16px_28px_rgba(25,25,25,0.12)]"
             style={{
               maskImage: "linear-gradient(to bottom, black 82%, transparent 100%)",
@@ -662,7 +662,7 @@ export default function Hero({ onOpenInquiry }) {
 
           <h1 className="font-serif text-[2.2rem] sm:text-5xl font-bold leading-[0.98] tracking-tight text-[#191919] overflow-hidden">
             <span className="hero-mask-line inline-block">
-              Malik <span className="text-[#B07D32]">Abubakar</span>
+              Abubakar <span className="text-[#B07D32]">Zewar</span>
             </span>
           </h1>
 

@@ -147,7 +147,7 @@ export default function ConnectSection() {
                 Direct Channels
               </h3>
               <p className="text-sm text-[#5C5A55] leading-relaxed">
-                Abubakar reviews every inquiry personally and replies within 24 hours with technical clarity and milestones.
+                Abubakar Zewar reviews every inquiry personally and replies within 24 hours with technical clarity and milestones.
               </p>
 
               {/* Email Copy Container */}
@@ -216,7 +216,7 @@ export default function ConnectSection() {
                   Message Sent Successfully!
                 </h3>
                 <p className="text-sm sm:text-base text-[#5C5A55] max-w-md mt-3 leading-relaxed">
-                  Thank you for connecting with Abubakar. Your project details are saved and I will respond shortly.
+                  Thank you for connecting with Abubakar Zewar. Your project details are saved and I will respond shortly.
                 </p>
                 <button
                   type="button"

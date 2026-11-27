@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 import CustomCursor from "./components/CustomCursor";
 import Preloader from "./components/Preloader";
@@ -14,6 +14,21 @@ function AppContent() {
   const [isInquiryOpen, setIsInquiryOpen] = useState(false);
   const location = useLocation();
   const isAdminRoute = location.pathname.startsWith("/admin");
+
+  useEffect(() => {
+    const cleanUrl = `${window.location.origin}${location.pathname}`;
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.setAttribute("rel", "canonical");
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute("href", cleanUrl);
+
+    if (location.pathname === "/" || location.pathname === "") {
+      document.title = "Abubakar Zewar — Software Engineer, MERN Stack & AI Developer";
+    }
+  }, [location.pathname]);
 
   const handleIntroComplete = React.useCallback(() => {
     setIsIntroReady(true);

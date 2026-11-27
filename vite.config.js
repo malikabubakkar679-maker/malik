@@ -40,7 +40,7 @@ function resendApiPlugin() {
                 `
                 <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; padding: 28px; color: #121214; max-width: 600px; margin: 0 auto; border: 1px solid #e7d8c5; border-radius: 12px; background: #FAF8F5;">
                   <div style="border-bottom: 2px solid #c5832b; padding-bottom: 12px; margin-bottom: 20px;">
-                    <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: #c5832b; text-transform: uppercase;">Malik Abubakkar Portfolio</span>
+                    <span style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: #c5832b; text-transform: uppercase;">Abubakar Zewar Portfolio</span>
                     <h2 style="color: #121214; margin: 6px 0 0 0; font-size: 22px;">New Project Transmission</h2>
                   </div>
                   
@@ -73,7 +73,7 @@ function resendApiPlugin() {
                   </div>
                   
                   <div style="margin-top: 24px; padding-top: 15px; border-top: 1px solid #ece7df; text-align: center; color: #888894; font-size: 11px;">
-                    Sent automatically via Malik Abubakkar Digital Portfolio • Powered by Resend API
+                    Sent automatically via Abubakar Zewar Digital Portfolio • Powered by Resend API
                   </div>
                 </div>
               `,

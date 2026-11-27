@@ -2,47 +2,47 @@ import React from 'react';
 
 export default function Logo({
   className = "w-24 sm:w-28 md:w-32 h-auto",
-  bgStroke = "#FAF7F0",
-  color = "#20232B",
+  bgStroke = "#FFFFFF",
+  color = "#191919",
   colorM,
   colorA,
   monogramOnly = false,
 }) {
-  const mFill = colorM || color;
-  const aFill = colorA || color;
+  const firstFill = colorM || color;
+  const secondFill = colorA || color;
 
   if (monogramOnly) {
     return (
       <svg
         xmlns="http://www.w3.org/2000/svg"
-        viewBox="60 30 290 180"
+        viewBox="35 28 290 180"
         className={className}
-        aria-label="Malik Abubakkar Monogram"
+        aria-label="Abubakar Zewar Monogram"
       >
         <defs>
           <style>
             {`
-              .logo-mono-m {
+              .logo-mono-first {
                 font-family: 'Playfair Display', 'Cinzel', Georgia, serif;
-                font-size: 210px;
+                font-size: 205px;
                 font-weight: 800;
-                fill: ${mFill};
+                fill: ${firstFill};
               }
-              .logo-mono-a {
+              .logo-mono-second {
                 font-family: 'Playfair Display', 'Cinzel', Georgia, serif;
-                font-size: 210px;
+                font-size: 205px;
                 font-weight: 800;
-                fill: ${aFill};
+                fill: ${secondFill};
               }
             `}
           </style>
         </defs>
 
-        <g transform="translate(45, 10)">
-          <text x="25" y="190" className="logo-mono-m" letterSpacing="-0.04em">M</text>
-          <text x="175" y="190" className="logo-mono-a" letterSpacing="-0.04em">A</text>
-          <line x1="184" y1="25" x2="252" y2="195" stroke={bgStroke} strokeWidth="7" />
-          <line x1="182" y1="25" x2="250" y2="195" stroke={mFill} strokeWidth="2.5" />
+        <g transform="translate(22, 10)">
+          <text x="20" y="188" className="logo-mono-first" letterSpacing="-0.04em">A</text>
+          <text x="150" y="188" className="logo-mono-second" letterSpacing="-0.04em">Z</text>
+          <line x1="154" y1="26" x2="184" y2="192" stroke={bgStroke} strokeWidth="6" />
+          <line x1="152" y1="26" x2="182" y2="192" stroke={firstFill} strokeWidth="2.4" />
         </g>
       </svg>
     );
@@ -53,22 +53,22 @@ export default function Logo({
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 25 500 270"
       className={className}
-      aria-label="Malik Abubakkar Monogram Logo"
+      aria-label="Abubakar Zewar Monogram Logo"
     >
       <defs>
         <style>
           {`
-            .logo-mono-m {
+            .logo-mono-first {
               font-family: 'Playfair Display', 'Cinzel', Georgia, serif;
-              font-size: 225px;
+              font-size: 220px;
               font-weight: 800;
-              fill: ${mFill};
+              fill: ${firstFill};
             }
-            .logo-mono-a {
+            .logo-mono-second {
               font-family: 'Playfair Display', 'Cinzel', Georgia, serif;
-              font-size: 225px;
+              font-size: 220px;
               font-weight: 800;
-              fill: ${aFill};
+              fill: ${secondFill};
             }
             .logo-name-text {
               font-family: 'Playfair Display', 'Cinzel', Georgia, serif;
@@ -81,17 +81,17 @@ export default function Logo({
         </style>
       </defs>
 
-      {/* Interlocking MA Monogram */}
-      <g transform="translate(45, 10)">
-        <text x="25" y="200" className="logo-mono-m" letterSpacing="-0.04em">M</text>
-        <text x="180" y="200" className="logo-mono-a" letterSpacing="-0.04em">A</text>
-        <line x1="188" y1="30" x2="258" y2="205" stroke={bgStroke} strokeWidth="7" />
-        <line x1="186" y1="30" x2="256" y2="205" stroke={mFill} strokeWidth="2.5" />
+      {/* Interlocking AZ Monogram */}
+      <g transform="translate(88, 10)">
+        <text x="20" y="198" className="logo-mono-first" letterSpacing="-0.04em">A</text>
+        <text x="160" y="198" className="logo-mono-second" letterSpacing="-0.04em">Z</text>
+        <line x1="164" y1="28" x2="198" y2="202" stroke={bgStroke} strokeWidth="6" />
+        <line x1="162" y1="28" x2="196" y2="202" stroke={firstFill} strokeWidth="2.5" />
       </g>
 
-      {/* Subtitle Text: MALIK ABUBAKKAR */}
+      {/* Subtitle Text: ABUBAKAR ZEWAR */}
       <text x="250" y="280" textAnchor="middle" className="logo-name-text">
-        MALIK ABUBAKKAR
+        ABUBAKAR ZEWAR
       </text>
     </svg>
   );
