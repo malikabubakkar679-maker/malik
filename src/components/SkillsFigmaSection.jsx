@@ -15,7 +15,7 @@ const ReactIcon = () => (
 );
 
 const NextIcon = () => (
-  <svg className="w-5 h-5 text-[#121214]" viewBox="0 0 180 180" fill="none">
+  <svg className="w-5 h-5 text-[#191919]" viewBox="0 0 180 180" fill="none">
     <path d="M52 46V134M128 46V134L68 46" stroke="currentColor" strokeWidth="18" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
@@ -25,7 +25,7 @@ const JSIcon = () => <span className="font-mono font-black text-xs text-[#C69214
 const PyIcon = () => <span className="font-mono font-black text-xs text-[#3776AB] tracking-tighter">PY</span>;
 const GsapIcon = () => <span className="font-mono font-black text-xs text-[#0A9936] tracking-tighter">GSAP</span>;
 const DockerIcon = () => <span className="font-mono font-black text-[10px] text-[#0DB7ED] tracking-tighter">DKR</span>;
-const ThreeIcon = () => <span className="font-mono font-black text-xs text-[#121214] tracking-tighter">3D</span>;
+const ThreeIcon = () => <span className="font-mono font-black text-xs text-[#191919] tracking-tighter">3D</span>;
 
 const NodeIcon = () => (
   <svg className="w-5 h-5 text-[#539E43]" viewBox="0 0 24 24" fill="currentColor">
@@ -61,18 +61,18 @@ const SKILLS_DATA = [
       { name: "TypeScript", level: 92, icon: <TSIcon />, tag: "Type Safety" },
       { name: "JavaScript (ES6+)", level: 96, icon: <JSIcon />, tag: "Haris & Pro" },
       { name: "TailwindCSS", level: 96, icon: <TailwindIcon />, tag: "Styling" },
-      { name: "HTML5 & CSS3", level: 98, icon: <Layers className="w-5 h-5 text-[#A87938]" />, tag: "Foundations" },
+      { name: "HTML5 & CSS3", level: 98, icon: <Layers className="w-5 h-5 text-[#B07D32]" />, tag: "Foundations" },
     ],
   },
   {
     label: "AI Systems",
     category: "AI & INTELLIGENT SYSTEMS",
     skills: [
-      { name: "OpenAI & Cerebras", level: 95, icon: <Cpu className="w-5 h-5 text-[#A87938]" />, tag: "1st Hackathon" },
-      { name: "Gemini API", level: 93, icon: <Sparkles className="w-5 h-5 text-[#D6A13D]" />, tag: "LLMs" },
+      { name: "OpenAI & Cerebras", level: 95, icon: <Cpu className="w-5 h-5 text-[#B07D32]" />, tag: "1st Hackathon" },
+      { name: "Gemini API", level: 93, icon: <Sparkles className="w-5 h-5 text-[#D69E4E]" />, tag: "LLMs" },
       { name: "RAG & Vector Search", level: 90, icon: <Database className="w-5 h-5 text-[#2563EB]" />, tag: "Retrieval" },
-      { name: "Prompt Architecture", level: 96, icon: <Sparkles className="w-5 h-5 text-[#121214]" />, tag: "Engineering" },
-      { name: "AI Agents & Tools", level: 91, icon: <Cpu className="w-5 h-5 text-[#121214]" />, tag: "Automation" },
+      { name: "Prompt Architecture", level: 96, icon: <Sparkles className="w-5 h-5 text-[#191919]" />, tag: "Engineering" },
+      { name: "AI Agents & Tools", level: 91, icon: <Cpu className="w-5 h-5 text-[#191919]" />, tag: "Automation" },
       { name: "Clerk Auth", level: 92, icon: <Layers className="w-5 h-5 text-[#7C3AED]" />, tag: "2nd Hack" },
       { name: "Supabase & Postgres", level: 93, icon: <Database className="w-5 h-5 text-[#10B981]" />, tag: "Realtime DB" },
       { name: "Python Basics", level: 88, icon: <PyIcon />, tag: "BS CS & AI" },
@@ -99,8 +99,8 @@ const SKILLS_DATA = [
       { name: "GSAP ScrollTrigger", level: 96, icon: <GsapIcon />, tag: "Animation" },
       { name: "Three.js & Canvas", level: 89, icon: <ThreeIcon />, tag: "Interactive" },
       { name: "Figma Design Systems", level: 95, icon: <FigmaIcon />, tag: "UI/UX" },
-      { name: "Graphic Design", level: 91, icon: <Sparkles className="w-5 h-5 text-[#A87938]" />, tag: "CIT Peshawar" },
-      { name: "Video Editing", level: 89, icon: <Layers className="w-5 h-5 text-[#121214]" />, tag: "Media" },
+      { name: "Graphic Design", level: 91, icon: <Sparkles className="w-5 h-5 text-[#B07D32]" />, tag: "CIT Peshawar" },
+      { name: "Video Editing", level: 89, icon: <Layers className="w-5 h-5 text-[#191919]" />, tag: "Media" },
       { name: "Lenis Smooth Scroll", level: 95, icon: <NextIcon />, tag: "Physics" },
       { name: "Responsive Layouts", level: 98, icon: <TailwindIcon />, tag: "Mobile-1st" },
       { name: "Problem Solving", level: 94, icon: <Cpu className="w-5 h-5 text-[#10B981]" />, tag: "Competitive" },
@@ -114,6 +114,7 @@ export default function SkillsFigmaSection() {
   const stage2Ref = useRef(null);
   const stage3Ref = useRef(null);
   const stage4Ref = useRef(null);
+  const mobileGridRef = useRef(null);
   const [activeCategoryIndex, setActiveCategoryIndex] = useState(0);
   const scrollTriggerInstanceRef = useRef(null);
 
@@ -121,88 +122,106 @@ export default function SkillsFigmaSection() {
     const section = sectionRef.current;
     if (!section) return;
 
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: "top top",
-          end: () => `+=${window.innerHeight * 3.0}`,
-          pin: true,
-          pinSpacing: true,
-          scrub: 0.8,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            const index = Math.min(3, Math.floor(self.progress * 4));
-            setActiveCategoryIndex(index);
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
+    const mm = gsap.matchMedia();
+
+    // Desktop (>= 1024px): Pinned interactive stage switcher
+    mm.add("(min-width: 1024px)", () => {
+      const ctx = gsap.context(() => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: () => `+=${window.innerHeight * 2.6}`,
+            pin: true,
+            pinSpacing: true,
+            scrub: 0.75,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              const index = Math.min(3, Math.floor(self.progress * 4));
+              setActiveCategoryIndex(index);
+            },
           },
-        },
-      });
+        });
 
-      scrollTriggerInstanceRef.current = tl.scrollTrigger;
+        scrollTriggerInstanceRef.current = tl.scrollTrigger;
 
-      tl.to(stage1Ref.current, { opacity: 0, y: -40, scale: 0.96, ease: "power2.inOut", duration: 1.2 }, 1.5);
-      tl.fromTo(stage2Ref.current, { opacity: 0, y: 40, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, ease: "power2.out", duration: 1.2 }, 2.8);
-      tl.to(stage2Ref.current, { opacity: 0, y: -40, scale: 0.96, ease: "power2.in", duration: 1.2 }, 5.2);
-      tl.fromTo(stage3Ref.current, { opacity: 0, y: 40, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, ease: "power2.out", duration: 1.2 }, 6.5);
-      tl.to(stage3Ref.current, { opacity: 0, y: -40, scale: 0.96, ease: "power2.in", duration: 1.2 }, 8.8);
-      tl.fromTo(stage4Ref.current, { opacity: 0, y: 40, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, ease: "power2.out", duration: 1.4 }, 10.1);
-      tl.to({}, { duration: 1.2 });
-    }, sectionRef);
+        tl.to(stage1Ref.current, { opacity: 0, y: -32, scale: 0.97, ease: "power2.inOut", duration: 1.2 }, 1.5);
+        tl.fromTo(stage2Ref.current, { opacity: 0, y: 32, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, ease: "power2.out", duration: 1.2 }, 2.8);
+        tl.to(stage2Ref.current, { opacity: 0, y: -32, scale: 0.97, ease: "power2.in", duration: 1.2 }, 5.2);
+        tl.fromTo(stage3Ref.current, { opacity: 0, y: 32, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, ease: "power2.out", duration: 1.2 }, 6.5);
+        tl.to(stage3Ref.current, { opacity: 0, y: -32, scale: 0.97, ease: "power2.in", duration: 1.2 }, 8.8);
+        tl.fromTo(stage4Ref.current, { opacity: 0, y: 32, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, ease: "power2.out", duration: 1.4 }, 10.1);
+        tl.to({}, { duration: 1.2 });
+      }, sectionRef);
+
+      return () => ctx.revert();
+    });
+
+    // Mobile/Tablet (< 1024px): Unpinned crisp animated container
+    mm.add("(max-width: 1023px)", () => {
+      scrollTriggerInstanceRef.current = null;
+      return () => {};
+    });
 
     const timer = setTimeout(() => ScrollTrigger.refresh(), 250);
     return () => {
       clearTimeout(timer);
-      ctx.revert();
+      mm.revert();
     };
   }, []);
 
   const handlePillClick = (idx) => {
     setActiveCategoryIndex(idx);
-    if (scrollTriggerInstanceRef.current) {
+    if (scrollTriggerInstanceRef.current && window.innerWidth >= 1024) {
       const st = scrollTriggerInstanceRef.current;
       const targetScroll = st.start + (st.end - st.start) * (idx / 3.6);
       window.scrollTo({ top: targetScroll, behavior: "smooth" });
+    } else if (mobileGridRef.current) {
+      gsap.fromTo(
+        mobileGridRef.current,
+        { opacity: 0.3, y: 10 },
+        { opacity: 1, y: 0, duration: 0.35, ease: "power2.out", clearProps: "transform,opacity" }
+      );
     }
   };
 
   const stagesRefs = [stage1Ref, stage2Ref, stage3Ref, stage4Ref];
+  const mobileCategory = SKILLS_DATA[activeCategoryIndex];
 
   return (
     <section
       id="skills"
       ref={sectionRef}
-      className="relative w-full h-[100dvh] bg-[#FAF8F5] text-[#121214] select-none overflow-hidden flex flex-col justify-between py-4 sm:py-7 md:py-9 px-4 sm:px-6 md:px-10"
+      className="relative w-full lg:h-[100dvh] bg-[#FFFFFF] text-[#191919] select-none lg:overflow-hidden flex flex-col justify-between py-14 sm:py-16 lg:py-9 px-4 sm:px-8 lg:px-14 border-b border-[#E7E5E0]"
     >
-      <div
-        className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,rgba(232,216,192,0.52)_0%,transparent_72%)] z-0"
-        aria-hidden="true"
-      />
-
-      {/* 1. TOP HEADER & CATEGORY PILLS */}
-      <header className="relative z-20 flex flex-col items-center text-center max-w-4xl mx-auto shrink-0 mb-2 sm:mb-4">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/90 border border-[#D6A13D]/35 text-neutral-800 text-[10px] sm:text-xs font-mono font-bold uppercase tracking-[0.2em] mb-1.5 shadow-xs">
-          <TrendingUp className="w-3.5 h-3.5 text-[#A87938]" />
-          <span>TECHNICAL ARSENAL • AI &amp; CLOUD</span>
+      {/* Top Header & Notion Database Filter Tabs */}
+      <header className="relative z-20 flex flex-col items-center text-center max-w-4xl mx-auto shrink-0 mb-6 lg:mb-3">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#F7F6F3] border border-[#E7E5E0] text-[#5C5A55] text-[10.5px] sm:text-xs font-mono font-bold uppercase tracking-[0.16em] mb-2">
+          <TrendingUp className="w-3.5 h-3.5 text-[#B07D32]" />
+          <span>05 • TECHNICAL ARSENAL DATABASE</span>
         </div>
 
-        <h2 className="text-3xl sm:text-5xl md:text-[3.75rem] font-black uppercase tracking-tight text-[#121214] font-display leading-none">
-          SKILLS &amp; <span className="text-[#A87938]">STACK</span>
+        <h2 className="text-[1.75rem] sm:text-5xl lg:text-[3.4rem] font-black uppercase tracking-tight text-[#191919] font-display leading-none">
+          SKILLS &amp; <span className="text-[#B07D32]">STACK</span>
         </h2>
 
-        <p className="text-[11px] sm:text-sm md:text-base font-bold uppercase tracking-[0.24em] text-[#A87938] mt-1 transition-all duration-300">
+        <p className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-[0.22em] text-[#B07D32] mt-1.5">
           {SKILLS_DATA[activeCategoryIndex].category}
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5 mt-2.5 sm:mt-3.5">
+        <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 mt-3.5">
           {SKILLS_DATA.map((cat, idx) => (
             <button
               key={cat.category}
               onClick={() => handlePillClick(idx)}
-              className={`px-3 sm:px-4.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-sm font-bold tracking-wide transition-all duration-300 cursor-pointer ${
+              className={`px-3 sm:px-4 py-1.5 rounded-lg text-[11px] sm:text-xs font-mono font-bold tracking-wide transition-all duration-300 cursor-pointer border ${
                 activeCategoryIndex === idx
-                  ? "bg-[#1A1C23] text-[#FAF7F0] shadow-md ring-1 ring-[#D6A13D]/50"
-                  : "bg-[#FFFDF9] text-neutral-700 border border-[#E5DAC6] hover:border-[#D6A13D]/60 hover:text-neutral-900"
+                  ? "bg-[#191919] text-white border-[#191919] shadow-2xs"
+                  : "bg-[#F7F6F3] text-[#5C5A55] border-[#E7E5E0] hover:border-[#B07D32] hover:text-[#191919]"
               }`}
             >
               {cat.label}
@@ -211,8 +230,8 @@ export default function SkillsFigmaSection() {
         </div>
       </header>
 
-      {/* 2. 8 CARDS GRID IN CENTER */}
-      <div className="relative z-10 w-full flex-1 flex items-center justify-center max-w-6xl mx-auto px-1 sm:px-6 my-auto min-h-0">
+      {/* DESKTOP 8-CARD STAGE (>= 1024px) */}
+      <div className="hidden lg:flex relative z-10 w-full flex-1 items-center justify-center max-w-6xl mx-auto px-4 my-auto min-h-0">
         {SKILLS_DATA.map((cat, catIdx) => (
           <div
             key={catIdx}
@@ -220,41 +239,34 @@ export default function SkillsFigmaSection() {
             style={catIdx !== 0 ? { opacity: 0, pointerEvents: "none" } : undefined}
             className="absolute inset-0 w-full h-full flex items-center justify-center will-change-transform"
           >
-            <div className="w-full grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 lg:gap-5">
+            <div className="w-full grid grid-cols-4 gap-5">
               {cat.skills.map((skill, sIdx) => (
                 <div
                   key={sIdx}
-                  className="group relative rounded-xl sm:rounded-2xl bg-[#FFFDF9] border border-[#E5DAC6] p-3 sm:p-5 lg:p-6 shadow-[0_8px_24px_rgba(32,35,43,0.04),inset_0_1px_1px_rgba(255,255,255,0.9)] hover:shadow-[0_14px_34px_rgba(214,161,61,0.18)] hover:border-[#D6A13D]/70 hover:-translate-y-0.5 transition-all duration-300 min-h-[84px] sm:min-h-[126px] lg:min-h-[150px] flex flex-col justify-between overflow-hidden"
+                  className="group relative rounded-2xl bg-[#F7F6F3] hover:bg-white border border-[#E7E5E0] hover:border-[#B07D32] p-5 shadow-[0_6px_18px_rgba(25,25,25,0.03)] hover:shadow-[0_14px_30px_rgba(25,25,25,0.07)] hover:-translate-y-0.5 transition-all duration-300 min-h-[146px] flex flex-col justify-between overflow-hidden"
                 >
-                  {/* Top gold accent hairline on hover */}
-                  <span className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#D6A13D] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-                  <div className="flex items-center gap-2 sm:gap-3.5 min-w-0">
-                    <div className="w-8 h-8 sm:w-11 sm:h-11 lg:w-12 lg:h-12 rounded-lg sm:rounded-2xl bg-[#FAF6EE] border border-[#E5DAC6] flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 group-hover:border-[#D6A13D]/50 transition-all duration-300">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-11 h-11 rounded-xl bg-white border border-[#E7E5E0] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300">
                       {skill.icon}
                     </div>
-
                     <div className="min-w-0">
-                      <span className="font-bold text-[11px] sm:text-sm lg:text-base text-[#121214] tracking-tight block truncate">
+                      <span className="font-bold text-sm lg:text-base text-[#191919] tracking-tight block truncate">
                         {skill.name}
                       </span>
-                      <span className="hidden sm:block font-mono text-[10px] uppercase tracking-wider text-[#A87938]">
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-[#B07D32]">
                         {skill.tag}
                       </span>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 sm:gap-3 mt-2 sm:mt-4">
-                    <div className="flex-1 h-1.5 sm:h-2.5 bg-[#E8DDD0] rounded-full overflow-hidden p-[0.5px]">
+                  <div className="flex items-center gap-3 mt-4">
+                    <div className="flex-1 h-2 bg-[#E7E5E0] rounded-full overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-[#D6A13D] via-[#A87928] to-[#1A1C23] transition-all duration-700 ease-out"
-                        style={{
-                          width: activeCategoryIndex === catIdx ? `${skill.level}%` : "0%",
-                        }}
+                        className="h-full rounded-full bg-gradient-to-r from-[#B07D32] to-[#191919] transition-all duration-700 ease-out"
+                        style={{ width: activeCategoryIndex === catIdx ? `${skill.level}%` : "0%" }}
                       />
                     </div>
-
-                    <span className="font-bold text-[10px] sm:text-sm text-[#121214] font-mono shrink-0">
+                    <span className="font-bold text-xs text-[#191919] font-mono shrink-0">
                       {skill.level}%
                     </span>
                   </div>
@@ -265,12 +277,50 @@ export default function SkillsFigmaSection() {
         ))}
       </div>
 
-      {/* 3. FOOTER STATUS BAR */}
-      <footer className="relative z-20 flex items-center justify-between border-t border-neutral-300/80 pt-2.5 text-[10px] sm:text-xs font-mono text-neutral-500 max-w-6xl w-full mx-auto shrink-0">
-        <span className="uppercase tracking-widest font-bold text-neutral-800">
+      {/* MOBILE / TABLET INTERACTIVE 2-COL GRID (< 1024px) */}
+      <div ref={mobileGridRef} className="lg:hidden relative z-10 w-full max-w-3xl mx-auto">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          {mobileCategory.skills.map((skill, sIdx) => (
+            <div
+              key={sIdx}
+              className="rounded-xl bg-[#F7F6F3] border border-[#E7E5E0] p-3.5 sm:p-4 flex flex-col justify-between min-h-[98px]"
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-8 h-8 rounded-lg bg-white border border-[#E7E5E0] flex items-center justify-center shrink-0">
+                  {skill.icon}
+                </div>
+                <div className="min-w-0">
+                  <span className="font-bold text-xs sm:text-sm text-[#191919] block truncate">
+                    {skill.name}
+                  </span>
+                  <span className="font-mono text-[9.5px] uppercase text-[#B07D32] block truncate">
+                    {skill.tag}
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2 mt-3">
+                <div className="flex-1 h-1.5 bg-[#E7E5E0] rounded-full overflow-hidden">
+                  <div
+                    className="h-full rounded-full bg-[#B07D32]"
+                    style={{ width: `${skill.level}%` }}
+                  />
+                </div>
+                <span className="font-mono font-bold text-[10px] text-[#191919]">
+                  {skill.level}%
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Desktop Bottom Indicator */}
+      <footer className="hidden lg:flex relative z-20 items-center justify-between border-t border-[#E7E5E0] pt-3 text-xs font-mono text-[#5C5A55] max-w-6xl w-full mx-auto shrink-0">
+        <span className="uppercase tracking-widest font-bold text-[#191919]">
           STAGE 0{activeCategoryIndex + 1} OF 04
         </span>
-        <span className="text-neutral-600">Scroll down to cycle through stacks</span>
+        <span>Scroll down or click tabs to cycle stacks</span>
       </footer>
     </section>
   );

@@ -3,8 +3,6 @@ import { PERSONAL_INFO } from "../data/portfolioData";
 import { soundEngine } from "../utils/audioUtils";
 import { ArrowUpRight } from "lucide-react";
 
-export { Footer } from "./Footer.tsx";
-
 export default function Footer({ onOpenInquiry }) {
   const [timeStr, setTimeStr] = useState("");
 
@@ -32,20 +30,20 @@ export default function Footer({ onOpenInquiry }) {
   };
 
   return (
-    <footer className="footer-wrap">
-      <div className="footer-inner">
+    <footer className="w-full bg-[#FFFFFF] text-[#191919] py-10 sm:py-12 px-4 sm:px-8 lg:px-14">
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div>
-          <h4 className="font-display font-extrabold text-lg sm:text-xl uppercase tracking-tight text-[#121214]">
+          <h4 className="font-display font-extrabold text-lg sm:text-xl uppercase tracking-tight text-[#191919]">
             {PERSONAL_INFO.fullName}
           </h4>
-          <span className="text-meta block mt-1">
+          <span className="font-mono text-xs text-[#5C5A55] block mt-1">
             BS CS (Islamabad) • Saylor SWE (86.3%) • MERN, AI &amp; AWS Cloud
           </span>
         </div>
 
         <div className="flex flex-wrap items-center gap-3.5">
-          <div className="text-meta font-bold text-[#121214]">
-            WEB • AI • CLOUD • DESIGN
+          <div className="font-mono text-[11px] font-bold tracking-wider text-[#5C5A55]">
+            WEB • AI • CLOUD • NOTION UI
           </div>
           {onOpenInquiry && (
             <button
@@ -53,7 +51,7 @@ export default function Footer({ onOpenInquiry }) {
                 soundEngine.playClick();
                 onOpenInquiry();
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#121214] text-white font-mono text-[11px] font-bold uppercase tracking-wider hover:bg-[#A87938] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#191919] text-white font-mono text-[11px] font-bold uppercase tracking-wider hover:bg-[#B07D32] transition-colors cursor-pointer"
               data-cursor="link"
             >
               <span>Let&apos;s Work Together</span>
@@ -62,12 +60,11 @@ export default function Footer({ onOpenInquiry }) {
           )}
         </div>
 
-        <div className="flex items-center gap-5">
-          <span className="text-meta">PKT {timeStr}</span>
+        <div className="flex items-center gap-5 font-mono text-xs">
+          <span className="text-[#5C5A55]">PKT {timeStr}</span>
           <button
             onClick={scrollToTop}
-            className="text-meta font-bold cursor-pointer hover:opacity-80"
-            style={{ color: "var(--accent-gold)" }}
+            className="font-bold cursor-pointer hover:opacity-80 text-[#B07D32]"
             data-cursor="link"
           >
             TOP ↑

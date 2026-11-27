@@ -649,8 +649,8 @@ export const PROJECTS = [
     timeline: "3 Months",
     featured: true,
     layoutType: "full-bleed",
-    previewImage: "/images/projects/federal-college.jpg",
-    heroImage: "/images/projects/federal-college.jpg",
+    previewImage: "/images/malik-working.jpg",
+    heroImage: "/images/malik-working.jpg",
     shortDescription:
       "A modern digital campus hub featuring department directories, academic research archives, campus event boards, and student portal access.",
     overview:
@@ -670,8 +670,8 @@ export const PROJECTS = [
     gallery: [
       {
         type: "image",
-        url: "/images/projects/federal-college.jpg",
-        caption: "Digital campus portal directory and event management hub.",
+        url: "/images/malik-working.jpg",
+        caption: "Digital campus portal directory and full-stack developer architecture.",
       },
     ],
   },

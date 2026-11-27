@@ -3,44 +3,45 @@
    ========================================================================== */
 
 :root {
-  /* Editorial Light Palette */
-  --bg-primary: #FAF8F5;          /* Warm Ivory / Off-White */
-  --bg-surface: #FFFFFF;          /* Crisp Sheet */
-  --bg-muted: #F3EFEA;            /* Linen / Light Sand */
+  /* Classic Notion Crisp White Palette */
+  --bg-primary: #FFFFFF;          /* Crisp Pure White Page Canvas */
+  --bg-surface: #FFFFFF;          /* Elevated Clean Surface */
+  --bg-muted: #F7F6F3;            /* Signature Notion Warm Paper */
   --bg-card: #FFFFFF;
-  --bg-elevated: #F9F7F3;
-  --bg-glass-light: rgba(250, 248, 245, 0.85);
+  --bg-elevated: #FBFBFA;         /* Soft Workspace Canvas */
+  --bg-glass-light: rgba(255, 255, 255, 0.88);
 
-  /* Strategic Dark Contrast Palette */
-  --bg-dark-section: #0B1120;     /* Deep Midnight Navy */
-  --bg-dark-surface: #131B2E;
-  --bg-charcoal: #16171B;
+  /* Contrast Neutral Palette */
+  --bg-dark-section: #191919;
+  --bg-dark-surface: #252525;
+  --bg-charcoal: #191919;
 
   /* Typography Colors */
-  --text-primary: #121214;        /* Deep Editorial Charcoal */
-  --text-secondary: #52525D;      /* Refined Slate */
-  --text-muted: #888894;          /* Soft Caption */
-  --text-dark-primary: #F7F5F0;   /* Light on dark sections */
-  --text-dark-secondary: #A0AABF;
+  --text-primary: #191919;        /* Classic Notion Charcoal Ink */
+  --text-secondary: #5C5A55;      /* Warm Readable Slate */
+  --text-muted: #8C8982;          /* Subtle Notion Property Grey */
+  --text-dark-primary: #FFFFFF;
+  --text-dark-secondary: #D4D3CE;
 
-  /* Accents */
-  --accent-gold: #A87938;         /* Luxury Antique Bronze/Gold */
-  --accent-gold-light: #CBA56B;
-  --accent-glow: rgba(168, 121, 56, 0.15);
-  --accent-navy: #152238;
+  /* Refined Bronze & Warm Amber Accents */
+  --accent-gold: #B07D32;         /* Warm Classic Bronze */
+  --accent-gold-light: #D69E4E;
+  --accent-glow: rgba(176, 125, 50, 0.14);
+  --accent-navy: #2F2E2B;
 
-  /* Subtle Editorial Borders */
-  --border-subtle: rgba(18, 18, 20, 0.08);
-  --border-medium: rgba(18, 18, 20, 0.16);
-  --border-strong: rgba(18, 18, 20, 0.35);
-  --border-dark-subtle: rgba(255, 255, 255, 0.08);
-  --border-dark-medium: rgba(255, 255, 255, 0.18);
+  /* Notion Crisp Hairline Borders */
+  --border-subtle: rgba(55, 53, 47, 0.09);
+  --border-medium: rgba(55, 53, 47, 0.16);
+  --border-strong: rgba(25, 25, 25, 0.35);
+  --border-dark-subtle: rgba(255, 255, 255, 0.1);
+  --border-dark-medium: rgba(255, 255, 255, 0.2);
 
   /* Typography Tokens */
-  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-serif: 'Instrument Serif', 'Playfair Display', Georgia, serif;
+  --font-editorial: 'Playfair Display', Georgia, serif;
   --font-display: 'Syne', sans-serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'Space Grotesk', monospace;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Space Grotesk', monospace;
 
   /* Spacing */
   --space-xs: 0.5rem;
@@ -342,15 +343,15 @@
   position: fixed;
   inset: 0;
   z-index: 999999;
-  background: #FAF8F5;
+  background: #FFFFFF;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   padding: 2rem;
   pointer-events: all;
-  transition: transform 0.95s cubic-bezier(0.77, 0, 0.175, 1);
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.1);
+  transition: transform 0.78s cubic-bezier(0.77, 0, 0.175, 1);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.06);
 }
 
 .editorial-preloader.finished {

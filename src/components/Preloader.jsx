@@ -7,16 +7,15 @@ export default function Preloader({ onComplete }) {
   const [isFinished, setIsFinished] = useState(false);
   const [isRemoved, setIsRemoved] = useState(false);
   const onCompleteRef = useRef(onComplete);
+
   useEffect(() => {
     onCompleteRef.current = onComplete;
   }, [onComplete]);
 
   useEffect(() => {
     let current = 0;
-    // Loading duration (~2.5s)
     const interval = setInterval(() => {
-      // Smooth realistic non-linear increment
-      const step = Math.floor(Math.random() * 4) + 2;
+      const step = Math.floor(Math.random() * 7) + 6;
       current += step;
 
       if (current >= 100) {
@@ -29,45 +28,47 @@ export default function Preloader({ onComplete }) {
           soundEngine.playWhoosh("open");
           onCompleteRef.current?.();
 
-          // Fully unmount from DOM after transition
           setTimeout(() => {
             setIsRemoved(true);
-          }, 950);
-        }, 300);
+          }, 760);
+        }, 180);
       } else {
         setPercent(current);
       }
-    }, 55);
+    }, 32);
 
     return () => clearInterval(interval);
-  }, []); // Run only once on initial mount
+  }, []);
 
   if (isRemoved) return null;
 
   return (
     <div className={`editorial-preloader ${isFinished ? "finished" : ""}`}>
       <div className="preloader-box">
-        {/* Animated MA Monogram */}
-        <div className="preloader-monogram">{PERSONAL_INFO.initials}</div>
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#F7F6F3] border border-[#E7E5E0] font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#5C5A55]">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#B07D32] animate-pulse" />
+          <span>workspace / malik-abubakar</span>
+        </div>
 
-        {/* Animated Full Name: MALIK ABUBAKKAR */}
-        <div className="preloader-name">{PERSONAL_INFO.name}</div>
+        <div className="preloader-monogram text-[#191919]">{PERSONAL_INFO.initials}</div>
 
-        {/* Progress Track & Numeric Counter */}
+        <div className="preloader-name text-[#191919]">{PERSONAL_INFO.fullName}</div>
+
         <div className="preloader-divider-wrap">
-          <div className="preloader-progress-track">
+          <div className="preloader-progress-track bg-[#EFECE6]">
             <div
-              className="preloader-progress-bar"
+              className="preloader-progress-bar bg-[#191919]"
               style={{ width: `${percent}%` }}
             />
           </div>
-          <div className="preloader-counter-text">
+          <div className="preloader-counter-text font-mono text-[#B07D32]">
             {percent.toString().padStart(2, "0")}%
           </div>
         </div>
 
-        {/* Animated Subtitle */}
-        <div className="preloader-sub">SOFTWARE ENGINEER • AI &amp; MERN STACK</div>
+        <div className="preloader-sub text-[#5C5A55]">
+          SOFTWARE ENGINEER • AI, MERN &amp; AWS CLOUD
+        </div>
       </div>
     </div>
   );

@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PERSONAL_INFO } from "../data/portfolioData";
+import { Hash } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -35,7 +36,7 @@ export default function IntroStatement() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         wordsRef.current.filter(Boolean),
-        { opacity: 0.2, y: 18 },
+        { opacity: 0.16, y: 18 },
         {
           opacity: 1,
           y: 0,
@@ -43,9 +44,9 @@ export default function IntroStatement() {
           ease: "power2.out",
           scrollTrigger: {
             trigger: section,
-            start: "top 84%",
-            end: "top 38%",
-            scrub: 0.6,
+            start: "top 86%",
+            end: "top 40%",
+            scrub: 0.55,
           },
         }
       );
@@ -60,8 +61,8 @@ export default function IntroStatement() {
             transformOrigin: "left center",
             scrollTrigger: {
               trigger: section,
-              start: "top 70%",
-              end: "top 30%",
+              start: "top 72%",
+              end: "top 34%",
               scrub: 0.5,
             },
           }
@@ -97,11 +98,11 @@ export default function IntroStatement() {
 
         gsap.to(counterObj, {
           val: targetVal,
-          duration: 1.6,
+          duration: 1.5,
           ease: "power2.out",
           scrollTrigger: {
             trigger: ".stats-grid-wrap",
-            start: "top 86%",
+            start: "top 88%",
             once: true,
           },
           onUpdate: () => {
@@ -118,21 +119,21 @@ export default function IntroStatement() {
     <section
       id="statement"
       ref={sectionRef}
-      className="relative w-full bg-[#FAF8F5] py-16 sm:py-24 lg:py-28 px-5 sm:px-8 lg:px-14 border-b border-[#121214]/8 overflow-hidden"
+      className="relative w-full bg-[#FFFFFF] text-[#191919] py-16 sm:py-24 lg:py-28 px-5 sm:px-8 lg:px-14 border-y border-[#E7E5E0] overflow-hidden"
     >
       <div className="max-w-7xl mx-auto">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 border border-[#D6A13D]/35 font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#52525D] mb-6 shadow-xs">
-          <span className="w-2 h-2 rounded-full bg-[#D6A13D]" />
-          <span>ENGINEERING STATEMENT</span>
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#F7F6F3] border border-[#E7E5E0] font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#5C5A55] mb-6">
+          <Hash className="w-3.5 h-3.5 text-[#B07D32]" />
+          <span>01 • ENGINEERING STATEMENT</span>
         </div>
 
-        <h2 className="font-serif text-3xl sm:text-5xl lg:text-[3.85rem] font-semibold leading-[1.12] tracking-tight text-[#121214] max-w-5xl">
+        <h2 className="font-serif text-3xl sm:text-5xl lg:text-[3.9rem] font-semibold leading-[1.12] tracking-tight text-[#191919] max-w-5xl">
           {STATEMENT_WORDS.map((word, idx) => (
             <span
               key={idx}
               ref={(el) => (wordsRef.current[idx] = el)}
               className={`inline-block mr-[0.28em] will-change-transform ${
-                word.highlight ? "text-[#A87938] italic" : "text-[#121214]"
+                word.highlight ? "text-[#B07D32] italic" : "text-[#191919]"
               }`}
             >
               {word.text}
@@ -142,9 +143,10 @@ export default function IntroStatement() {
 
         <div
           ref={dividerRef}
-          className="w-full h-[1.5px] bg-gradient-to-r from-[#D6A13D]/70 via-[#A87938]/25 to-transparent my-10 sm:my-12"
+          className="w-full h-[1px] bg-gradient-to-r from-[#B07D32]/80 via-[#E7E5E0] to-transparent my-10 sm:my-12"
         />
 
+        {/* Notion Database Metric Cards */}
         <div className="stats-grid-wrap grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-5 lg:gap-6">
           {PERSONAL_INFO.stats.map((stat, idx) => {
             const rawNum = stat.number.replace(/[^0-9]/g, "");
@@ -154,22 +156,22 @@ export default function IntroStatement() {
               <div
                 key={idx}
                 ref={(el) => (cardsRef.current[idx] = el)}
-                className="group relative rounded-2xl bg-white/92 backdrop-blur-sm border border-[#E5DAC6] p-4 sm:p-6 lg:p-7 shadow-[0_8px_24px_rgba(18,18,20,0.03)] hover:border-[#D6A13D] hover:shadow-[0_16px_36px_rgba(214,161,61,0.14)] hover:-translate-y-1 transition-all duration-300"
+                className="group relative rounded-2xl bg-[#F7F6F3] hover:bg-white border border-[#E7E5E0] p-4 sm:p-6 lg:p-7 hover:border-[#B07D32] hover:shadow-[0_14px_34px_rgba(25,25,25,0.06)] hover:-translate-y-1 transition-all duration-300"
               >
-                <span className="block font-mono text-[10px] sm:text-[11px] font-bold tracking-widest text-[#A87938] mb-2">
-                  0{idx + 1} // METRIC
+                <span className="inline-block px-2 py-0.5 rounded bg-white border border-[#E7E5E0] font-mono text-[10px] font-bold tracking-widest text-[#B07D32] mb-3">
+                  KPI 0{idx + 1}
                 </span>
 
-                <div className="font-display text-4xl sm:text-5xl lg:text-[3.6rem] font-extrabold leading-none tracking-tight text-[#121214]">
+                <div className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold leading-none tracking-tight text-[#191919]">
                   <span ref={(el) => (numsRef.current[idx] = el)}>{rawNum}</span>
-                  <span className="text-[#A87938]">{suffix}</span>
+                  <span className="text-[#B07D32]">{suffix}</span>
                 </div>
 
-                <div className="font-sans text-sm sm:text-base lg:text-lg font-bold text-[#121214] mt-3 leading-snug">
+                <div className="font-sans text-sm sm:text-base lg:text-lg font-bold text-[#191919] mt-3 leading-snug">
                   {stat.label}
                 </div>
 
-                <div className="font-sans text-xs sm:text-sm text-[#6B6B76] mt-1 leading-relaxed">
+                <div className="font-sans text-xs sm:text-sm text-[#5C5A55] mt-1 leading-relaxed">
                   {stat.detail}
                 </div>
               </div>

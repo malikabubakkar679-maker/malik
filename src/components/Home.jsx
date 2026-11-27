@@ -3,17 +3,14 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Hero from "./Hero";
 import IntroStatement from "./IntroStatement";
-import FeaturedProjects from "./FeaturedProjects";
 import AboutSection from "./AboutSection";
+import FeaturedProjects from "./FeaturedProjects";
 import ServicesSection from "./ServicesSection";
-import DarkFeatureSection from "./DarkFeatureSection";
 import SkillsFigmaSection from "./SkillsFigmaSection";
 import ExperienceTimeline from "./ExperienceTimeline";
 import CertificationsSection from "./CertificationsSection";
 import HackathonsSection from "./HackathonsSection";
-import CreativeProcess from "./CreativeProcess";
 import TestimonialsSection from "./TestimonialsSection";
-import MotionShowcase from "./MotionShowcase";
 import ConnectSection from "./ConnectSection";
 import Footer from "./Footer";
 
@@ -49,58 +46,49 @@ export default function Home({ isIntroReady, onOpenInquiry }) {
   }, []);
 
   return (
-    <main ref={wrapRef} className="home-editorial-wrap relative overflow-x-clip">
-      {/* Global Gold Scroll Progress Hairline */}
+    <main ref={wrapRef} className="home-editorial-wrap relative overflow-x-clip bg-[#FFFFFF]">
+      {/* Global Bronze Scroll Progress Hairline */}
       <div
         ref={progressRef}
-        className="fixed top-0 left-0 right-0 h-[3px] z-[99990] bg-gradient-to-r from-[#D6A13D] via-[#A87938] to-[#121214] pointer-events-none origin-left"
+        className="fixed top-0 left-0 right-0 h-[3px] z-[99990] bg-gradient-to-r from-[#B07D32] via-[#D69E4E] to-[#191919] pointer-events-none origin-left"
         style={{ transform: "scaleX(0)" }}
         aria-hidden="true"
       />
 
-      {/* 1. Enlarged Editorial Hero with GSAP Parallax */}
+      {/* 1. Classic Notion Animated Hero */}
       <Hero isIntroReady={isIntroReady} onOpenInquiry={onOpenInquiry} />
 
-      {/* 2. Scroll-Scrubbed Engineering Statement & Live Count-Up Metrics */}
+      {/* 2. Scroll-Scrubbed Engineering Statement & Notion KPI Cards */}
       <IntroStatement />
 
-      {/* 3. About Abubakar (Pinned Podium Portrait + 4 Chapters) */}
+      {/* 3. About Abubakar (Pinned Podium Story on Desktop / Interactive Chapters on Mobile) */}
       <AboutSection />
 
-      {/* 4. Featured Projects 3D WebGL Ribbon (Warm Champagne Gold Stage) */}
+      {/* 4. Featured Projects (GSAP ScrollTrigger Horizontal Scroll Gallery / Mobile Slider) */}
       <FeaturedProjects />
 
-      {/* 5. Services & Capabilities */}
+      {/* 5. Services & Capabilities (Interactive Slider + All-6 Containers) */}
       <ServicesSection onOpenInquiry={onOpenInquiry} />
 
-      {/* 6. Strategic Dark Feature Contrast Block */}
-      <DarkFeatureSection onOpenInquiry={onOpenInquiry} />
-
-      {/* 7. Pinned Technical Arsenal & Skills */}
+      {/* 6. Technical Arsenal & Skills Database */}
       <SkillsFigmaSection />
 
-      {/* 8. Experience & Academic Timeline */}
+      {/* 7. Experience & Background (GSAP Line-by-Line Reading Effect) */}
       <ExperienceTimeline />
 
-      {/* 9. Certifications & University Credentials */}
+      {/* 8. Academic Foundation & Certificates Slider */}
       <CertificationsSection />
 
-      {/* 10. Hackathons, Rapid Sprints & Keynote Speaking */}
+      {/* 9. Hackathons & Podium Wins Slider */}
       <HackathonsSection />
 
-      {/* 11. 6-Stage Delivery Methodology */}
-      <CreativeProcess />
-
-      {/* 12. What Clients Say (Freelance Endorsements) */}
+      {/* 10. What Clients Say */}
       <TestimonialsSection onOpenInquiry={onOpenInquiry} />
 
-      {/* 13. Kinetic Motion Particle Lab */}
-      <MotionShowcase />
-
-      {/* 14. Dedicated Interactive Connect Section */}
+      {/* 11. Interactive Workspace Connect & Project Form */}
       <ConnectSection />
 
-      {/* 15. Editorial Footer */}
+      {/* 12. Clean Notion Footer */}
       <Footer onOpenInquiry={onOpenInquiry} />
     </main>
   );
