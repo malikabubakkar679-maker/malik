@@ -181,18 +181,26 @@ export default function ConnectSection() {
 
               {/* Social Links */}
               <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {PERSONAL_INFO.socials.map((soc) => (
-                  <a
-                    key={soc.label}
-                    href={soc.url}
-                    target={soc.url.startsWith("http") ? "_blank" : undefined}
-                    rel={soc.url.startsWith("http") ? "noopener noreferrer" : undefined}
-                    className="flex items-center justify-between px-4 py-3 rounded-xl bg-[#F7F6F3] hover:bg-[#191919] border border-[#E7E5E0] hover:border-[#191919] text-xs sm:text-sm font-semibold text-[#191919] hover:text-white transition-all group"
-                  >
-                    <span>{soc.label}</span>
-                    <ArrowUpRight className="w-4 h-4 text-[#B07D32] group-hover:text-white" />
-                  </a>
-                ))}
+                {PERSONAL_INFO.socials.map((soc) => {
+                  const isExternal = soc.url.startsWith("http");
+                  return (
+                    <a
+                      key={soc.label}
+                      href={soc.url}
+                      target={isExternal ? "_blank" : undefined}
+                      rel={isExternal ? "me noopener noreferrer" : undefined}
+                      className="flex items-center justify-between px-4 py-3 rounded-xl bg-[#F7F6F3] hover:bg-[#191919] border border-[#E7E5E0] hover:border-[#191919] text-xs sm:text-sm font-semibold text-[#191919] hover:text-white transition-all group"
+                    >
+                      <div className="min-w-0 pr-2">
+                        <span className="block leading-tight">{soc.label}</span>
+                        <span className="block font-mono text-[10.5px] font-normal text-[#5C5A55] group-hover:text-white/75 truncate mt-0.5">
+                          {soc.handle}
+                        </span>
+                      </div>
+                      <ArrowUpRight className="w-4 h-4 text-[#B07D32] group-hover:text-white shrink-0" />
+                    </a>
+                  );
+                })}
               </div>
             </div>
 

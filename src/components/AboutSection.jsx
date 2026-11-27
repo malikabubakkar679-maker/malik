@@ -238,7 +238,7 @@ export default function AboutSection() {
             </h2>
             <div className="mt-5 p-6 rounded-2xl bg-white border border-[#E7E5E0] shadow-2xs max-w-2xl">
               <p className="font-serif italic text-[1.6rem] text-[#2F2E2B] leading-snug">
-                “A 3rd-semester BS Computer Science scholar, Saylor SWE graduate (86.3%), and MERN &amp; AI Engineer turning bold concepts into clean, reliable software.”
+                “3rd-semester BS Computer Science scholar, Saylor SWE graduate (86.3%), and Freelance Web, App &amp; AI Engineer — also known online as Malik Abubakkar.”
               </p>
             </div>
           </div>
@@ -364,7 +364,7 @@ export default function AboutSection() {
                 ABUBAKAR <span className="text-[#B07D32]">ZEWAR</span>
               </h2>
               <p className="font-serif italic text-base sm:text-lg text-[#5C5A55] leading-relaxed">
-                “A 3rd-semester BS Computer Science scholar, Saylor SWE graduate (86.3%), and MERN &amp; AI Engineer turning bold concepts into scalable software.”
+                “3rd-semester BS Computer Science scholar, Saylor SWE graduate (86.3%), and Freelance Web, App &amp; AI Engineer — also known online as Malik Abubakkar.”
               </p>
             </div>
           )}

@@ -37,8 +37,21 @@ export default function Footer({ onOpenInquiry }) {
             {PERSONAL_INFO.fullName}
           </h4>
           <span className="font-mono text-xs text-[#5C5A55] block mt-1">
-            BS CS (Islamabad) • Saylor SWE (86.3%) • MERN, AI &amp; AWS Cloud
+            Malik Abubakkar • BS CS (Islamabad) • Freelance Web, App &amp; AI Engineer
           </span>
+          <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 mt-2.5 font-mono text-[11px] text-[#5C5A55]">
+            {PERSONAL_INFO.socials.map((soc) => (
+              <a
+                key={soc.label}
+                href={soc.url}
+                target={soc.url.startsWith("http") ? "_blank" : undefined}
+                rel={soc.url.startsWith("http") ? "me noopener noreferrer" : undefined}
+                className="hover:text-[#B07D32] transition-colors"
+              >
+                {soc.label}
+              </a>
+            ))}
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-3.5">

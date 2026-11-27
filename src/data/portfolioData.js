@@ -13,12 +13,12 @@ export const PERSONAL_INFO = {
   aboutImage: "/images/abubakar-podium.jpg",
   workingImage: "/images/malik-working.webp",
   heroIntro:
-    "Hi, I'm Abubakar Zewar — a 3rd-semester BS Computer Science scholar at National University of Pakistan (Islamabad), Saylor Software Engineering graduate (86.3%), AWS Cloud learner, and Full-Stack MERN & AI Engineer with 3+ years of hands-on craft.",
+    "Hi, I'm Abubakar Zewar (popularly known online as Malik Abubakkar) — a 3rd-semester BS Computer Science scholar at National University of Pakistan (Islamabad), Saylor Software Engineering graduate (86.3%), AWS Cloud learner, and Freelance Web, App, MERN & AI Engineer with 3+ years of hands-on craft.",
   editorialStatement: "CLEAN ARCHITECTURE, THOUGHTFUL DESIGN AND MEASURABLE IMPACT.",
   aboutStatement:
     "Turning complex ideas into scalable web platforms, intelligent AI products, and reliable cloud-ready software.",
   aboutParagraphs: [
-    "My name is Abubakar Zewar. I am currently pursuing my BS in Computer Science (3rd Semester) at the National University of Pakistan, Islamabad — building upon my FSc/FA from Federal Government College (2023–2025) and Matriculation from Itefaq Model School (2023).",
+    "My name is Abubakar Zewar — also widely known across developer & social communities as Malik Abubakkar. I am currently pursuing my BS in Computer Science (3rd Semester) at the National University of Pakistan, Islamabad — building upon my FSc/FA from Federal Government College (2023–2025) and Matriculation from Itefaq Model School (2023).",
     "Beyond university academics, I earned 86.3% in Software Engineering from Saylor University (USA), hold CIT & DIT diplomas from American Language & Computer Science Institute (Peshawar), trained in AWS Cloud Computing, and advance daily in MERN & Web Application development at SMIT (Saylani).",
     "With 3+ years of practical experience in Web Applications & AI Systems and 2+ years of Freelancing, I have also won 1st Position at the Cerebras & OpenAI Hackathon and National Competition (Peshawar), plus 2nd Position at Clerk & Supabase and Saylani Events.",
   ],
@@ -30,7 +30,10 @@ export const PERSONAL_INFO = {
   ],
   socials: [
     { label: "GitHub", url: "https://github.com/malikabubakkar523", handle: "@malikabubakkar523" },
-    { label: "LinkedIn", url: "https://linkedin.com/in/malikabubakkar", handle: "malik-abubakar" },
+    { label: "LinkedIn", url: "https://linkedin.com/in/malikabubakkar", handle: "malik abubakkar" },
+    { label: "Instagram", url: "https://instagram.com/malikabubakkar768", handle: "@malikabubakkar768" },
+    { label: "Facebook", url: "https://facebook.com/malikabbakkar", handle: "malikabbakkar" },
+    { label: "WhatsApp", url: "https://wa.me/923258740212", handle: "+92 325 874 0212" },
     { label: "Email", url: "mailto:malikabubakkar523@gmail.com", handle: "malikabubakkar523@gmail.com" },
   ],
 };

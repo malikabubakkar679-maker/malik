@@ -30,11 +30,23 @@ const LinkedinIcon = ({ className = "w-5 h-5" }) => (
   </svg>
 );
 
-const GlobeIcon = ({ className = "w-5 h-5" }) => (
+const InstagramIcon = ({ className = "w-5 h-5" }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <circle cx="12" cy="12" r="10" />
-    <line x1="2" y1="12" x2="22" y2="12" />
-    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+  </svg>
+);
+
+const FacebookIcon = ({ className = "w-5 h-5" }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+  </svg>
+);
+
+const WhatsappIcon = ({ className = "w-5 h-5" }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
   </svg>
 );
 
@@ -62,10 +74,12 @@ const WORKSPACE_INDEX = [
 ];
 
 const SOCIAL_LINKS = [
-  { name: "GitHub", href: "https://github.com/malikabubakkar523", icon: GithubIcon },
-  { name: "LinkedIn", href: "https://linkedin.com/in/malikabubakkar", icon: LinkedinIcon },
-  { name: "Projects", href: "#projects", icon: GlobeIcon },
-  { name: "Email", href: "mailto:malikabubakkar523@gmail.com", icon: MailIcon },
+  { name: "GitHub", href: "https://github.com/malikabubakkar523", icon: GithubIcon, showOnMobile: true },
+  { name: "LinkedIn", href: "https://linkedin.com/in/malikabubakkar", icon: LinkedinIcon, showOnMobile: true },
+  { name: "Instagram", href: "https://instagram.com/malikabubakkar768", icon: InstagramIcon, showOnMobile: true },
+  { name: "Facebook", href: "https://facebook.com/malikabbakkar", icon: FacebookIcon, showOnMobile: false },
+  { name: "WhatsApp", href: "https://wa.me/923258740212", icon: WhatsappIcon, showOnMobile: true },
+  { name: "Email", href: "mailto:malikabubakkar523@gmail.com", icon: MailIcon, showOnMobile: false },
 ];
 
 const ROTATING_ROLES = [
@@ -375,7 +389,7 @@ export default function Hero({ onOpenInquiry }) {
 
           {/* Center Pill Navigation (Desktop) */}
           <nav
-            className="hero-stagger-in hidden lg:flex items-center gap-6 px-6 py-2 rounded-full bg-[#F7F6F3] border border-[#E7E5E0]"
+            className="hero-stagger-in hidden lg:flex items-center gap-4 xl:gap-6 px-4 xl:px-6 py-2 rounded-full bg-[#F7F6F3] border border-[#E7E5E0]"
             aria-label="Primary Navigation"
           >
             {NAV_LINKS.map((link) => (
@@ -383,7 +397,7 @@ export default function Hero({ onOpenInquiry }) {
                 key={link.label}
                 href={link.href}
                 onClick={(e) => handleSmoothScroll(e, link.href)}
-                className="text-xs font-mono font-semibold uppercase tracking-[0.12em] text-[#5C5A55] hover:text-[#191919] transition-colors relative py-1 group"
+                className="text-[11px] xl:text-xs font-mono font-semibold uppercase tracking-[0.1em] xl:tracking-[0.12em] text-[#5C5A55] hover:text-[#191919] transition-colors relative py-1 group whitespace-nowrap"
               >
                 {link.label}
                 <span className="absolute -bottom-0.5 left-0 w-0 h-[1.5px] bg-[#B07D32] transition-all duration-300 group-hover:w-full" />
@@ -409,23 +423,23 @@ export default function Hero({ onOpenInquiry }) {
           </nav>
 
           {/* Right Socials & Let's Talk */}
-          <div className="hero-stagger-in flex items-center gap-2 sm:gap-2.5 shrink-0">
-            <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="hero-stagger-in flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <div className="flex items-center gap-1 sm:gap-1.5">
               {SOCIAL_LINKS.map((item) => {
                 const isExternal = item.href.startsWith("http");
-                const isHash = item.href.startsWith("#");
                 return (
                   <a
                     key={item.name}
                     href={item.href}
-                    onClick={isHash ? (e) => handleSmoothScroll(e, item.href) : undefined}
                     target={isExternal ? "_blank" : undefined}
-                    rel={isExternal ? "noopener noreferrer" : undefined}
-                    className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-[#E7E5E0] bg-white text-[#191919] hover:text-white hover:border-[#191919] hover:bg-[#191919] hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center shadow-2xs"
+                    rel={isExternal ? "me noopener noreferrer" : undefined}
+                    className={`${
+                      item.showOnMobile ? "flex" : "hidden lg:flex"
+                    } w-8 h-8 lg:w-9 lg:h-9 xl:w-9.5 xl:h-9.5 rounded-xl border border-[#E7E5E0] bg-white text-[#191919] hover:text-white hover:border-[#191919] hover:bg-[#191919] hover:-translate-y-0.5 transition-all duration-300 items-center justify-center shadow-2xs`}
                     aria-label={item.name}
                     title={item.name}
                   >
-                    <item.icon className="w-4 h-4 sm:w-4.5 sm:h-4.5" />
+                    <item.icon className="w-4 h-4" />
                   </a>
                 );
               })}
@@ -436,7 +450,7 @@ export default function Hero({ onOpenInquiry }) {
                 if (onOpenInquiry) onOpenInquiry();
                 else document.getElementById("connect")?.scrollIntoView({ behavior: "smooth" });
               }}
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-xl bg-[#191919] text-white hover:bg-[#B07D32] text-xs font-mono font-bold uppercase tracking-wider transition-all duration-300 shadow-xs hover:-translate-y-0.5 cursor-pointer"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3.5 xl:px-4.5 py-2.5 rounded-xl bg-[#191919] text-white hover:bg-[#B07D32] text-[11px] xl:text-xs font-mono font-bold uppercase tracking-wider transition-all duration-300 shadow-xs hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
             >
               <span>Let&apos;s Talk</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -495,7 +509,25 @@ export default function Hero({ onOpenInquiry }) {
             </nav>
           </div>
 
-          <div className="pt-5 border-t border-[#E7E5E0]">
+          <div className="pt-5 border-t border-[#E7E5E0] space-y-4">
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              {SOCIAL_LINKS.map((item) => {
+                const isExternal = item.href.startsWith("http");
+                return (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    target={isExternal ? "_blank" : undefined}
+                    rel={isExternal ? "me noopener noreferrer" : undefined}
+                    className="w-10 h-10 rounded-xl border border-[#E7E5E0] bg-[#F7F6F3] text-[#191919] hover:bg-[#191919] hover:text-white transition-colors flex items-center justify-center"
+                    aria-label={item.name}
+                    title={item.name}
+                  >
+                    <item.icon className="w-4.5 h-4.5" />
+                  </a>
+                );
+              })}
+            </div>
             <button
               onClick={() => {
                 setIsMobileMenuOpen(false);
@@ -543,8 +575,8 @@ export default function Hero({ onOpenInquiry }) {
             <span className="inline-block w-[2px] h-[1em] bg-[#B07D32] animate-pulse" />
           </div>
 
-          <p className="hero-stagger-in text-[#5C5A55] text-sm lg:text-[0.98rem] leading-relaxed max-w-[370px] mb-6">
-            BS Computer Science scholar (National University, Islamabad) &amp; Saylor SWE graduate (86.3%) crafting scalable web platforms, AI tools &amp; AWS cloud apps.
+          <p className="hero-stagger-in text-[#5C5A55] text-sm lg:text-[0.98rem] leading-relaxed max-w-[375px] mb-6">
+            Known online as <strong className="text-[#191919] font-semibold">Malik Abubakkar</strong> — BS CS (Islamabad) &amp; Saylor SWE (86.3%) building freelance web, mobile app, MERN &amp; AI software.
           </p>
 
           <div className="hero-stagger-in flex flex-wrap items-center gap-3">
@@ -674,7 +706,7 @@ export default function Hero({ onOpenInquiry }) {
           </div>
 
           <p className="hero-stagger-in text-[#5C5A55] text-[13px] leading-relaxed mt-2.5 px-1">
-            BS CS (Islamabad) • Saylor SWE (86.3%) • MERN, AI &amp; AWS Cloud Engineer.
+            Known as <strong className="text-[#191919] font-semibold">Malik Abubakkar</strong> • Freelance Web, App, MERN &amp; AI Engineer.
           </p>
 
           <div className="hero-stagger-in flex items-center justify-center gap-2.5 mt-4 w-full">

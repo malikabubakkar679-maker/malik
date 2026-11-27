@@ -16,7 +16,7 @@ function AppContent() {
   const isAdminRoute = location.pathname.startsWith("/admin");
 
   useEffect(() => {
-    const cleanUrl = `${window.location.origin}${location.pathname}`;
+    const cleanUrl = `https://malikabubakkar.vercel.app${location.pathname}`;
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement("link");
@@ -26,7 +26,7 @@ function AppContent() {
     canonical.setAttribute("href", cleanUrl);
 
     if (location.pathname === "/" || location.pathname === "") {
-      document.title = "Abubakar Zewar — Software Engineer, MERN Stack & AI Developer";
+      document.title = "Abubakar Zewar (Malik Abubakkar) — Software Engineer, Web, App & AI Developer";
     }
   }, [location.pathname]);
 
