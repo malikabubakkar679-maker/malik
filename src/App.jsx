@@ -26,7 +26,7 @@ function AppContent() {
     canonical.setAttribute("href", cleanUrl);
 
     if (location.pathname === "/" || location.pathname === "") {
-      document.title = "Abubakar Zewar (Malik Abubakkar) — Software Engineer, Web, App & AI Developer";
+      document.title = "Abubakar Zewar (Malik Abubakar) — Software Engineer";
     }
   }, [location.pathname]);
 

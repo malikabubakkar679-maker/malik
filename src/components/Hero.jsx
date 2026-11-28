@@ -84,7 +84,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: "LinkedIn",
-    href: "https://linkedin.com/in/malikabubakkar",
+    href: "https://www.linkedin.com/in/malik-abubakkar-936b33449",
     icon: LinkedinIcon,
     colorClass: "text-[#0A66C2] hover:bg-[#0A66C2] hover:text-white",
     arcOffset: "translate(-75px, -37px)",

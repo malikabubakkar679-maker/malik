@@ -30,7 +30,7 @@ export const PERSONAL_INFO = {
   ],
   socials: [
     { label: "GitHub", url: "https://github.com/malikabubakkar523-eng", handle: "@malikabubakkar523-eng" },
-    { label: "LinkedIn", url: "https://linkedin.com/in/malikabubakkar", handle: "malik abubakkar" },
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/malik-abubakkar-936b33449", handle: "malik-abubakkar-936b33449" },
     { label: "Instagram", url: "https://instagram.com/malikabubakkar768", handle: "@malikabubakkar768" },
     { label: "Facebook", url: "https://facebook.com/malikabbakkar", handle: "malikabbakkar" },
     { label: "WhatsApp", url: "https://wa.me/923258740212", handle: "+92 325 874 0212" },
