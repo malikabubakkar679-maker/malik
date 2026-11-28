@@ -96,13 +96,13 @@ export default function ExperienceTimeline() {
           gsap.fromTo(
             readLines,
             {
-              opacity: 0.24,
-              color: "#B4B0A8",
+              opacity: 0.45,
+              color: "#94A3B8",
               y: 8,
             },
             {
               opacity: 1,
-              color: "#191919",
+              color: "#0F172A",
               y: 0,
               stagger: 0.28,
               ease: "power2.out",
@@ -125,35 +125,35 @@ export default function ExperienceTimeline() {
     <section
       id="experience"
       ref={sectionRef}
-      className="relative w-full bg-[#F7F6F3] text-[#191919] py-18 sm:py-24 lg:py-28 px-4 sm:px-8 lg:px-14 border-b border-[#E7E5E0] overflow-hidden"
+      className="relative w-full bg-[#FFFFFF] text-[#0F172A] py-18 sm:py-24 lg:py-28 px-4 sm:px-8 lg:px-14 border-b border-[#E2E8F0] overflow-hidden"
     >
       <div className="max-w-7xl mx-auto">
         <div className="exp-head-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-16">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white border border-[#E7E5E0] font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#B07D32] mb-3.5 shadow-2xs">
-              <Briefcase className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#1D4ED8] mb-3.5 shadow-2xs">
+              <Briefcase className="w-3.5 h-3.5 text-[#2563EB]" />
               <span>06 • CAREER &amp; COMMISSIONS</span>
             </div>
-            <h2 className="font-display text-[1.55rem] sm:text-5xl lg:text-[3.4rem] font-black uppercase tracking-tight text-[#191919] leading-[1.06]">
-              EXPERIENCE &amp; <span className="text-[#B07D32]">BACKGROUND</span>
+            <h2 className="font-display text-[1.55rem] sm:text-5xl lg:text-[3.4rem] font-black uppercase tracking-tight text-[#0F172A] leading-[1.06]">
+              EXPERIENCE &amp; <span className="text-[#2563EB]">BACKGROUND</span>
             </h2>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-[#E7E5E0] font-mono text-[11px] font-semibold text-[#5C5A55] self-start lg:self-auto shadow-2xs">
-            <BookOpenCheck className="w-4 h-4 text-[#B07D32]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#F8FAFC] border border-[#E2E8F0] font-mono text-[11px] font-semibold text-[#475569] self-start lg:self-auto shadow-2xs">
+            <BookOpenCheck className="w-4 h-4 text-[#2563EB]" />
             <span>Scroll to trigger line-by-line reading reveal</span>
           </div>
         </div>
 
         <div className="timeline-list-wrap relative pl-6 sm:pl-9">
-          {/* Background static rail + Scrubbed bronze progress spine */}
+          {/* Background static rail + Scrubbed cobalt progress spine */}
           <div
-            className="absolute left-2 sm:left-3 top-3 bottom-3 w-[1.5px] bg-[#E7E5E0] rounded-full"
+            className="absolute left-2 sm:left-3 top-3 bottom-3 w-[1.5px] bg-[#E2E8F0] rounded-full"
             aria-hidden="true"
           />
           <div
             ref={spineRef}
-            className="absolute left-2 sm:left-3 top-3 bottom-3 w-[2px] bg-gradient-to-b from-[#B07D32] via-[#D69E4E] to-[#191919] rounded-full will-change-transform"
+            className="absolute left-2 sm:left-3 top-3 bottom-3 w-[2px] bg-gradient-to-b from-[#2563EB] via-[#60A5FA] to-[#0F172A] rounded-full will-change-transform"
             aria-hidden="true"
           />
 
@@ -167,21 +167,21 @@ export default function ExperienceTimeline() {
                   ref={(el) => (itemsRef.current[idx] = el)}
                   onMouseEnter={() => soundEngine.playHover()}
                   data-cursor="link"
-                  className="relative rounded-2xl bg-white border border-[#E7E5E0] hover:border-[#B07D32]/65 p-5 sm:p-8 shadow-[0_8px_24px_rgba(25,25,25,0.03)] transition-colors"
+                  className="relative rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#2563EB]/65 p-5 sm:p-8 shadow-[0_8px_24px_rgba(15,23,42,0.03)] transition-colors"
                 >
                   {/* Node marker sitting cleanly on vertical spine */}
                   <span
-                    className="block absolute -left-[20px] sm:-left-[28px] top-7 sm:top-9 w-2.5 h-2.5 rounded-full bg-[#B07D32] ring-4 ring-[#F7F6F3] shadow-2xs"
+                    className="block absolute -left-[20px] sm:-left-[28px] top-7 sm:top-9 w-2.5 h-2.5 rounded-full bg-[#2563EB] ring-4 ring-[#FFFFFF] shadow-2xs"
                     aria-hidden="true"
                   />
 
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-start">
                     {/* Year Column */}
                     <div className="exp-meta-reveal lg:col-span-3">
-                      <span className="inline-block px-3 py-1 rounded-lg bg-[#F7F6F3] border border-[#E7E5E0] font-serif text-lg sm:text-xl font-bold text-[#B07D32]">
+                      <span className="inline-block px-3.5 py-1 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] font-serif text-lg sm:text-xl font-bold text-[#1D4ED8]">
                         {item.year}
                       </span>
-                      <span className="block font-mono text-[10.5px] uppercase tracking-wider text-[#8C8982] mt-2">
+                      <span className="block font-mono text-[10.5px] uppercase tracking-wider text-[#64748B] mt-2">
                         MILESTONE 0{idx + 1}
                       </span>
                     </div>
@@ -189,18 +189,18 @@ export default function ExperienceTimeline() {
                     {/* Role & Line-by-Line Reading Narrative */}
                     <div className="lg:col-span-9">
                       <div className="exp-meta-reveal mb-4">
-                        <h3 className="font-display text-lg sm:text-xl lg:text-2xl font-extrabold text-[#191919] leading-snug">
+                        <h3 className="font-display text-lg sm:text-xl lg:text-2xl font-extrabold text-[#0F172A] leading-snug">
                           {item.role}
                         </h3>
-                        <div className="font-mono text-xs sm:text-sm text-[#5C5A55] mt-1">
+                        <div className="font-mono text-xs sm:text-sm text-[#475569] mt-1">
                           {item.organization} •{" "}
-                          <span className="text-[#B07D32] font-semibold">{item.period}</span>
+                          <span className="text-[#2563EB] font-semibold">{item.period}</span>
                         </div>
                       </div>
 
                       {/* Signature Line-by-Line GSAP Scrubbed Reader */}
                       <div
-                        className="p-4 sm:p-5 rounded-xl bg-[#FBFBFA] border border-[#E7E5E0] text-sm sm:text-base lg:text-[1.08rem] leading-[1.7] font-medium space-y-1"
+                        className="p-4 sm:p-5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-sm sm:text-base lg:text-[1.08rem] leading-[1.7] font-medium space-y-1"
                         aria-label={item.description}
                       >
                         {lines.map((lineText, lineIdx) => (

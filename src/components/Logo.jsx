@@ -3,7 +3,7 @@ import React from 'react';
 export default function Logo({
   className = "w-24 sm:w-28 md:w-32 h-auto",
   bgStroke = "#FFFFFF",
-  color = "#191919",
+  color = "#0F172A",
   colorM,
   colorA,
   monogramOnly = false,

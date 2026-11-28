@@ -45,8 +45,8 @@ export default function Preloader({ onComplete }) {
   return (
     <div className={`editorial-preloader ${isFinished ? "finished" : ""}`}>
       <div className="preloader-box">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ECFDF5] border border-[#D1FAE5] font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#15803D]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#16A34A] animate-pulse" />
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#1D4ED8]">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB] animate-pulse" />
           <span>workspace / abubakar-zewar</span>
         </div>
 
@@ -57,11 +57,11 @@ export default function Preloader({ onComplete }) {
         <div className="preloader-divider-wrap">
           <div className="preloader-progress-track bg-[#E2E8F0]">
             <div
-              className="preloader-progress-bar bg-[#16A34A]"
+              className="preloader-progress-bar bg-[#2563EB]"
               style={{ width: `${percent}%` }}
             />
           </div>
-          <div className="preloader-counter-text font-mono text-[#16A34A]">
+          <div className="preloader-counter-text font-mono text-[#2563EB]">
             {percent.toString().padStart(2, "0")}%
           </div>
         </div>

@@ -58,7 +58,7 @@ const MailIcon = ({ className = "w-4.5 h-4.5" }) => (
   </svg>
 );
 
-const FourPointStar = ({ className = "w-4 h-4 text-[#16A34A]" }) => (
+const FourPointStar = ({ className = "w-4 h-4 text-[#2563EB]" }) => (
   <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
     <path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z" />
   </svg>
@@ -107,7 +107,7 @@ const SOCIAL_LINKS = [
     name: "WhatsApp",
     href: "https://wa.me/923258740212",
     icon: WhatsappIcon,
-    colorClass: "text-[#16A34A] hover:bg-[#16A34A] hover:text-white",
+    colorClass: "text-[#2563EB] hover:bg-[#2563EB] hover:text-white",
     arcOffset: "translate(20px, -81px)",
   },
   {
@@ -180,8 +180,8 @@ export default function Hero({ onOpenInquiry }) {
     section.addEventListener("mouseleave", handleMouseLeave);
 
     const waveConfigs = [
-      { baseY: 0.82, amp: 14, freq: 0.0026, speed: 0.01, color: "rgba(22, 163, 74, 0.065)", width: 1.2 },
-      { baseY: 0.89, amp: 18, freq: 0.0021, speed: 0.008, color: "rgba(16, 185, 129, 0.08)", width: 1.4 },
+      { baseY: 0.82, amp: 14, freq: 0.0026, speed: 0.01, color: "rgba(37, 99, 235, 0.055)", width: 1.2 },
+      { baseY: 0.89, amp: 18, freq: 0.0021, speed: 0.008, color: "rgba(59, 130, 246, 0.075)", width: 1.4 },
     ];
 
     let phase = 0;
@@ -349,7 +349,7 @@ export default function Hero({ onOpenInquiry }) {
                 monogramOnly
                 bgStroke="#FFFFFF"
                 colorM="#0F172A"
-                colorA="#16A34A"
+                colorA="#2563EB"
                 className="w-12 sm:w-14 md:w-15 h-auto transition-transform duration-300"
               />
             </a>
@@ -370,8 +370,8 @@ export default function Hero({ onOpenInquiry }) {
                   onClick={(e) => handleSmoothScroll(e, link.href)}
                   className={`${hideOnMd} items-center px-3 lg:px-4 py-1.5 rounded-full text-xs lg:text-[13px] font-semibold transition-all duration-200 whitespace-nowrap ${
                     link.active
-                      ? "bg-[#16A34A] text-white shadow-[0_6px_16px_rgba(22,163,74,0.28)]"
-                      : "text-[#334155] hover:text-[#15803D] hover:bg-[#ECFDF5]"
+                      ? "bg-[#2563EB] text-white shadow-[0_6px_16px_rgba(37,99,235,0.28)]"
+                      : "text-[#334155] hover:text-[#1D4ED8] hover:bg-[#EFF6FF]"
                   }`}
                 >
                   {link.label}
@@ -387,7 +387,7 @@ export default function Hero({ onOpenInquiry }) {
                 if (onOpenInquiry) onOpenInquiry();
                 else document.getElementById("connect")?.scrollIntoView({ behavior: "smooth" });
               }}
-              className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#064E3B] hover:bg-[#16A34A] text-white text-xs lg:text-[13px] font-semibold transition-all duration-300 shadow-[0_8px_22px_rgba(6,78,59,0.22)] hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
+              className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0F172A] hover:bg-[#2563EB] text-white text-xs lg:text-[13px] font-semibold transition-all duration-300 shadow-[0_8px_22px_rgba(15,23,42,0.18)] hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
             >
               <ArrowRight className="w-3.5 h-3.5" />
               <span>Let&apos;s Talk</span>
@@ -425,7 +425,7 @@ export default function Hero({ onOpenInquiry }) {
       {isMobileMenuOpen && (
         <div className="md:hidden fixed inset-0 top-[68px] z-50 bg-[#FFFFFF] px-6 py-7 flex flex-col justify-between border-t border-[#E2E8F0] overflow-y-auto">
           <div>
-            <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#16A34A] block mb-4">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#2563EB] block mb-4">
               NAVIGATION
             </span>
             <nav className="flex flex-col gap-2">
@@ -434,13 +434,13 @@ export default function Hero({ onOpenInquiry }) {
                   key={link.label}
                   href={link.href}
                   onClick={(e) => handleSmoothScroll(e, link.href)}
-                  className="text-lg font-sans font-bold text-[#0F172A] hover:text-[#16A34A] transition-colors py-3 px-4 rounded-2xl hover:bg-[#ECFDF5] border border-transparent hover:border-[#D1FAE5] flex items-center justify-between"
+                  className="text-lg font-sans font-bold text-[#0F172A] hover:text-[#2563EB] transition-colors py-3 px-4 rounded-2xl hover:bg-[#EFF6FF] border border-transparent hover:border-[#DBEAFE] flex items-center justify-between"
                 >
                   <span>
-                    <span className="font-mono text-xs text-[#16A34A] mr-3">0{idx + 1}</span>
+                    <span className="font-mono text-xs text-[#2563EB] mr-3">0{idx + 1}</span>
                     {link.label}
                   </span>
-                  <ArrowRight className="w-4 h-4 text-[#16A34A]" />
+                  <ArrowRight className="w-4 h-4 text-[#2563EB]" />
                 </a>
               ))}
             </nav>
@@ -470,7 +470,7 @@ export default function Hero({ onOpenInquiry }) {
                 setIsMobileMenuOpen(false);
                 if (onOpenInquiry) onOpenInquiry();
               }}
-              className="w-full py-3.5 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-semibold cursor-pointer shadow-sm"
+              className="w-full py-3.5 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold cursor-pointer shadow-sm"
             >
               Let&apos;s Talk →
             </button>
@@ -482,8 +482,8 @@ export default function Hero({ onOpenInquiry }) {
       <div className="hidden md:grid relative z-20 flex-1 w-full max-w-7xl mx-auto px-6 lg:px-10 grid-cols-12 items-center gap-4 lg:gap-6 min-h-0 py-4">
         {/* LEFT COLUMN: Clean Identity & Action Pills */}
         <div className="col-span-4 flex flex-col justify-center items-start text-left min-w-0">
-          <span className="hero-stagger-in inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ECFDF5] border border-[#D1FAE5] text-xs font-semibold text-[#15803D] mb-5">
-            <span className="w-2 h-2 rounded-full bg-[#22C55E] animate-pulse" />
+          <span className="hero-stagger-in inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-xs font-semibold text-[#1D4ED8] mb-5">
+            <span className="w-2 h-2 rounded-full bg-[#2563EB] animate-pulse" />
             Available for Work
           </span>
 
@@ -498,15 +498,15 @@ export default function Hero({ onOpenInquiry }) {
               </span>
             </span>{" "}
             <span className="block overflow-hidden relative pb-1.5">
-              <span className="hero-mask-line inline-block text-[2.7rem] lg:text-[3.6rem] xl:text-[4.35rem] font-extrabold bg-gradient-to-r from-[#065F46] via-[#15803D] to-[#22C55E] bg-clip-text text-transparent">
+              <span className="hero-mask-line inline-block text-[2.7rem] lg:text-[3.6rem] xl:text-[4.35rem] font-extrabold bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#3B82F6] bg-clip-text text-transparent">
                 Zewar
               </span>
             </span>
           </h1>
 
-          {/* Delicate Curved Emerald Brush Stroke Accent */}
+          {/* Delicate Curved Royal Blue Brush Stroke Accent */}
           <svg
-            className="hero-stagger-in w-32 lg:w-44 h-3 -mt-2 mb-4 text-[#22C55E]/70"
+            className="hero-stagger-in w-32 lg:w-44 h-3 -mt-2 mb-4 text-[#2563EB]/70"
             viewBox="0 0 180 12"
             fill="none"
             aria-hidden="true"
@@ -518,12 +518,12 @@ export default function Hero({ onOpenInquiry }) {
             Full-stack MERN, App &amp; AI developer (known as <strong className="font-semibold text-[#0F172A]">Malik Abubakkar</strong>), building modern web applications with clean code and great user experiences.
           </p>
 
-          {/* Emerald & Outlined Pill Buttons */}
+          {/* Cobalt Blue & Outlined Pill Buttons */}
           <div className="hero-stagger-in flex flex-wrap items-center gap-3 mb-7">
             <a
               href="#projects"
               onClick={(e) => handleSmoothScroll(e, "#projects")}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-semibold transition-all duration-300 shadow-[0_10px_26px_rgba(22,163,74,0.28)] hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold transition-all duration-300 shadow-[0_10px_26px_rgba(37,99,235,0.28)] hover:-translate-y-0.5"
             >
               <span>Explore My Work</span>
               <ArrowRight className="w-4 h-4" />
@@ -531,34 +531,34 @@ export default function Hero({ onOpenInquiry }) {
             <a
               href="#connect"
               onClick={(e) => handleSmoothScroll(e, "#connect")}
-              className="inline-flex items-center justify-center px-6 py-3 rounded-full border border-[#CBD5E1] bg-[#FFFFFF] text-[#0F172A] text-sm font-semibold hover:border-[#16A34A] hover:text-[#15803D] transition-all duration-300 cursor-pointer"
+              className="inline-flex items-center justify-center px-6 py-3 rounded-full border border-[#CBD5E1] bg-[#FFFFFF] text-[#0F172A] text-sm font-semibold hover:border-[#2563EB] hover:text-[#1D4ED8] transition-all duration-300 cursor-pointer"
             >
               <span>Contact Me</span>
             </a>
           </div>
 
           <div className="hero-stagger-in flex items-center gap-3 text-xs lg:text-[13px] text-[#64748B] font-medium">
-            <span className="w-6 h-[1.5px] bg-[#16A34A]/65 rounded-full" />
+            <span className="w-6 h-[1.5px] bg-[#2563EB]/65 rounded-full" />
             <span>Let&apos;s build something great together.</span>
           </div>
         </div>
 
-        {/* CENTER COLUMN: Large Cutout Portrait with Soft Mint Circle on Pure White */}
+        {/* CENTER COLUMN: Large Cutout Portrait with Soft Ice Circle on Pure White */}
         <div
           ref={portraitWrapRef}
           className="col-span-5 relative flex items-center justify-center h-full min-h-[480px] lg:min-h-[580px] pointer-events-none will-change-transform"
         >
-          {/* Subtle Mint Halo Behind Portrait */}
+          {/* Subtle Ice Halo Behind Portrait */}
           <div
             className="hero-stagger-in absolute w-[300px] h-[300px] lg:w-[430px] lg:h-[430px] xl:w-[480px] xl:h-[480px] rounded-full pointer-events-none z-0"
             style={{
-              background: "radial-gradient(circle, rgba(220, 252, 231, 0.72) 0%, rgba(236, 253, 245, 0.35) 55%, rgba(255, 255, 255, 0) 75%)",
+              background: "radial-gradient(circle, rgba(219, 234, 254, 0.72) 0%, rgba(239, 246, 255, 0.35) 55%, rgba(255, 255, 255, 0) 75%)",
             }}
             aria-hidden="true"
           />
 
-          {/* Subtle Floating Four-Point Green Sparkle */}
-          <FourPointStar className="hero-stagger-in absolute top-[18%] right-[14%] w-4.5 h-4.5 text-[#16A34A]/80 z-10 anim-float" />
+          {/* Subtle Floating Four-Point Cobalt Sparkle */}
+          <FourPointStar className="hero-stagger-in absolute top-[18%] right-[14%] w-4.5 h-4.5 text-[#2563EB]/80 z-10 anim-float" />
 
           <img
             src="/images/hero-portrait-cutout.png"
@@ -576,14 +576,14 @@ export default function Hero({ onOpenInquiry }) {
         {/* RIGHT COLUMN: Boxless Clean "Turning Ideas Into Reality." — NO Box & NO List Items */}
         <div className="col-span-3 flex flex-col justify-center items-start text-left min-w-0 pl-2 lg:pl-4">
           <div className="hero-stagger-in">
-            <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.16em] text-[#16A34A] mb-3">
+            <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.16em] text-[#2563EB] mb-3">
               <Sparkles className="w-4 h-4" />
               <span>VISION &amp; CRAFT</span>
             </div>
 
             <h2 className="font-sans text-2xl lg:text-[2.1rem] xl:text-[2.35rem] font-extrabold leading-[1.12] tracking-tight text-[#0F172A] mb-3">
               Turning Ideas{" "}
-              <span className="block text-[#15803D]">Into Reality.</span>
+              <span className="block text-[#2563EB]">Into Reality.</span>
             </h2>
 
             <p className="text-sm lg:text-[0.98rem] text-[#475569] leading-relaxed max-w-[290px]">
@@ -598,7 +598,7 @@ export default function Hero({ onOpenInquiry }) {
         <div className="relative w-13 h-13 flex items-center justify-center">
           {/* Subtle Connector Arc Ring when open */}
           <div
-            className={`absolute -inset-16 rounded-full border border-dashed border-[#16A34A]/20 pointer-events-none transition-all duration-300 ${
+            className={`absolute -inset-16 rounded-full border border-dashed border-[#2563EB]/20 pointer-events-none transition-all duration-300 ${
               isSocialOpen ? "opacity-100 scale-100" : "opacity-0 scale-50"
             }`}
             aria-hidden="true"
@@ -627,11 +627,11 @@ export default function Hero({ onOpenInquiry }) {
             );
           })}
 
-          {/* Emerald Share Hub Trigger */}
+          {/* Cobalt Share Hub Trigger */}
           <button
             type="button"
             onClick={() => setIsSocialOpen((prev) => !prev)}
-            className="relative z-10 w-13 h-13 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white shadow-[0_12px_28px_rgba(22,163,74,0.38)] flex items-center justify-center transition-transform duration-300 hover:scale-105 cursor-pointer"
+            className="relative z-10 w-13 h-13 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white shadow-[0_12px_28px_rgba(37,99,235,0.36)] flex items-center justify-center transition-transform duration-300 hover:scale-105 cursor-pointer"
             aria-label={isSocialOpen ? "Hide social links" : "Show social links"}
             aria-expanded={isSocialOpen}
           >
@@ -640,19 +640,19 @@ export default function Hero({ onOpenInquiry }) {
         </div>
       </div>
 
-      {/* MOBILE VIEWPORT (< 768px): PURE WHITE, LARGE PORTRAIT & CLEAN EMERALD HERO */}
+      {/* MOBILE VIEWPORT (< 768px): PURE WHITE, LARGE PORTRAIT & CLEAN ROYAL BLUE HERO */}
       <div className="md:hidden relative z-20 flex-1 w-full flex flex-col items-center justify-center px-5 pt-2 pb-6 text-center">
-        <span className="hero-stagger-in inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ECFDF5] border border-[#D1FAE5] text-[11px] font-semibold text-[#15803D] mb-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E] animate-pulse" />
+        <span className="hero-stagger-in inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[11px] font-semibold text-[#1D4ED8] mb-2">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB] animate-pulse" />
           Available for Work
         </span>
 
-        {/* Larger Portrait with Soft Mint Circle Glow */}
+        {/* Larger Portrait with Soft Ice Circle Glow */}
         <div className="relative flex items-center justify-center my-1 pointer-events-none">
           <div
             className="absolute w-[220px] h-[220px] rounded-full pointer-events-none z-0"
             style={{
-              background: "radial-gradient(circle, rgba(220, 252, 231, 0.8) 0%, rgba(255, 255, 255, 0) 72%)",
+              background: "radial-gradient(circle, rgba(219, 234, 254, 0.78) 0%, rgba(255, 255, 255, 0) 72%)",
             }}
             aria-hidden="true"
           />
@@ -677,7 +677,7 @@ export default function Hero({ onOpenInquiry }) {
           <h1 className="font-sans text-[2.2rem] sm:text-5xl font-extrabold leading-[1.02] tracking-tight text-[#0F172A] overflow-hidden">
             <span className="hero-mask-line inline-block">
               Abubakar{" "}
-              <span className="ml-1.5 bg-gradient-to-r from-[#065F46] via-[#15803D] to-[#22C55E] bg-clip-text text-transparent">
+              <span className="ml-1.5 bg-gradient-to-r from-[#1E3A8A] via-[#2563EB] to-[#3B82F6] bg-clip-text text-transparent">
                 Zewar
               </span>
             </span>
@@ -691,7 +691,7 @@ export default function Hero({ onOpenInquiry }) {
             <a
               href="#projects"
               onClick={(e) => handleSmoothScroll(e, "#projects")}
-              className="flex-1 max-w-[165px] py-3 px-4 rounded-full bg-[#16A34A] text-white text-xs font-semibold shadow-[0_8px_20px_rgba(22,163,74,0.28)] text-center inline-flex items-center justify-center gap-1.5"
+              className="flex-1 max-w-[165px] py-3 px-4 rounded-full bg-[#2563EB] text-white text-xs font-semibold shadow-[0_8px_20px_rgba(37,99,235,0.28)] text-center inline-flex items-center justify-center gap-1.5"
             >
               <span>Explore Work</span>
               <ArrowRight className="w-3.5 h-3.5" />

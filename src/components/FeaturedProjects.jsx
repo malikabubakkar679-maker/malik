@@ -316,7 +316,7 @@ void main() {
   float lineY = 1.0 - smoothstep(0.0, 1.45 * fw.y, gridFract.y);
   float line = max(lineX, lineY);
 
-  vec3 emeraldBase = vec3(0.09, 0.54, 0.30);
+  vec3 emeraldBase = vec3(0.15, 0.39, 0.92);
   vec3 col = emeraldBase;
 
   vec4 reflCoord = u_reflViewProj * vec4(vWorldPos, 1.0);
@@ -477,7 +477,7 @@ export default function FeaturedProjects() {
       const insetBottom = onPhone ? 16 * uVal : 22 * uVal;
 
       ctx.font = `700 ${Math.max(10, 11 * uVal)}px "JetBrains Mono", sans-serif`;
-      ctx.fillStyle = "#86EFAC";
+      ctx.fillStyle = "#93C5FD";
       ctx.shadowColor = "rgba(0, 0, 0, 0.9)";
       ctx.shadowBlur = 10 * uVal;
       ctx.fillText(cardData.tag.toUpperCase(), insetLeft, h - insetBottom - 24 * uVal);
@@ -497,7 +497,7 @@ export default function FeaturedProjects() {
       ctx.shadowBlur = 8 * uVal;
       ctx.beginPath();
       ctx.arc(btnCenterX, btnCenterY, btnRadius, 0, Math.PI * 2);
-      ctx.fillStyle = "#16A34A";
+      ctx.fillStyle = "#2563EB";
       ctx.fill();
 
       ctx.shadowBlur = 0;
@@ -539,10 +539,10 @@ export default function FeaturedProjects() {
       if (ctx) {
         const g = ctx.createLinearGradient(0, 0, 512, 320);
         g.addColorStop(0, "#0F172A");
-        g.addColorStop(1, "#064E3B");
+        g.addColorStop(1, "#1E3A8A");
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, 512, 320);
-        ctx.fillStyle = "rgba(34, 197, 94, 0.24)";
+        ctx.fillStyle = "rgba(59, 130, 246, 0.24)";
         ctx.beginPath();
         ctx.arc(256, 150, 96, 0, Math.PI * 2);
         ctx.fill();
@@ -561,12 +561,12 @@ export default function FeaturedProjects() {
       if (ctx) {
         const bg = ctx.createLinearGradient(0, 0, 1024, 624);
         bg.addColorStop(0, "#0F172A");
-        bg.addColorStop(0.55, "#064E3B");
-        bg.addColorStop(1, "#022C22");
+        bg.addColorStop(0.55, "#1E3A8A");
+        bg.addColorStop(1, "#172554");
         ctx.fillStyle = bg;
         ctx.fillRect(0, 0, 1024, 624);
 
-        ctx.strokeStyle = "rgba(34, 197, 94, 0.16)";
+        ctx.strokeStyle = "rgba(96, 165, 250, 0.16)";
         ctx.lineWidth = 1;
         for (let x = 0; x <= 1024; x += 64) {
           ctx.beginPath();
@@ -582,18 +582,18 @@ export default function FeaturedProjects() {
         }
 
         const orb = ctx.createRadialGradient(720, 210, 10, 720, 210, 240);
-        orb.addColorStop(0, "rgba(34, 197, 94, 0.35)");
-        orb.addColorStop(1, "rgba(34, 197, 94, 0)");
+        orb.addColorStop(0, "rgba(59, 130, 246, 0.35)");
+        orb.addColorStop(1, "rgba(59, 130, 246, 0)");
         ctx.fillStyle = orb;
         ctx.fillRect(420, 0, 604, 480);
 
         ctx.fillStyle = "rgba(255,255,255,0.06)";
-        ctx.strokeStyle = "rgba(34,197,94,0.45)";
+        ctx.strokeStyle = "rgba(96,165,250,0.45)";
         ctx.lineWidth = 2;
         ctx.fillRect(58, 58, 908, 410);
         ctx.strokeRect(58, 58, 908, 410);
 
-        ctx.fillStyle = "#86EFAC";
+        ctx.fillStyle = "#93C5FD";
         ctx.font = "bold 20px monospace";
         ctx.fillText("ABUBAKAR ZEWAR // AI & CLOUD LAB", 96, 118);
 
@@ -610,12 +610,12 @@ export default function FeaturedProjects() {
           const bx = 96 + i * 285;
           ctx.fillStyle = "rgba(15,23,42,0.85)";
           ctx.fillRect(bx, 240, 255, 160);
-          ctx.strokeStyle = "rgba(34,197,94,0.35)";
+          ctx.strokeStyle = "rgba(96,165,250,0.35)";
           ctx.strokeRect(bx, 240, 255, 160);
           ctx.fillStyle = "#94A3B8";
           ctx.font = "bold 16px monospace";
           ctx.fillText(m.k, bx + 22, 285);
-          ctx.fillStyle = "#22C55E";
+          ctx.fillStyle = "#60A5FA";
           ctx.font = "bold 40px sans-serif";
           ctx.fillText(m.v, bx + 22, 355);
         });
@@ -1104,23 +1104,23 @@ export default function FeaturedProjects() {
       ref={sectionRef}
       className="relative w-full py-14 md:py-20 bg-[#FFFFFF] text-[#0F172A] select-none overflow-hidden flex flex-col items-center border-t border-[#E2E8F0]"
     >
-      {/* Ultra-Clean Mint Spotlight on Pure White Canvas */}
+      {/* Ultra-Clean Ice Spotlight on Pure White Canvas */}
       <div
         className="absolute inset-x-0 top-[24%] h-[500px] pointer-events-none z-0"
         style={{
           background:
-            "radial-gradient(ellipse 65% 50% at 50% 48%, rgba(220, 252, 231, 0.5) 0%, rgba(255,255,255,0) 72%)",
+            "radial-gradient(ellipse 65% 50% at 50% 48%, rgba(219, 234, 254, 0.5) 0%, rgba(255,255,255,0) 72%)",
         }}
         aria-hidden="true"
       />
 
       {/* 1. Centered Header & Category Filter Pills */}
       <div className="projects-reveal relative z-20 flex flex-col items-center justify-center text-center mx-auto mb-5 sm:mb-7 px-4 max-w-4xl">
-        <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#ECFDF5] border border-[#D1FAE5] text-[10px] sm:text-xs font-mono font-bold uppercase tracking-[0.18em] text-[#15803D] mb-3 shadow-xs">
+        <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[10px] sm:text-xs font-mono font-bold uppercase tracking-[0.18em] text-[#1D4ED8] mb-3 shadow-xs">
           SELECTED ARCHIVE • 3D STAGE
         </span>
         <h2 className="text-[1.75rem] sm:text-5xl md:text-[3.5rem] font-extrabold tracking-tight text-[#0F172A] uppercase font-display leading-none">
-          FEATURED <span className="text-[#16A34A]">PROJECTS</span>
+          FEATURED <span className="text-[#2563EB]">PROJECTS</span>
         </h2>
 
         <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mt-4">
@@ -1130,8 +1130,8 @@ export default function FeaturedProjects() {
               onClick={() => handleFilterSelect(cat)}
               className={`px-3.5 sm:px-4.5 py-1.5 rounded-full text-[10px] sm:text-xs font-bold tracking-wider uppercase transition-all duration-300 cursor-pointer ${
                 selectedFilter === cat
-                  ? "bg-[#16A34A] text-white shadow-[0_6px_16px_rgba(22,163,74,0.28)]"
-                  : "bg-[#FFFFFF] text-[#475569] border border-[#CBD5E1] hover:border-[#16A34A] hover:text-[#15803D]"
+                  ? "bg-[#2563EB] text-white shadow-[0_6px_16px_rgba(37,99,235,0.28)]"
+                  : "bg-[#FFFFFF] text-[#475569] border border-[#CBD5E1] hover:border-[#2563EB] hover:text-[#1D4ED8]"
               }`}
             >
               {cat === "ALL" ? "[ ALL ]" : cat}
@@ -1158,9 +1158,9 @@ export default function FeaturedProjects() {
           }`}
           aria-hidden="true"
         >
-          <i className="inline-block h-0.5 w-11 bg-[#16A34A] animate-pulse" />
-          <i className="inline-block h-0.5 w-11 bg-[#16A34A] animate-pulse" style={{ animationDelay: "120ms" }} />
-          <i className="inline-block h-0.5 w-9 bg-[#16A34A] animate-pulse" style={{ animationDelay: "240ms" }} />
+          <i className="inline-block h-0.5 w-11 bg-[#2563EB] animate-pulse" />
+          <i className="inline-block h-0.5 w-11 bg-[#2563EB] animate-pulse" style={{ animationDelay: "120ms" }} />
+          <i className="inline-block h-0.5 w-9 bg-[#2563EB] animate-pulse" style={{ animationDelay: "240ms" }} />
         </div>
       </div>
 
@@ -1169,7 +1169,7 @@ export default function FeaturedProjects() {
         <div className="projects-reveal relative z-20 w-full max-w-4xl mx-auto px-4 sm:px-8 mt-3">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-5 sm:px-6 py-3.5 rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] shadow-[0_12px_32px_rgba(15,23,42,0.06)]">
             <div className="text-center sm:text-left min-w-0">
-              <span className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-[#16A34A] block">
+              <span className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-[#2563EB] block">
                 {activeProject.tag} • {activeProject.category}
               </span>
               <h3 className="font-sans text-lg sm:text-xl font-bold text-[#0F172A] truncate">
@@ -1180,7 +1180,7 @@ export default function FeaturedProjects() {
               {activeProject.slug && (
                 <Link
                   to={`/work/${activeProject.slug}`}
-                  className="px-4 py-2 rounded-full border border-[#CBD5E1] bg-[#FFFFFF] hover:border-[#16A34A] hover:text-[#15803D] text-[#0F172A] text-xs font-mono font-bold uppercase tracking-wider transition-colors"
+                  className="px-4 py-2 rounded-full border border-[#CBD5E1] bg-[#FFFFFF] hover:border-[#2563EB] hover:text-[#1D4ED8] text-[#0F172A] text-xs font-mono font-bold uppercase tracking-wider transition-colors"
                 >
                   Case Study →
                 </Link>
@@ -1189,7 +1189,7 @@ export default function FeaturedProjects() {
                 href={activeProject.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-mono font-bold uppercase tracking-wider transition-colors shadow-xs"
+                className="px-4 py-2 rounded-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-mono font-bold uppercase tracking-wider transition-colors shadow-xs"
               >
                 Live Site ↗
               </a>
@@ -1202,7 +1202,7 @@ export default function FeaturedProjects() {
       <div className="projects-reveal relative z-20 w-full max-w-4xl mx-auto px-4 sm:px-8 flex items-center justify-between gap-2 sm:gap-3 mt-4 sm:mt-5">
         <button
           onClick={handlePrev}
-          className="px-4 sm:px-6 py-2 sm:py-2.5 rounded-full bg-[#ECFDF5] hover:bg-[#D1FAE5] border border-[#A7F3D0] text-[#065F46] text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-xs flex items-center gap-1.5 cursor-pointer hover:scale-105 active:scale-95 shrink-0"
+          className="px-4 sm:px-6 py-2 sm:py-2.5 rounded-full bg-[#EFF6FF] hover:bg-[#DBEAFE] border border-[#BFDBFE] text-[#1E40AF] text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-xs flex items-center gap-1.5 cursor-pointer hover:scale-105 active:scale-95 shrink-0"
           aria-label="Previous Project"
         >
           <span>←</span>
@@ -1213,7 +1213,7 @@ export default function FeaturedProjects() {
         <div className="flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#FFFFFF] border border-[#E2E8F0] shadow-xs">
           <button
             onClick={handlePrev}
-            className="hidden sm:inline-block p-1 text-[#475569] hover:text-[#16A34A] text-xs font-bold transition-transform active:scale-90 cursor-pointer"
+            className="hidden sm:inline-block p-1 text-[#475569] hover:text-[#2563EB] text-xs font-bold transition-transform active:scale-90 cursor-pointer"
             aria-label="Previous step"
           >
             ←
@@ -1221,7 +1221,7 @@ export default function FeaturedProjects() {
 
           <div className="w-16 sm:w-32 h-1.5 bg-[#E2E8F0] rounded-full overflow-hidden">
             <div
-              className="h-full bg-[#16A34A] rounded-full transition-all duration-300"
+              className="h-full bg-[#2563EB] rounded-full transition-all duration-300"
               style={{ width: `${((stageIndex + 1) / 4) * 100}%` }}
             />
           </div>
@@ -1231,7 +1231,7 @@ export default function FeaturedProjects() {
               <div
                 key={dot}
                 className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${
-                  stageIndex === dot ? "bg-[#16A34A] scale-125" : "bg-[#CBD5E1]"
+                  stageIndex === dot ? "bg-[#2563EB] scale-125" : "bg-[#CBD5E1]"
                 }`}
               />
             ))}
@@ -1239,7 +1239,7 @@ export default function FeaturedProjects() {
 
           <button
             onClick={handleNext}
-            className="hidden sm:inline-block p-1 text-[#475569] hover:text-[#16A34A] text-xs font-bold transition-transform active:scale-90 cursor-pointer"
+            className="hidden sm:inline-block p-1 text-[#475569] hover:text-[#2563EB] text-xs font-bold transition-transform active:scale-90 cursor-pointer"
             aria-label="Next step"
           >
             →
@@ -1248,7 +1248,7 @@ export default function FeaturedProjects() {
 
         <button
           onClick={handleNext}
-          className="px-4 sm:px-6 py-2 sm:py-2.5 rounded-full bg-[#064E3B] hover:bg-[#16A34A] text-white text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-sm flex items-center gap-1.5 cursor-pointer hover:scale-105 active:scale-95 shrink-0"
+          className="px-4 sm:px-6 py-2 sm:py-2.5 rounded-full bg-[#0F172A] hover:bg-[#2563EB] text-white text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-300 shadow-sm flex items-center gap-1.5 cursor-pointer hover:scale-105 active:scale-95 shrink-0"
           aria-label="Next Project"
         >
           <span>NEXT</span>
@@ -1269,7 +1269,7 @@ export default function FeaturedProjects() {
             href={activeProject.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#0F172A] hover:text-[#16A34A] font-bold tracking-wider uppercase transition-colors cursor-pointer flex items-center gap-1"
+            className="text-[#0F172A] hover:text-[#2563EB] font-bold tracking-wider uppercase transition-colors cursor-pointer flex items-center gap-1"
           >
             <span>LIVE PREVIEW</span>
             <span>↗</span>

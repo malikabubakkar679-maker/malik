@@ -126,7 +126,7 @@ export default function IntroStatement() {
       className="relative w-full bg-[#FFFFFF] text-[#0F172A] py-14 sm:py-20 lg:py-24 px-5 sm:px-8 lg:px-14 border-y border-[#E2E8F0] overflow-hidden"
     >
       <div className="max-w-7xl mx-auto">
-        <span className="inline-block font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#16A34A] mb-5">
+        <span className="inline-block font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#2563EB] mb-5">
           01 • ENGINEERING IMPACT
         </span>
 
@@ -136,7 +136,7 @@ export default function IntroStatement() {
               key={idx}
               ref={(el) => (wordsRef.current[idx] = el)}
               className={`inline-block mr-[0.26em] will-change-transform ${
-                word.highlight ? "text-[#16A34A]" : "text-[#0F172A]"
+                word.highlight ? "text-[#2563EB]" : "text-[#0F172A]"
               }`}
             >
               {word.text}
@@ -146,7 +146,7 @@ export default function IntroStatement() {
 
         <div
           ref={dividerRef}
-          className="w-full h-[1px] bg-gradient-to-r from-[#16A34A]/65 via-[#E2E8F0] to-transparent my-9 sm:my-12"
+          className="w-full h-[1px] bg-gradient-to-r from-[#2563EB]/65 via-[#E2E8F0] to-transparent my-9 sm:my-12"
         />
 
         {/* Boxless Editorial Animated Counters directly on Pure White Canvas */}
@@ -162,11 +162,11 @@ export default function IntroStatement() {
                 ref={(el) => (statsRef.current[idx] = el)}
                 className="group flex flex-col items-start text-left"
               >
-                <div className="w-8 h-[2px] bg-[#16A34A]/50 group-hover:w-14 group-hover:bg-[#16A34A] transition-all duration-300 mb-4 rounded-full" />
+                <div className="w-8 h-[2px] bg-[#2563EB]/50 group-hover:w-14 group-hover:bg-[#2563EB] transition-all duration-300 mb-4 rounded-full" />
 
                 <div className="font-sans text-4xl sm:text-5xl lg:text-[3.75rem] font-extrabold leading-none tracking-tight text-[#0F172A]">
                   <span ref={(el) => (numsRef.current[idx] = el)}>{numStr}</span>
-                  <span className="text-[#16A34A]">{suffix}</span>
+                  <span className="text-[#2563EB]">{suffix}</span>
                 </div>
 
                 <div className="font-sans text-sm sm:text-base lg:text-lg font-bold text-[#0F172A] mt-3 leading-snug">

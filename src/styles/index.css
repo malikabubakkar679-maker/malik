@@ -3,36 +3,36 @@
    ========================================================================== */
 
 :root {
-  /* Classic Notion Crisp White Palette */
+  /* Pure White + Cool Slate + Royal Cobalt Palette */
   --bg-primary: #FFFFFF;          /* Crisp Pure White Page Canvas */
   --bg-surface: #FFFFFF;          /* Elevated Clean Surface */
-  --bg-muted: #F7F6F3;            /* Signature Notion Warm Paper */
+  --bg-muted: #F8FAFC;            /* Whisper Ice Slate Surface */
   --bg-card: #FFFFFF;
-  --bg-elevated: #FBFBFA;         /* Soft Workspace Canvas */
-  --bg-glass-light: rgba(255, 255, 255, 0.88);
+  --bg-elevated: #F8FAFC;         /* Clean Workspace Surface */
+  --bg-glass-light: rgba(255, 255, 255, 0.9);
 
   /* Contrast Neutral Palette */
-  --bg-dark-section: #191919;
-  --bg-dark-surface: #252525;
-  --bg-charcoal: #191919;
+  --bg-dark-section: #0F172A;
+  --bg-dark-surface: #1E293B;
+  --bg-charcoal: #0F172A;
 
   /* Typography Colors */
-  --text-primary: #191919;        /* Classic Notion Charcoal Ink */
-  --text-secondary: #5C5A55;      /* Warm Readable Slate */
-  --text-muted: #8C8982;          /* Subtle Notion Property Grey */
+  --text-primary: #0F172A;        /* Deep Midnight Slate Ink */
+  --text-secondary: #475569;      /* Readable Neutral Slate */
+  --text-muted: #64748B;          /* Muted Slate Label */
   --text-dark-primary: #FFFFFF;
-  --text-dark-secondary: #D4D3CE;
+  --text-dark-secondary: #E2E8F0;
 
-  /* Refined Bronze & Warm Amber Accents */
-  --accent-gold: #B07D32;         /* Warm Classic Bronze */
-  --accent-gold-light: #D69E4E;
-  --accent-glow: rgba(176, 125, 50, 0.14);
-  --accent-navy: #2F2E2B;
+  /* Unified Royal Cobalt Blue Accents */
+  --accent-gold: #2563EB;         /* Unified Royal Cobalt Accent */
+  --accent-gold-light: #60A5FA;
+  --accent-glow: rgba(37, 99, 235, 0.16);
+  --accent-navy: #1E3A8A;
 
-  /* Notion Crisp Hairline Borders */
-  --border-subtle: rgba(55, 53, 47, 0.09);
-  --border-medium: rgba(55, 53, 47, 0.16);
-  --border-strong: rgba(25, 25, 25, 0.35);
+  /* Crisp Hairline Borders */
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-medium: rgba(15, 23, 42, 0.14);
+  --border-strong: rgba(15, 23, 42, 0.3);
   --border-dark-subtle: rgba(255, 255, 255, 0.1);
   --border-dark-medium: rgba(255, 255, 255, 0.2);
 

@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  --color-cream: #F7F6F3;
+  --color-cream: #F8FAFC;
   --color-notion-bg: #FFFFFF;
-  --color-notion-paper: #F7F6F3;
-  --color-notion-border: #E7E5E0;
-  --color-notion-ink: #191919;
+  --color-notion-paper: #F8FAFC;
+  --color-notion-border: #E2E8F0;
+  --color-notion-ink: #0F172A;
   --font-hn: "Plus Jakarta Sans", "Inter", Helvetica, Arial, sans-serif;
   --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: "Playfair Display", "Instrument Serif", Georgia, serif;
@@ -14,45 +14,45 @@
 }
 
 .text-cream {
-  color: #F7F6F3;
+  color: #F8FAFC;
 }
 .bg-cream {
   background-color: #FFFFFF;
 }
 .border-cream {
-  border-color: #E7E5E0;
+  border-color: #E2E8F0;
 }
 
 .editorial-hero-root {
   background-color: #FFFFFF;
 }
 
-/* Classic Notion Dot Matrix Background Texture */
+/* Classic Dot Matrix Background Texture */
 .notion-dot-grid {
-  background-image: radial-gradient(rgba(55, 53, 47, 0.08) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
-/* Classic Notion Callout Block */
+/* Classic Soft Slate Callout Block */
 .notion-callout {
-  background: #F7F6F3;
-  border: 1px solid #E7E5E0;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
   border-radius: 16px;
 }
 
-/* Classic Notion Database Pill */
+/* Unified Ice-Blue & Slate Pill */
 .notion-prop-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
   padding: 0.25rem 0.65rem;
-  border-radius: 6px;
-  background: #F7F6F3;
-  border: 1px solid rgba(55, 53, 47, 0.1);
+  border-radius: 9999px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 600;
-  color: #37352F;
+  color: #334155;
 }
 
 /* Hide scrollbars nicely in horizontal strips */

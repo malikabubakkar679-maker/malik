@@ -61,18 +61,18 @@ const SKILLS_DATA = [
       { name: "TypeScript", level: 92, icon: <TSIcon />, tag: "Type Safety" },
       { name: "JavaScript (ES6+)", level: 96, icon: <JSIcon />, tag: "Haris & Pro" },
       { name: "TailwindCSS", level: 96, icon: <TailwindIcon />, tag: "Styling" },
-      { name: "HTML5 & CSS3", level: 98, icon: <Layers className="w-5 h-5 text-[#B07D32]" />, tag: "Foundations" },
+      { name: "HTML5 & CSS3", level: 98, icon: <Layers className="w-5 h-5 text-[#2563EB]" />, tag: "Foundations" },
     ],
   },
   {
     label: "AI Systems",
     category: "AI & INTELLIGENT SYSTEMS",
     skills: [
-      { name: "OpenAI & Cerebras", level: 95, icon: <Cpu className="w-5 h-5 text-[#B07D32]" />, tag: "1st Hackathon" },
-      { name: "Gemini API", level: 93, icon: <Sparkles className="w-5 h-5 text-[#D69E4E]" />, tag: "LLMs" },
+      { name: "OpenAI & Cerebras", level: 95, icon: <Cpu className="w-5 h-5 text-[#2563EB]" />, tag: "1st Hackathon" },
+      { name: "Gemini API", level: 93, icon: <Sparkles className="w-5 h-5 text-[#1D4ED8]" />, tag: "LLMs" },
       { name: "RAG & Vector Search", level: 90, icon: <Database className="w-5 h-5 text-[#2563EB]" />, tag: "Retrieval" },
-      { name: "Prompt Architecture", level: 96, icon: <Sparkles className="w-5 h-5 text-[#191919]" />, tag: "Engineering" },
-      { name: "AI Agents & Tools", level: 91, icon: <Cpu className="w-5 h-5 text-[#191919]" />, tag: "Automation" },
+      { name: "Prompt Architecture", level: 96, icon: <Sparkles className="w-5 h-5 text-[#0F172A]" />, tag: "Engineering" },
+      { name: "AI Agents & Tools", level: 91, icon: <Cpu className="w-5 h-5 text-[#0F172A]" />, tag: "Automation" },
       { name: "Clerk Auth", level: 92, icon: <Layers className="w-5 h-5 text-[#7C3AED]" />, tag: "2nd Hack" },
       { name: "Supabase & Postgres", level: 93, icon: <Database className="w-5 h-5 text-[#10B981]" />, tag: "Realtime DB" },
       { name: "Python Basics", level: 88, icon: <PyIcon />, tag: "BS CS & AI" },
@@ -99,7 +99,7 @@ const SKILLS_DATA = [
       { name: "GSAP ScrollTrigger", level: 96, icon: <GsapIcon />, tag: "Animation" },
       { name: "Three.js & Canvas", level: 89, icon: <ThreeIcon />, tag: "Interactive" },
       { name: "Figma Design Systems", level: 95, icon: <FigmaIcon />, tag: "UI/UX" },
-      { name: "Graphic Design", level: 91, icon: <Sparkles className="w-5 h-5 text-[#B07D32]" />, tag: "CIT Peshawar" },
+      { name: "Graphic Design", level: 91, icon: <Sparkles className="w-5 h-5 text-[#2563EB]" />, tag: "CIT Peshawar" },
       { name: "Video Editing", level: 89, icon: <Layers className="w-5 h-5 text-[#191919]" />, tag: "Media" },
       { name: "Lenis Smooth Scroll", level: 95, icon: <NextIcon />, tag: "Physics" },
       { name: "Responsive Layouts", level: 98, icon: <TailwindIcon />, tag: "Mobile-1st" },
@@ -196,20 +196,20 @@ export default function SkillsFigmaSection() {
     <section
       id="skills"
       ref={sectionRef}
-      className="relative w-full lg:h-[100dvh] bg-[#FFFFFF] text-[#191919] select-none lg:overflow-hidden flex flex-col justify-between py-14 sm:py-16 lg:py-9 px-4 sm:px-8 lg:px-14 border-b border-[#E7E5E0]"
+      className="relative w-full lg:h-[100dvh] bg-[#F8FAFC] text-[#0F172A] select-none lg:overflow-hidden flex flex-col justify-between py-14 sm:py-16 lg:py-9 px-4 sm:px-8 lg:px-14 border-t border-b border-[#E2E8F0]"
     >
-      {/* Top Header & Notion Database Filter Tabs */}
+      {/* Top Header & Filter Tabs */}
       <header className="relative z-20 flex flex-col items-center text-center max-w-4xl mx-auto shrink-0 mb-6 lg:mb-3">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#F7F6F3] border border-[#E7E5E0] text-[#5C5A55] text-[10.5px] sm:text-xs font-mono font-bold uppercase tracking-[0.16em] mb-2">
-          <TrendingUp className="w-3.5 h-3.5 text-[#B07D32]" />
+        <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] text-[#1D4ED8] text-[10.5px] sm:text-xs font-mono font-bold uppercase tracking-[0.16em] mb-2">
+          <TrendingUp className="w-3.5 h-3.5 text-[#2563EB]" />
           <span>05 • TECHNICAL ARSENAL DATABASE</span>
         </div>
 
-        <h2 className="text-[1.75rem] sm:text-5xl lg:text-[3.4rem] font-black uppercase tracking-tight text-[#191919] font-display leading-none">
-          SKILLS &amp; <span className="text-[#B07D32]">STACK</span>
+        <h2 className="text-[1.75rem] sm:text-5xl lg:text-[3.4rem] font-black uppercase tracking-tight text-[#0F172A] font-display leading-none">
+          SKILLS &amp; <span className="text-[#2563EB]">STACK</span>
         </h2>
 
-        <p className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-[0.22em] text-[#B07D32] mt-1.5">
+        <p className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-[0.22em] text-[#2563EB] mt-1.5">
           {SKILLS_DATA[activeCategoryIndex].category}
         </p>
 
@@ -218,10 +218,10 @@ export default function SkillsFigmaSection() {
             <button
               key={cat.category}
               onClick={() => handlePillClick(idx)}
-              className={`px-3 sm:px-4 py-1.5 rounded-lg text-[11px] sm:text-xs font-mono font-bold tracking-wide transition-all duration-300 cursor-pointer border ${
+              className={`px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-mono font-bold tracking-wide transition-all duration-300 cursor-pointer border ${
                 activeCategoryIndex === idx
-                  ? "bg-[#191919] text-white border-[#191919] shadow-2xs"
-                  : "bg-[#F7F6F3] text-[#5C5A55] border-[#E7E5E0] hover:border-[#B07D32] hover:text-[#191919]"
+                  ? "bg-[#2563EB] text-white border-[#2563EB] shadow-[0_6px_16px_rgba(37,99,235,0.25)]"
+                  : "bg-[#FFFFFF] text-[#475569] border-[#E2E8F0] hover:border-[#2563EB] hover:text-[#1D4ED8]"
               }`}
             >
               {cat.label}
@@ -243,30 +243,30 @@ export default function SkillsFigmaSection() {
               {cat.skills.map((skill, sIdx) => (
                 <div
                   key={sIdx}
-                  className="group relative rounded-2xl bg-[#F7F6F3] hover:bg-white border border-[#E7E5E0] hover:border-[#B07D32] p-5 shadow-[0_6px_18px_rgba(25,25,25,0.03)] hover:shadow-[0_14px_30px_rgba(25,25,25,0.07)] hover:-translate-y-0.5 transition-all duration-300 min-h-[146px] flex flex-col justify-between overflow-hidden"
+                  className="group relative rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#2563EB] p-5 shadow-[0_6px_18px_rgba(15,23,42,0.03)] hover:shadow-[0_14px_30px_rgba(37,99,235,0.09)] hover:-translate-y-0.5 transition-all duration-300 min-h-[146px] flex flex-col justify-between overflow-hidden"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-11 h-11 rounded-xl bg-white border border-[#E7E5E0] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300">
+                    <div className="w-11 h-11 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-300">
                       {skill.icon}
                     </div>
                     <div className="min-w-0">
-                      <span className="font-bold text-sm lg:text-base text-[#191919] tracking-tight block truncate">
+                      <span className="font-bold text-sm lg:text-base text-[#0F172A] tracking-tight block truncate">
                         {skill.name}
                       </span>
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-[#B07D32]">
+                      <span className="font-mono text-[10px] uppercase tracking-wider text-[#2563EB]">
                         {skill.tag}
                       </span>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-3 mt-4">
-                    <div className="flex-1 h-2 bg-[#E7E5E0] rounded-full overflow-hidden">
+                    <div className="flex-1 h-2 bg-[#E2E8F0] rounded-full overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-[#B07D32] to-[#191919] transition-all duration-700 ease-out"
+                        className="h-full rounded-full bg-gradient-to-r from-[#2563EB] to-[#1E40AF] transition-all duration-700 ease-out"
                         style={{ width: activeCategoryIndex === catIdx ? `${skill.level}%` : "0%" }}
                       />
                     </div>
-                    <span className="font-bold text-xs text-[#191919] font-mono shrink-0">
+                    <span className="font-bold text-xs text-[#0F172A] font-mono shrink-0">
                       {skill.level}%
                     </span>
                   </div>
@@ -283,30 +283,30 @@ export default function SkillsFigmaSection() {
           {mobileCategory.skills.map((skill, sIdx) => (
             <div
               key={sIdx}
-              className="rounded-xl bg-[#F7F6F3] border border-[#E7E5E0] p-3.5 sm:p-4 flex flex-col justify-between min-h-[98px]"
+              className="rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] p-3.5 sm:p-4 flex flex-col justify-between min-h-[98px]"
             >
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-8 h-8 rounded-lg bg-white border border-[#E7E5E0] flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-center shrink-0">
                   {skill.icon}
                 </div>
                 <div className="min-w-0">
-                  <span className="font-bold text-xs sm:text-sm text-[#191919] block truncate">
+                  <span className="font-bold text-xs sm:text-sm text-[#0F172A] block truncate">
                     {skill.name}
                   </span>
-                  <span className="font-mono text-[9.5px] uppercase text-[#B07D32] block truncate">
+                  <span className="font-mono text-[9.5px] uppercase text-[#2563EB] block truncate">
                     {skill.tag}
                   </span>
                 </div>
               </div>
 
               <div className="flex items-center gap-2 mt-3">
-                <div className="flex-1 h-1.5 bg-[#E7E5E0] rounded-full overflow-hidden">
+                <div className="flex-1 h-1.5 bg-[#E2E8F0] rounded-full overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-[#B07D32]"
+                    className="h-full rounded-full bg-[#2563EB]"
                     style={{ width: `${skill.level}%` }}
                   />
                 </div>
-                <span className="font-mono font-bold text-[10px] text-[#191919]">
+                <span className="font-mono font-bold text-[10px] text-[#0F172A]">
                   {skill.level}%
                 </span>
               </div>
@@ -316,8 +316,8 @@ export default function SkillsFigmaSection() {
       </div>
 
       {/* Desktop Bottom Indicator */}
-      <footer className="hidden lg:flex relative z-20 items-center justify-between border-t border-[#E7E5E0] pt-3 text-xs font-mono text-[#5C5A55] max-w-6xl w-full mx-auto shrink-0">
-        <span className="uppercase tracking-widest font-bold text-[#191919]">
+      <footer className="hidden lg:flex relative z-20 items-center justify-between border-t border-[#E2E8F0] pt-3 text-xs font-mono text-[#64748B] max-w-6xl w-full mx-auto shrink-0">
+        <span className="uppercase tracking-widest font-bold text-[#0F172A]">
           STAGE 0{activeCategoryIndex + 1} OF 04
         </span>
         <span>Scroll down or click tabs to cycle stacks</span>

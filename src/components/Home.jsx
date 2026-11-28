@@ -47,10 +47,10 @@ export default function Home({ isIntroReady, onOpenInquiry }) {
 
   return (
     <main ref={wrapRef} className="home-editorial-wrap relative overflow-x-clip bg-[#FFFFFF]">
-      {/* Global Emerald Scroll Progress Hairline */}
+      {/* Global Cobalt Blue Scroll Progress Hairline */}
       <div
         ref={progressRef}
-        className="fixed top-0 left-0 right-0 h-[3px] z-[99990] bg-gradient-to-r from-[#16A34A] via-[#065F46] to-[#0F172A] pointer-events-none origin-left"
+        className="fixed top-0 left-0 right-0 h-[3px] z-[99990] bg-gradient-to-r from-[#2563EB] via-[#1D4ED8] to-[#0F172A] pointer-events-none origin-left"
         style={{ transform: "scaleX(0)" }}
         aria-hidden="true"
       />

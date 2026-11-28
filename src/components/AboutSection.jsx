@@ -137,13 +137,13 @@ export default function AboutSection() {
       <div className="max-w-7xl mx-auto">
         {/* Top Eyebrow Bar */}
         <div className="about-reveal flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4 mb-10 sm:mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#ECFDF5] border border-[#D1FAE5] font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#15803D]">
-            <UserCheck className="w-3.5 h-3.5" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#EFF6FF] border border-[#DBEAFE] font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#1D4ED8]">
+            <UserCheck className="w-3.5 h-3.5 text-[#2563EB]" />
             <span>02 • ABOUT ABUBAKAR ZEWAR</span>
           </div>
 
           <div className="inline-flex items-center gap-2 font-mono text-[11px] font-semibold text-[#64748B]">
-            <BookOpenCheck className="w-4 h-4 text-[#16A34A]" />
+            <BookOpenCheck className="w-4 h-4 text-[#2563EB]" />
             <span>Scroll to read full story</span>
           </div>
         </div>
@@ -165,7 +165,7 @@ export default function AboutSection() {
               />
               <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0F172A]/90 via-[#0F172A]/45 to-transparent pointer-events-none" />
               <div className="absolute inset-x-5 bottom-4 flex items-center justify-between text-white pointer-events-none">
-                <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#86EFAC]">
+                <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-[#93C5FD]">
                   ABUBAKAR ZEWAR
                 </span>
                 <span className="font-mono text-[10px] uppercase tracking-wider text-white/90">
@@ -178,11 +178,11 @@ export default function AboutSection() {
           {/* RIGHT SIDE: All Details Together + Word-by-Word Scroll Read Text Effect */}
           <div className="lg:col-span-7 flex flex-col gap-7 text-left">
             <div className="about-reveal">
-              <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#16A34A] block mb-2">
+              <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#2563EB] block mb-2">
                 SOFTWARE ENGINEER • FREELANCE WEB, APP &amp; AI DEVELOPER
               </span>
               <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.4rem] font-black uppercase tracking-tight text-[#0F172A] leading-[0.98]">
-                ABUBAKAR <span className="text-[#16A34A]">ZEWAR</span>
+                ABUBAKAR <span className="text-[#2563EB]">ZEWAR</span>
               </h2>
               <p className="font-sans text-sm sm:text-base font-medium text-[#64748B] mt-2">
                 Also known across developer &amp; social communities as{" "}
@@ -190,7 +190,7 @@ export default function AboutSection() {
               </p>
             </div>
 
-            {/* Read-Text Narrative Column with Live Vertical Emerald Reading Rail */}
+            {/* Read-Text Narrative Column with Live Vertical Cobalt Reading Rail */}
             <div ref={readWrapRef} className="relative pl-5 sm:pl-6 space-y-5">
               <div
                 className="absolute left-0 top-1.5 bottom-1.5 w-[2px] bg-[#E2E8F0] rounded-full"
@@ -198,7 +198,7 @@ export default function AboutSection() {
               />
               <div
                 ref={readBarRef}
-                className="absolute left-0 top-1.5 bottom-1.5 w-[2.5px] bg-gradient-to-b from-[#16A34A] to-[#065F46] rounded-full will-change-transform"
+                className="absolute left-0 top-1.5 bottom-1.5 w-[2.5px] bg-gradient-to-b from-[#2563EB] to-[#1E3A8A] rounded-full will-change-transform"
                 aria-hidden="true"
               />
 
@@ -218,13 +218,13 @@ export default function AboutSection() {
 
             {/* Education Path — Inline All Together */}
             <div className="about-reveal pt-5 border-t border-[#E2E8F0]">
-              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#16A34A] block mb-3.5">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#2563EB] block mb-3.5">
                 ACADEMIC PROGRESSION
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
                 {EDUCATION_STEPS.map((edu, idx) => (
-                  <div key={idx} className="border-l-2 border-[#D1FAE5] pl-3.5">
-                    <span className="font-mono text-[10.5px] font-bold uppercase text-[#15803D] block">
+                  <div key={idx} className="border-l-2 border-[#DBEAFE] pl-3.5">
+                    <span className="font-mono text-[10.5px] font-bold uppercase text-[#1D4ED8] block">
                       {edu.year}
                     </span>
                     <div className="font-sans text-sm font-bold text-[#0F172A] mt-0.5">
@@ -240,7 +240,7 @@ export default function AboutSection() {
 
             {/* Verified Milestones Badges — All Visible Together */}
             <div className="about-reveal pt-4 border-t border-[#E2E8F0]">
-              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#16A34A] block mb-3.5">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#2563EB] block mb-3.5">
                 VERIFIED CREDENTIALS &amp; WINS
               </span>
               <div className="flex flex-wrap items-center gap-2.5">
@@ -251,11 +251,11 @@ export default function AboutSection() {
                       key={pill.label}
                       className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-colors ${
                         pill.dark
-                          ? "bg-[#064E3B] text-white border-[#064E3B]"
-                          : "bg-[#ECFDF5] text-[#065F46] border-[#D1FAE5]"
+                          ? "bg-[#0F172A] text-white border-[#0F172A]"
+                          : "bg-[#EFF6FF] text-[#1E3A8A] border-[#DBEAFE]"
                       }`}
                     >
-                      <Icon className={`w-3.5 h-3.5 ${pill.dark ? "text-[#86EFAC]" : "text-[#16A34A]"}`} />
+                      <Icon className={`w-3.5 h-3.5 ${pill.dark ? "text-[#93C5FD]" : "text-[#2563EB]"}`} />
                       <span>{pill.label}</span>
                     </span>
                   );

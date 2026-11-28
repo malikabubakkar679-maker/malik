@@ -63,7 +63,7 @@ export default function InquiryDrawer({ isOpen, onClose }) {
         particleCount: 80,
         spread: 70,
         origin: { y: 0.6 },
-        colors: ["#e5b97c", "#ffffff", "#4f8cff"],
+        colors: ["#2563EB", "#ffffff", "#60A5FA"],
       });
     } catch {
       // Graceful fallback
@@ -149,7 +149,7 @@ export default function InquiryDrawer({ isOpen, onClose }) {
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  color: "#000",
+                  color: "#FFFFFF",
                 }}
               >
                 <Check size={32} />
@@ -206,7 +206,7 @@ export default function InquiryDrawer({ isOpen, onClose }) {
                         style={{
                           cursor: "pointer",
                           background: active ? "var(--accent-gold)" : undefined,
-                          color: active ? "#000" : undefined,
+                          color: active ? "#FFFFFF" : undefined,
                           borderColor: active ? "var(--accent-gold)" : undefined,
                         }}
                         onClick={() => toggleService(service)}
