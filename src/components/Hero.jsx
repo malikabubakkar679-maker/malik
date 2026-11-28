@@ -344,6 +344,7 @@ export default function Hero({ onOpenInquiry }) {
               href="/"
               className="inline-flex items-center group transition-transform duration-300 hover:scale-105"
               aria-label="Abubakar Zewar — Home"
+              title="Abubakar Zewar"
             >
               <Logo
                 monogramOnly
@@ -352,6 +353,7 @@ export default function Hero({ onOpenInquiry }) {
                 colorA="#2563EB"
                 className="w-12 sm:w-14 md:w-15 h-auto transition-transform duration-300"
               />
+              <span className="sr-only">Abubakar Zewar</span>
             </a>
           </div>
 
@@ -562,7 +564,7 @@ export default function Hero({ onOpenInquiry }) {
 
           <img
             src="/images/hero-portrait-cutout.png"
-            alt="Abubakar Zewar Portrait"
+            alt="Abubakar Zewar (Malik Abubakkar) — Software Engineer & AI Developer"
             className="hero-portrait-reveal relative z-20 w-full max-w-[390px] lg:max-w-[500px] xl:max-w-[565px] max-h-[74vh] lg:max-h-[82vh] h-auto object-contain object-bottom pointer-events-none select-none drop-shadow-[0_24px_45px_rgba(15,23,42,0.12)] translate-y-2"
             style={{
               maskImage: "linear-gradient(to bottom, black 82%, transparent 100%)",

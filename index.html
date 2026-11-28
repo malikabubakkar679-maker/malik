@@ -2,12 +2,15 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/jpeg" href="/images/abubakar-podium.jpg" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/images/abubakar-podium.jpg" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/images/abubakar-podium.jpg" />
-    <link rel="apple-touch-icon" sizes="152x152" href="/images/abubakar-podium.jpg" />
-    <link rel="apple-touch-icon" sizes="167x167" href="/images/abubakar-podium.jpg" />
+    <!-- Google Search & Browser Favicons (1:1 square multiples of 48px + multi-size ICO) -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="144x144" href="/favicon-144x144.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     <!-- PWA Web App Manifest -->
     <link rel="manifest" href="/manifest.json" />
@@ -16,7 +19,7 @@
     <meta name="apple-mobile-web-app-title" content="Abubakar Zewar" />
     <meta name="application-name" content="Abubakar Zewar" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="theme-color" content="#2563EB" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
 
     <!-- Core Search Engine Optimization (SEO) -->
@@ -42,7 +45,7 @@
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="profile" />
     <meta property="og:url" content="https://malikabubakkar.vercel.app/" />
-    <meta property="og:site_name" content="Abubakar Zewar (Malik Abubakkar)" />
+    <meta property="og:site_name" content="Abubakar Zewar" />
     <meta property="og:locale" content="en_US" />
     <meta property="profile:first_name" content="Abubakar" />
     <meta property="profile:last_name" content="Zewar" />
@@ -52,8 +55,10 @@
       property="og:description"
       content="Official portfolio of Abubakar Zewar (Malik Abubakkar): Hackathon winner, Freelance Web &amp; App Developer, BS Computer Science (Islamabad), Saylor SWE (86.3%), AWS Cloud &amp; MERN/AI Engineer."
     />
-    <meta property="og:image" content="https://malikabubakkar.vercel.app/images/abubakar-podium.jpg" />
-    <meta property="og:image:alt" content="Abubakar Zewar (Malik Abubakkar) — Software Engineer &amp; Speaker" />
+    <meta property="og:image" content="https://malikabubakkar.vercel.app/images/abubakar-zewar-portrait.jpg" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="1024" />
+    <meta property="og:image:alt" content="Abubakar Zewar (Malik Abubakkar) — Software Engineer &amp; AI Developer" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -62,8 +67,8 @@
       name="twitter:description"
       content="Official portfolio of Abubakar Zewar (Malik Abubakkar) — building scalable web apps, mobile solutions, AI workflows &amp; AWS cloud architecture."
     />
-    <meta name="twitter:image" content="https://malikabubakkar.vercel.app/images/abubakar-podium.jpg" />
-    <meta name="twitter:image:alt" content="Abubakar Zewar Portrait" />
+    <meta name="twitter:image" content="https://malikabubakkar.vercel.app/images/abubakar-zewar-portrait.jpg" />
+    <meta name="twitter:image:alt" content="Abubakar Zewar (Malik Abubakkar) Official Portrait" />
 
     <!-- Google Structured Data (Schema.org JSON-LD Graph) -->
     <script type="application/ld+json">
@@ -72,7 +77,7 @@
         "@graph": [
           {
             "@type": "Person",
-            "@id": "#abubakar-zewar",
+            "@id": "https://malikabubakkar.vercel.app/#abubakar-zewar",
             "name": "Abubakar Zewar",
             "givenName": "Abubakar",
             "familyName": "Zewar",
@@ -80,7 +85,29 @@
             "jobTitle": "Freelance Software Engineer, Web, App & AI Developer",
             "description": "Abubakar Zewar (also known as Malik Abubakkar) is a Freelance Software Engineer, Web & App Developer, 3rd-semester BS Computer Science scholar at National University of Pakistan (Islamabad), Saylor University Software Engineering graduate (86.3%), and hackathon winner specializing in Full-Stack MERN, Next.js, AI systems, and AWS Cloud Computing.",
             "email": "mailto:malikabubakkar523@gmail.com",
-            "image": "https://malikabubakkar.vercel.app/images/abubakar-podium.jpg",
+            "image": [
+              {
+                "@type": "ImageObject",
+                "url": "https://malikabubakkar.vercel.app/images/abubakar-zewar-portrait.jpg",
+                "width": 1024,
+                "height": 1024,
+                "caption": "Abubakar Zewar (Malik Abubakkar) — Software Engineer & AI Developer"
+              },
+              {
+                "@type": "ImageObject",
+                "url": "https://malikabubakkar.vercel.app/images/abubakar-podium.jpg",
+                "width": 768,
+                "height": 1024,
+                "caption": "Abubakar Zewar speaking at tech podium in Islamabad"
+              },
+              {
+                "@type": "ImageObject",
+                "url": "https://malikabubakkar.vercel.app/images/hero-portrait-cutout.png",
+                "width": 1024,
+                "height": 1024,
+                "caption": "Abubakar Zewar Official Portrait"
+              }
+            ],
             "address": {
               "@type": "PostalAddress",
               "addressLocality": "Islamabad",
@@ -131,7 +158,8 @@
               "4th Position — Notion Peshawar Hackathon"
             ],
             "telephone": "+923258740212",
-            "url": "https://malikabubakkar.vercel.app",
+            "url": "https://malikabubakkar.vercel.app/",
+            "mainEntityOfPage": { "@id": "https://malikabubakkar.vercel.app/#website" },
             "sameAs": [
               "https://github.com/malikabubakkar523-eng",
               "https://linkedin.com/in/malikabubakkar",
@@ -142,12 +170,12 @@
           },
           {
             "@type": "WebSite",
-            "@id": "#website",
-            "name": "Abubakar Zewar (Malik Abubakkar) — Official Portfolio",
-            "alternateName": ["Abubakar Zewar", "Malik Abubakkar Portfolio", "malikabubakkar"],
-            "url": "https://malikabubakkar.vercel.app",
+            "@id": "https://malikabubakkar.vercel.app/#website",
+            "name": "Abubakar Zewar",
+            "alternateName": ["Malik Abubakkar", "Abubakar Zewar Portfolio", "malikabubakkar"],
+            "url": "https://malikabubakkar.vercel.app/",
             "description": "Official portfolio of Abubakar Zewar (Malik Abubakkar) — Freelance Web Development, App Development, MERN Stack, AI & AWS Cloud Engineer.",
-            "publisher": { "@id": "#abubakar-zewar" },
+            "publisher": { "@id": "https://malikabubakkar.vercel.app/#abubakar-zewar" },
             "inLanguage": "en-US"
           }
         ]

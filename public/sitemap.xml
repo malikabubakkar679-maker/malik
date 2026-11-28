@@ -1,9 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
   <url>
     <loc>https://malikabubakkar.vercel.app/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://malikabubakkar.vercel.app/images/abubakar-zewar-portrait.jpg</image:loc>
+      <image:title>Abubakar Zewar (Malik Abubakkar) — Software Engineer &amp; AI Developer</image:title>
+      <image:caption>Official studio portrait of Abubakar Zewar, Full-Stack MERN and AI Software Engineer from Islamabad, Pakistan</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://malikabubakkar.vercel.app/images/abubakar-podium.jpg</image:loc>
+      <image:title>Abubakar Zewar Speaking at Tech Podium</image:title>
+      <image:caption>Abubakar Zewar speaking on software engineering and technology in Islamabad</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://malikabubakkar.vercel.app/images/hero-portrait-cutout.png</image:loc>
+      <image:title>Abubakar Zewar Portfolio Portrait</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://malikabubakkar.vercel.app/images/malik-about-profile.png</image:loc>
+      <image:title>Malik Abubakkar (Abubakar Zewar) Profile</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://malikabubakkar.vercel.app/favicon-512x512.png</image:loc>
+      <image:title>Abubakar Zewar Official Portrait Icon</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://malikabubakkar.vercel.app/work/hayatabad-school-erp</loc>

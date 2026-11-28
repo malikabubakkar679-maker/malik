@@ -1,25 +1,49 @@
 {
   "name": "Abubakar Zewar — Software Engineer",
   "short_name": "Abubakar Zewar",
-  "description": "Official portfolio of Abubakar Zewar — Software Engineer, Full-Stack MERN, AI & AWS Cloud Developer",
+  "description": "Official portfolio of Abubakar Zewar (Malik Abubakkar) — Software Engineer, Full-Stack MERN, AI & AWS Cloud Developer",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#FFFFFF",
-  "theme_color": "#191919",
+  "theme_color": "#2563EB",
   "categories": ["portfolio", "technology", "business"],
   "icons": [
     {
-      "src": "/images/abubakar-podium.jpg",
-      "sizes": "192x192 256x256 384x384 512x512",
-      "type": "image/jpeg",
+      "src": "/favicon-48x48.png",
+      "sizes": "48x48",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/images/abubakar-podium.jpg",
-      "sizes": "192x192 512x512",
-      "type": "image/jpeg",
+      "src": "/favicon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon-144x144.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
       "purpose": "maskable"
     }
   ]

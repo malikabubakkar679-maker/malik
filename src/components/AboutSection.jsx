@@ -158,7 +158,7 @@ export default function AboutSection() {
             >
               <img
                 src={PERSONAL_INFO.aboutImage}
-                alt="Abubakar Zewar speaking at podium"
+                alt="Abubakar Zewar (Malik Abubakkar) speaking at tech podium in Islamabad"
                 className="w-full h-full object-cover object-top"
                 loading="eager"
                 decoding="async"
