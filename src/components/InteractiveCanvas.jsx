@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { soundEngine } from "../utils/audioUtils";
-import { Sparkles, RefreshCw, Cpu } from "lucide-react";
+import { Sparkles, Cpu } from "lucide-react";
 
 export default function InteractiveCanvas() {
   const canvasRef = useRef(null);

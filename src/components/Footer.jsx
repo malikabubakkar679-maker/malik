@@ -3,7 +3,7 @@ import { PERSONAL_INFO } from "../data/portfolioData";
 import { soundEngine } from "../utils/audioUtils";
 import { ArrowUpRight } from "lucide-react";
 
-export default function Footer({ onOpenInquiry }) {
+function PakistanClock() {
   const [timeStr, setTimeStr] = useState("");
 
   useEffect(() => {
@@ -24,6 +24,10 @@ export default function Footer({ onOpenInquiry }) {
     return () => clearInterval(timer);
   }, []);
 
+  return <span className="text-[#475569]">PKT {timeStr}</span>;
+}
+
+export default function Footer({ onOpenInquiry }) {
   const scrollToTop = () => {
     soundEngine.playClick();
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -74,7 +78,7 @@ export default function Footer({ onOpenInquiry }) {
         </div>
 
         <div className="flex items-center gap-5 font-mono text-xs">
-          <span className="text-[#475569]">PKT {timeStr}</span>
+          <PakistanClock />
           <button
             onClick={scrollToTop}
             className="font-bold cursor-pointer hover:opacity-80 text-[#2563EB]"

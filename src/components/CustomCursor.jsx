@@ -6,87 +6,118 @@ export default function CustomCursor() {
   const dotRef = useRef(null);
   const [cursorState, setCursorState] = useState("");
   const [cursorLabel, setCursorLabel] = useState("");
-  const [isVisible, setIsVisible] = useState(false);
+  const [isCoarse] = useState(() =>
+    typeof window !== "undefined" && window.matchMedia
+      ? window.matchMedia("(pointer: coarse)").matches
+      : false
+  );
 
   const mousePos = useRef({ x: -100, y: -100 });
   const followerPos = useRef({ x: -100, y: -100 });
   const animFrameId = useRef(null);
+  const isAnimating = useRef(false);
+  const lastStateRef = useRef("");
+  const lastLabelRef = useRef("");
 
   useEffect(() => {
-    // Touch screen check
-    if (window.matchMedia("(pointer: coarse)").matches) return;
+    if (isCoarse) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const setOpacity = (val) => {
+      if (dotRef.current) dotRef.current.style.opacity = val;
+      if (followerRef.current) followerRef.current.style.opacity = val;
+    };
+
+    const lerp = (start, end, factor) => start + (end - start) * factor;
+
+    const render = () => {
+      const dx = mousePos.current.x - followerPos.current.x;
+      const dy = mousePos.current.y - followerPos.current.y;
+
+      if (Math.abs(dx) < 0.15 && Math.abs(dy) < 0.15) {
+        followerPos.current.x = mousePos.current.x;
+        followerPos.current.y = mousePos.current.y;
+        if (followerRef.current) {
+          followerRef.current.style.transform = `translate3d(${followerPos.current.x}px, ${followerPos.current.y}px, 0) translate(-50%, -50%)`;
+        }
+        isAnimating.current = false;
+        animFrameId.current = null;
+        return;
+      }
+
+      followerPos.current.x = lerp(followerPos.current.x, mousePos.current.x, 0.18);
+      followerPos.current.y = lerp(followerPos.current.y, mousePos.current.y, 0.18);
+
+      if (followerRef.current) {
+        followerRef.current.style.transform = `translate3d(${followerPos.current.x}px, ${followerPos.current.y}px, 0) translate(-50%, -50%)`;
+      }
+
+      animFrameId.current = requestAnimationFrame(render);
+    };
+
+    const startLoop = () => {
+      if (!isAnimating.current) {
+        isAnimating.current = true;
+        animFrameId.current = requestAnimationFrame(render);
+      }
+    };
 
     const handleMouseMove = (e) => {
       mousePos.current.x = e.clientX;
       mousePos.current.y = e.clientY;
-
-      if (!isVisible) setIsVisible(true);
+      setOpacity("1");
 
       if (dotRef.current) {
-        dotRef.current.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+        dotRef.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
       }
+      startLoop();
     };
 
-    const handleMouseLeave = () => {
-      setIsVisible(false);
-    };
+    const handleMouseLeave = () => setOpacity("0");
+    const handleMouseEnter = () => setOpacity("1");
 
-    const handleMouseEnter = () => {
-      setIsVisible(true);
-    };
-
-    // Global event delegation for cursor states
+    // Global event delegation for cursor states (only triggers React update when state changes)
     const handleMouseOver = (e) => {
       const target = e.target.closest("[data-cursor], a, button, input, textarea, .clickable");
-      if (!target) {
-        setCursorState("");
-        setCursorLabel("");
-        return;
+      let nextState = "";
+      let nextLabel = "";
+
+      if (target) {
+        const customType = target.getAttribute("data-cursor");
+        if (customType === "project") {
+          nextState = "hover-project";
+          nextLabel = "VIEW";
+          soundEngine.playHover();
+        } else if (customType === "explore") {
+          nextState = "hover-explore";
+          nextLabel = "EXPLORE";
+          soundEngine.playHover();
+        } else if (customType === "drag") {
+          nextState = "hover-drag";
+          nextLabel = "DRAG";
+        } else if (customType === "open") {
+          nextState = "hover-project";
+          nextLabel = "OPEN";
+          soundEngine.playHover();
+        } else {
+          nextState = "hover-link";
+        }
       }
 
-      const customType = target.getAttribute("data-cursor");
-      if (customType === "project") {
-        setCursorState("hover-project");
-        setCursorLabel("VIEW");
-        soundEngine.playHover();
-      } else if (customType === "explore") {
-        setCursorState("hover-explore");
-        setCursorLabel("EXPLORE");
-        soundEngine.playHover();
-      } else if (customType === "drag") {
-        setCursorState("hover-drag");
-        setCursorLabel("DRAG");
-      } else if (customType === "open") {
-        setCursorState("hover-project");
-        setCursorLabel("OPEN");
-        soundEngine.playHover();
-      } else {
-        setCursorState("hover-link");
-        setCursorLabel("");
+      if (nextState !== lastStateRef.current) {
+        lastStateRef.current = nextState;
+        setCursorState(nextState);
+      }
+      if (nextLabel !== lastLabelRef.current) {
+        lastLabelRef.current = nextLabel;
+        setCursorLabel(nextLabel);
       }
     };
 
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
     document.addEventListener("mouseleave", handleMouseLeave);
     document.addEventListener("mouseenter", handleMouseEnter);
-    document.addEventListener("mouseover", handleMouseOver);
-
-    // Lerp loop for follower
-    const lerp = (start, end, factor) => start + (end - start) * factor;
-
-    const render = () => {
-      followerPos.current.x = lerp(followerPos.current.x, mousePos.current.x, 0.16);
-      followerPos.current.y = lerp(followerPos.current.y, mousePos.current.y, 0.16);
-
-      if (followerRef.current) {
-        followerRef.current.style.transform = `translate(${followerPos.current.x}px, ${followerPos.current.y}px)`;
-      }
-
-      animFrameId.current = requestAnimationFrame(render);
-    };
-
-    animFrameId.current = requestAnimationFrame(render);
+    document.addEventListener("mouseover", handleMouseOver, { passive: true });
 
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);
@@ -95,9 +126,9 @@ export default function CustomCursor() {
       document.removeEventListener("mouseover", handleMouseOver);
       if (animFrameId.current) cancelAnimationFrame(animFrameId.current);
     };
-  }, [isVisible]);
+  }, [isCoarse]);
 
-  if (typeof window !== "undefined" && window.matchMedia && window.matchMedia("(pointer: coarse)").matches) {
+  if (isCoarse) {
     return null;
   }
 
@@ -108,9 +139,10 @@ export default function CustomCursor() {
         ref={dotRef}
         className="cursor-dot"
         style={{
-          opacity: isVisible ? 1 : 0,
+          opacity: 0,
           left: 0,
           top: 0,
+          willChange: "transform",
         }}
       />
 
@@ -119,9 +151,10 @@ export default function CustomCursor() {
         ref={followerRef}
         className={`cursor-follower ${cursorState}`}
         style={{
-          opacity: isVisible ? 1 : 0,
+          opacity: 0,
           left: 0,
           top: 0,
+          willChange: "transform",
         }}
       >
         {cursorLabel && <span className="cursor-label">{cursorLabel}</span>}

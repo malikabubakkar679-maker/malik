@@ -106,5 +106,21 @@ function resendApiPlugin() {
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [tailwindcss(), react(), resendApiPlugin()],
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes("node_modules")) {
+            if (id.includes("three")) return "vendor-three";
+            if (id.includes("gsap") || id.includes("lenis")) return "vendor-motion";
+            if (id.includes("react-router-dom") || id.includes("react-dom") || id.includes("react")) {
+              return "vendor-react";
+            }
+            if (id.includes("lucide-react")) return "vendor-icons";
+          }
+        },
+      },
+    },
+  },
 })
 

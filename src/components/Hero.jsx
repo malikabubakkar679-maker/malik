@@ -137,7 +137,8 @@ export default function Hero({ onOpenInquiry }) {
     if (!ctx) return;
 
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let animId;
+    let animId = null;
+    let isHeroVisible = true;
     let w = (canvas.width = section.clientWidth || window.innerWidth);
     let h = (canvas.height = section.clientHeight || window.innerHeight);
 
@@ -174,7 +175,7 @@ export default function Hero({ onOpenInquiry }) {
       mouse.active = false;
     };
 
-    window.addEventListener("resize", handleResize);
+    window.addEventListener("resize", handleResize, { passive: true });
     section.addEventListener("mousemove", handleMouseMove, { passive: true });
     section.addEventListener("touchmove", handleTouchMove, { passive: true });
     section.addEventListener("mouseleave", handleMouseLeave);
@@ -187,6 +188,7 @@ export default function Hero({ onOpenInquiry }) {
     let phase = 0;
 
     const draw = () => {
+      animId = null;
       ctx.clearRect(0, 0, w, h);
       if (!prefersReduced) phase += 1;
 
@@ -194,6 +196,8 @@ export default function Hero({ onOpenInquiry }) {
       mouse.y += (mouse.targetY - mouse.y) * 0.06;
 
       const influenceRadius = Math.min(240, w * 0.32);
+      const influenceRadiusSq = influenceRadius * influenceRadius;
+      const stepX = w < 640 ? 22 : 16;
 
       waveConfigs.forEach((wc, wi) => {
         ctx.beginPath();
@@ -201,20 +205,22 @@ export default function Hero({ onOpenInquiry }) {
         ctx.strokeStyle = wc.color;
 
         const basePy = h * wc.baseY;
-        const stepX = w < 640 ? 20 : 14;
+        const dy = basePy - mouse.y;
+        const dySq = dy * dy;
 
         for (let x = 0; x <= w; x += stepX) {
           const sine1 = Math.sin(x * wc.freq + phase * wc.speed + wi * 1.1) * wc.amp;
           const sine2 = Math.cos(x * wc.freq * 0.6 - phase * wc.speed * 0.7 + wi) * (wc.amp * 0.4);
 
-          const dx = x - mouse.x;
-          const dy = basePy - mouse.y;
-          const dist = Math.hypot(dx, dy);
           let cursorPull = 0;
-          if (dist < influenceRadius) {
-            const norm = 1 - dist / influenceRadius;
-            const sign = mouse.y > basePy ? -1 : 1;
-            cursorPull = sign * Math.pow(norm, 2) * (mouse.active ? 28 : 10);
+          const dx = x - mouse.x;
+          if (Math.abs(dx) < influenceRadius) {
+            const distSq = dx * dx + dySq;
+            if (distSq < influenceRadiusSq) {
+              const norm = 1 - Math.sqrt(distSq) / influenceRadius;
+              const sign = mouse.y > basePy ? -1 : 1;
+              cursorPull = sign * norm * norm * (mouse.active ? 28 : 10);
+            }
           }
 
           const y = basePy + sine1 + sine2 + cursorPull;
@@ -224,14 +230,48 @@ export default function Hero({ onOpenInquiry }) {
         ctx.stroke();
       });
 
-      if (!prefersReduced) {
+      if (!prefersReduced && isHeroVisible && !document.hidden) {
         animId = requestAnimationFrame(draw);
       }
     };
 
+    const startWave = () => {
+      if (!animId && !prefersReduced && isHeroVisible && !document.hidden) {
+        animId = requestAnimationFrame(draw);
+      }
+    };
+
+    const observer =
+      "IntersectionObserver" in window
+        ? new IntersectionObserver(
+            ([entry]) => {
+              isHeroVisible = entry.isIntersecting;
+              if (isHeroVisible) startWave();
+              else if (animId) {
+                cancelAnimationFrame(animId);
+                animId = null;
+              }
+            },
+            { threshold: 0.01 }
+          )
+        : null;
+
+    observer?.observe(section);
+
+    const handleVisibility = () => {
+      if (!document.hidden && isHeroVisible) startWave();
+      else if (animId) {
+        cancelAnimationFrame(animId);
+        animId = null;
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
+
     draw();
 
     return () => {
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibility);
       window.removeEventListener("resize", handleResize);
       section.removeEventListener("mousemove", handleMouseMove);
       section.removeEventListener("touchmove", handleTouchMove);
@@ -251,27 +291,25 @@ export default function Hero({ onOpenInquiry }) {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ".hero-mask-line",
-        { yPercent: 100, opacity: 0.1 },
+        { yPercent: 32, opacity: 0.85 },
         {
           yPercent: 0,
           opacity: 1,
-          duration: 0.8,
-          stagger: 0.08,
-          delay: 0.08,
-          ease: "power4.out",
+          duration: 0.6,
+          stagger: 0.06,
+          ease: "power3.out",
           clearProps: "transform,opacity",
         }
       );
 
       gsap.fromTo(
         ".hero-stagger-in",
-        { y: 16, opacity: 0.08 },
+        { y: 12, opacity: 0.85 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.68,
-          stagger: 0.05,
-          delay: 0.1,
+          duration: 0.52,
+          stagger: 0.035,
           ease: "power3.out",
           clearProps: "transform,opacity",
         }
@@ -279,13 +317,12 @@ export default function Hero({ onOpenInquiry }) {
 
       gsap.fromTo(
         ".hero-portrait-reveal",
-        { y: 24, opacity: 0.1, scale: 0.97 },
+        { y: 16, opacity: 0.92, scale: 0.985 },
         {
           y: 0,
           opacity: 1,
           scale: 1,
-          duration: 0.85,
-          delay: 0.08,
+          duration: 0.62,
           ease: "power3.out",
           clearProps: "transform,opacity",
         }
@@ -563,8 +600,12 @@ export default function Hero({ onOpenInquiry }) {
           <FourPointStar className="hero-stagger-in absolute top-[18%] right-[14%] w-4.5 h-4.5 text-[#2563EB]/80 z-10 anim-float" />
 
           <img
-            src="/images/hero-portrait-cutout.jpg"
+            src="/images/hero-portrait-cutout.webp"
+            srcSet="/images/hero-portrait-cutout-sm.webp 540w, /images/hero-portrait-cutout.webp 900w"
+            sizes="(max-width: 767px) 270px, 565px"
             alt="Abubakar Zewar (Malik Abubakkar) — Software Engineer & AI Developer"
+            width="900"
+            height="900"
             className="hero-portrait-reveal relative z-20 w-full max-w-[390px] lg:max-w-[500px] xl:max-w-[565px] max-h-[74vh] lg:max-h-[82vh] h-auto object-contain object-bottom pointer-events-none select-none drop-shadow-[0_24px_45px_rgba(15,23,42,0.12)] translate-y-2"
             style={{
               maskImage: "linear-gradient(to bottom, black 82%, transparent 100%)",
@@ -572,6 +613,7 @@ export default function Hero({ onOpenInquiry }) {
             }}
             loading="eager"
             decoding="async"
+            fetchPriority="high"
           />
         </div>
 
@@ -659,10 +701,12 @@ export default function Hero({ onOpenInquiry }) {
             aria-hidden="true"
           />
           <img
-            src="/images/hero-portrait-cutout.jpg"
+            src="/images/hero-portrait-cutout.webp"
+            srcSet="/images/hero-portrait-cutout-sm.webp 540w, /images/hero-portrait-cutout.webp 900w"
+            sizes="(max-width: 767px) 270px, 565px"
             alt="Abubakar Zewar Portrait"
-            width="1024"
-            height="1024"
+            width="900"
+            height="900"
             className="hero-portrait-reveal relative z-20 w-[235px] sm:w-[270px] h-auto object-contain select-none drop-shadow-[0_18px_32px_rgba(15,23,42,0.12)]"
             style={{
               maskImage: "linear-gradient(to bottom, black 82%, transparent 100%)",

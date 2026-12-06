@@ -222,8 +222,11 @@ export default function CertificationsSection() {
                 <img
                   src={activeCourse.image}
                   alt={activeCourse.title}
+                  width="960"
+                  height="644"
                   className="w-full h-full object-cover"
-                  loading="eager"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 border border-[#E2E8F0] font-mono text-[11px] font-bold uppercase text-[#0F172A] shadow-2xs">
                   {activeCourse.year}
@@ -318,6 +321,8 @@ export default function CertificationsSection() {
                     <img
                       src={c.image}
                       alt={c.title}
+                      width="48"
+                      height="48"
                       className="w-12 h-12 rounded-lg object-cover shrink-0 border border-black/10"
                       loading="lazy"
                       decoding="async"
@@ -351,8 +356,11 @@ export default function CertificationsSection() {
                     <img
                       src={course.image}
                       alt={`${course.title} visual crest`}
+                      width="960"
+                      height="644"
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       loading="lazy"
+                      decoding="async"
                     />
                     <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-white/95 border border-[#E2E8F0] font-mono text-[10px] font-bold uppercase text-[#0F172A]">
                       {course.year}

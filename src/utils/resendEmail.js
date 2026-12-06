@@ -17,8 +17,6 @@ export async function sendContactEmail({
   timeline,
   message,
 }) {
-  const timestamp = new Date().toLocaleString();
-
   // 1. Immediately store inquiry locally so nothing is ever lost
   saveInquiry({
     name,

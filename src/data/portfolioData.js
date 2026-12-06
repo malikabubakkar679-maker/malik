@@ -9,8 +9,8 @@ export const PERSONAL_INFO = {
   location: "Islamabad & Peshawar, Pakistan • Serving Clients Globally",
   status: "AVAILABLE FOR FREELANCE, FULL-STACK, AI & CLOUD COMMISSIONS",
   email: "malikabubakkar523@gmail.com",
-  heroImage: "/images/hero-portrait-cutout.jpg",
-  aboutImage: "/images/abubakar-podium.jpg",
+  heroImage: "/images/hero-portrait-cutout.webp",
+  aboutImage: "/images/abubakar-podium.webp",
   workingImage: "/images/malik-working.webp",
   heroIntro:
     "Hi, I'm Abubakar Zewar (popularly known online as Malik Abubakkar) — a 3rd-semester BS Computer Science scholar at National University of Pakistan (Islamabad), Saylor Software Engineering graduate (86.3%), AWS Cloud learner, and Freelance Web, App, MERN & AI Engineer with 3+ years of hands-on craft.",
@@ -135,7 +135,7 @@ export const COURSES_AND_CERTS = [
     summary:
       "Completed the accredited Software Engineering program from Saylor University (USA) achieving an 86.3% final grade across architecture, SDLC, and testing.",
     tags: ["86.3% Score", "Software Architecture", "SDLC & QA", "USA Credential"],
-    image: "/images/achievements/academic-certificate-crest.jpg",
+    image: "/images/achievements/academic-certificate-crest.webp",
   },
   {
     id: "aws-cloud",
@@ -146,7 +146,7 @@ export const COURSES_AND_CERTS = [
     summary:
       "Hands-on Cloud Computing training focused on AWS cloud architecture, virtual compute, scalable storage, cloud security, and production hosting.",
     tags: ["AWS Services", "Cloud Architecture", "Scalable Deployments"],
-    image: "/images/achievements/cloud-database-hack.jpg",
+    image: "/images/achievements/cloud-database-hack.webp",
   },
   {
     id: "smit-mern",
@@ -157,7 +157,7 @@ export const COURSES_AND_CERTS = [
     summary:
       "Advancing full-stack Web Application engineering and the MERN Stack (MongoDB, Express, React, Node.js) through practical builds at Saylani Institute (SMIT) & online labs.",
     tags: ["MERN Stack", "React & Node.js", "MongoDB & Express", "Web Apps"],
-    image: "/images/achievements/community-sprint-award.jpg",
+    image: "/images/achievements/community-sprint-award.webp",
   },
   {
     id: "haris-web",
@@ -168,7 +168,7 @@ export const COURSES_AND_CERTS = [
     summary:
       "Started structured web development training at Haris Institute, building semantic HTML5, responsive CSS3 layouts, and interactive core JavaScript.",
     tags: ["HTML5", "CSS3", "Core JavaScript", "Responsive UI"],
-    image: "/images/achievements/ai-hackathon-win.jpg",
+    image: "/images/achievements/ai-hackathon-win.webp",
   },
   {
     id: "dit-american",
@@ -179,7 +179,7 @@ export const COURSES_AND_CERTS = [
     summary:
       "Completed one-year Diploma in Information Technology right after Matriculation in 2023 — strengthening core databases, computing systems, and IT engineering.",
     tags: ["DIT Diploma", "IT Systems", "Databases", "Peshawar"],
-    image: "/images/achievements/academic-certificate-crest.jpg",
+    image: "/images/achievements/academic-certificate-crest.webp",
   },
   {
     id: "cit-media-american",
@@ -190,7 +190,7 @@ export const COURSES_AND_CERTS = [
     summary:
       "Earned multi-disciplinary certification in Certificate in Information Technology (CIT), Graphic Design, and Video Editing — building strong visual & product sensibility early on.",
     tags: ["CIT Certificate", "Graphic Design", "Video Editing", "Visual Craft"],
-    image: "/images/achievements/national-comp-trophy.jpg",
+    image: "/images/achievements/national-comp-trophy.webp",
   },
 ];
 
@@ -207,7 +207,7 @@ export const HACKATHONS = [
     insight:
       "Speed in AI unlocks entirely new user experiences: when intelligence responds instantaneously, software feels genuinely alive.",
     stack: ["Cerebras API", "OpenAI", "Next.js", "Streaming AI"],
-    image: "/images/achievements/ai-hackathon-win.jpg",
+    image: "/images/achievements/ai-hackathon-win.webp",
   },
   {
     number: "02",
@@ -221,7 +221,7 @@ export const HACKATHONS = [
     insight:
       "Preparation meets clarity under pressure — simple, reliable code always outperforms over-engineered complexity.",
     stack: ["Full-Stack Systems", "Problem Solving", "Architecture", "Presentation"],
-    image: "/images/achievements/national-comp-trophy.jpg",
+    image: "/images/achievements/national-comp-trophy.webp",
   },
   {
     number: "03",
@@ -235,7 +235,7 @@ export const HACKATHONS = [
     insight:
       "Secure identity plus reactive cloud data transforms a weekend idea into a scalable software product.",
     stack: ["Clerk Auth", "Supabase", "React", "PostgreSQL"],
-    image: "/images/achievements/cloud-database-hack.jpg",
+    image: "/images/achievements/cloud-database-hack.webp",
   },
   {
     number: "04",
@@ -249,7 +249,7 @@ export const HACKATHONS = [
     insight:
       "Community hackathons sharpen real-world collaboration, clean handoffs, and user-first execution.",
     stack: ["MERN Stack", "React", "Node.js", "UI/UX"],
-    image: "/images/achievements/community-sprint-award.jpg",
+    image: "/images/achievements/community-sprint-award.webp",
   },
   {
     number: "05",
@@ -263,7 +263,7 @@ export const HACKATHONS = [
     insight:
       "Every intense sprint adds sharper architectural judgment, faster prototyping discipline, and clearer product thinking.",
     stack: ["Workflow Automation", "React", "Productivity UI", "Pitching"],
-    image: "/images/achievements/academic-certificate-crest.jpg",
+    image: "/images/achievements/academic-certificate-crest.webp",
   },
 ];
 
@@ -378,7 +378,7 @@ export const CLIENT_TESTIMONIALS = [
 
 export const TESTIMONIALS = CLIENT_TESTIMONIALS.map((t) => ({
   ...t,
-  avatar: "/images/abubakar-podium.jpg",
+  avatar: "/images/abubakar-podium.webp",
 }));
 
 export const CREATIVE_PROCESS = [
@@ -406,8 +406,8 @@ export const PROJECTS = [
     timeline: "3.5 Months",
     featured: true,
     layoutType: "wide-65",
-    previewImage: "/images/projects/hayatabad-school.jpg",
-    heroImage: "/images/projects/hayatabad-school.jpg",
+    previewImage: "/images/projects/hayatabad-school.webp",
+    heroImage: "/images/projects/hayatabad-school.webp",
     shortDescription:
       "A comprehensive academic ERP and school management platform featuring automated student attendance, grade transcripts, financial ledgers, and real-time parent-teacher communication.",
     overview:
@@ -429,7 +429,7 @@ export const PROJECTS = [
     gallery: [
       {
         type: "image",
-        url: "/images/projects/hayatabad-school.jpg",
+        url: "/images/projects/hayatabad-school.webp",
         caption: "Academic overview dashboard with real-time grade performance charts.",
       },
     ],
@@ -447,8 +447,8 @@ export const PROJECTS = [
     timeline: "2 Months",
     featured: true,
     layoutType: "reverse-35",
-    previewImage: "/images/projects/foodie-pizza.jpg",
-    heroImage: "/images/projects/foodie-pizza.jpg",
+    previewImage: "/images/projects/foodie-pizza.webp",
+    heroImage: "/images/projects/foodie-pizza.webp",
     shortDescription:
       "A fast, appetizing food delivery web platform engineered with interactive menu customization, dynamic cart drawer, location-based dispatch tracking, and one-tap checkout.",
     overview:
@@ -470,7 +470,7 @@ export const PROJECTS = [
     gallery: [
       {
         type: "image",
-        url: "/images/projects/foodie-pizza.jpg",
+        url: "/images/projects/foodie-pizza.webp",
         caption: "Interactive mobile and desktop ordering interface with live order tracking.",
       },
     ],
@@ -488,8 +488,8 @@ export const PROJECTS = [
     timeline: "2.5 Months",
     featured: true,
     layoutType: "full-bleed",
-    previewImage: "/images/projects/veloce-shoes.jpg",
-    heroImage: "/images/projects/veloce-shoes.jpg",
+    previewImage: "/images/projects/veloce-shoes.webp",
+    heroImage: "/images/projects/veloce-shoes.webp",
     shortDescription:
       "An editorial luxury footwear e-commerce experience showcasing aerodynamic sneakers through interactive 3D visual cards, size selection drawers, and smooth transitions.",
     overview:
@@ -511,7 +511,7 @@ export const PROJECTS = [
     gallery: [
       {
         type: "image",
-        url: "/images/projects/veloce-shoes.jpg",
+        url: "/images/projects/veloce-shoes.webp",
         caption: "Minimalist editorial sneaker collection with interactive sizing and shopping bag.",
       },
     ],
@@ -529,8 +529,8 @@ export const PROJECTS = [
     timeline: "3 Months",
     featured: true,
     layoutType: "split-equal",
-    previewImage: "/images/projects/emerging-edge.jpg",
-    heroImage: "/images/projects/emerging-edge.jpg",
+    previewImage: "/images/projects/emerging-edge.webp",
+    heroImage: "/images/projects/emerging-edge.webp",
     shortDescription:
       "An enterprise ed-tech learning management system featuring modular video curriculum, dynamic certificate generation, interactive code assessments, and real-time student analytics.",
     overview:
@@ -552,7 +552,7 @@ export const PROJECTS = [
     gallery: [
       {
         type: "image",
-        url: "/images/projects/emerging-edge.jpg",
+        url: "/images/projects/emerging-edge.webp",
         caption: "Student learning dashboard showing curriculum progress and interactive coding workspace.",
       },
     ],
@@ -570,8 +570,8 @@ export const PROJECTS = [
     timeline: "2 Months",
     featured: true,
     layoutType: "wide-65",
-    previewImage: "/images/projects/tripora-travel.jpg",
-    heroImage: "/images/projects/tripora-travel.jpg",
+    previewImage: "/images/projects/tripora-travel.webp",
+    heroImage: "/images/projects/tripora-travel.webp",
     shortDescription:
       "An adventurous travel booking destination with interactive destination maps, seasonal expedition packages, traveler reviews, flight search filters, and instant itinerary reservation.",
     overview:
@@ -593,7 +593,7 @@ export const PROJECTS = [
     gallery: [
       {
         type: "image",
-        url: "/images/projects/tripora-travel.jpg",
+        url: "/images/projects/tripora-travel.webp",
         caption: "Breathtaking expedition hero with destination filters and curated tour packages.",
       },
     ],
@@ -611,8 +611,8 @@ export const PROJECTS = [
     timeline: "3 Months",
     featured: true,
     layoutType: "reverse-35",
-    previewImage: "/images/projects/federal-college.jpg",
-    heroImage: "/images/projects/federal-college.jpg",
+    previewImage: "/images/projects/federal-college.webp",
+    heroImage: "/images/projects/federal-college.webp",
     shortDescription:
       "A unified higher-education institutional portal streamlining student admissions, departmental timetables, semester exams, and faculty research repositories.",
     overview:
@@ -634,7 +634,7 @@ export const PROJECTS = [
     gallery: [
       {
         type: "image",
-        url: "/images/projects/federal-college.jpg",
+        url: "/images/projects/federal-college.webp",
         caption: "Student academic dashboard with admissions hub and course grades tracker.",
       },
     ],
@@ -652,8 +652,8 @@ export const PROJECTS = [
     timeline: "3 Months",
     featured: true,
     layoutType: "full-bleed",
-    previewImage: "/images/malik-working.jpg",
-    heroImage: "/images/malik-working.jpg",
+    previewImage: "/images/malik-working.webp",
+    heroImage: "/images/malik-working.webp",
     shortDescription:
       "A modern digital campus hub featuring department directories, academic research archives, campus event boards, and student portal access.",
     overview:
@@ -673,7 +673,7 @@ export const PROJECTS = [
     gallery: [
       {
         type: "image",
-        url: "/images/malik-working.jpg",
+        url: "/images/malik-working.webp",
         caption: "Digital campus portal directory and full-stack developer architecture.",
       },
     ],

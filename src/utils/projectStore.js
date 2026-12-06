@@ -4,6 +4,29 @@ import { PROJECTS as DEFAULT_PROJECTS } from "../data/portfolioData";
 const STORAGE_KEY = "malik_portfolio_projects";
 const UPDATE_EVENT = "malik_portfolio_projects_updated";
 
+const LEGACY_IMAGE_MAP = {
+  "/images/projects/hayatabad-school.jpg": "/images/projects/hayatabad-school.webp",
+  "/images/projects/foodie-pizza.jpg": "/images/projects/foodie-pizza.webp",
+  "/images/projects/veloce-shoes.jpg": "/images/projects/veloce-shoes.webp",
+  "/images/projects/emerging-edge.jpg": "/images/projects/emerging-edge.webp",
+  "/images/projects/tripora-travel.jpg": "/images/projects/tripora-travel.webp",
+  "/images/projects/federal-college.jpg": "/images/projects/federal-college.webp",
+  "/images/malik-working.jpg": "/images/malik-working.webp",
+};
+
+function upgradeProjectImages(project) {
+  if (!project || typeof project !== "object") return project;
+  const mapUrl = (url) => LEGACY_IMAGE_MAP[url] || url;
+  return {
+    ...project,
+    previewImage: mapUrl(project.previewImage),
+    heroImage: mapUrl(project.heroImage),
+    gallery: Array.isArray(project.gallery)
+      ? project.gallery.map((item) => ({ ...item, url: mapUrl(item.url) }))
+      : project.gallery,
+  };
+}
+
 export function getStoredProjects() {
   if (typeof window === "undefined") return DEFAULT_PROJECTS;
   try {
@@ -13,7 +36,9 @@ export function getStoredProjects() {
       return DEFAULT_PROJECTS;
     }
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) && parsed.length > 0 ? parsed : DEFAULT_PROJECTS;
+    return Array.isArray(parsed) && parsed.length > 0
+      ? parsed.map(upgradeProjectImages)
+      : DEFAULT_PROJECTS;
   } catch (e) {
     console.error("Failed to parse stored projects, falling back to defaults", e);
     return DEFAULT_PROJECTS;
@@ -41,8 +66,8 @@ export function addProjectToStore(projectData) {
     number: String(current.length + 1).padStart(2, "0"),
     year: projectData.year || String(new Date().getFullYear()),
     featured: projectData.featured ?? true,
-    previewImage: projectData.previewImage || "/images/projects/hayatabad-school.jpg",
-    heroImage: projectData.heroImage || projectData.previewImage || "/images/projects/hayatabad-school.jpg",
+    previewImage: projectData.previewImage || "/images/projects/hayatabad-school.webp",
+    heroImage: projectData.heroImage || projectData.previewImage || "/images/projects/hayatabad-school.webp",
     technologies: Array.isArray(projectData.technologies)
       ? projectData.technologies
       : (projectData.technologies || "").split(",").map(s => s.trim()).filter(Boolean),

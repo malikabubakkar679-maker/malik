@@ -2,7 +2,6 @@ import React, { useState, useEffect } from "react";
 import { soundEngine } from "../utils/audioUtils";
 import { sendContactEmail } from "../utils/resendEmail";
 import { X, Check, Send } from "lucide-react";
-import confetti from "canvas-confetti";
 
 export default function InquiryDrawer({ isOpen, onClose }) {
   const [formData, setFormData] = useState({
@@ -59,6 +58,7 @@ export default function InquiryDrawer({ isOpen, onClose }) {
     }
 
     try {
+      const { default: confetti } = await import("canvas-confetti");
       confetti({
         particleCount: 80,
         spread: 70,

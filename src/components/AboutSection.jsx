@@ -26,7 +26,7 @@ function ReadableTextParagraph({ text, className = "" }) {
     <p className={className}>
       {words.map((word, idx) => (
         <React.Fragment key={idx}>
-          <span className="about-read-word inline transition-colors will-change-[opacity,color]">
+          <span className="about-read-word inline">
             {word}
           </span>
           {idx < words.length - 1 ? " " : ""}
@@ -159,6 +159,8 @@ export default function AboutSection() {
               <img
                 src={PERSONAL_INFO.aboutImage}
                 alt="Abubakar Zewar (Malik Abubakkar) speaking at tech podium in Islamabad"
+                width="768"
+                height="1024"
                 className="w-full h-full object-cover object-top"
                 loading="lazy"
                 decoding="async"

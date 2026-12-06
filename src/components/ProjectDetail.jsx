@@ -150,6 +150,8 @@ export default function ProjectDetail() {
             src={project.heroImage}
             alt={project.title}
             className="case-study-hero-img"
+            decoding="async"
+            fetchPriority="high"
           />
         </div>
       </div>
@@ -226,7 +228,7 @@ export default function ProjectDetail() {
                 data-cursor="explore"
                 onClick={() => openLightbox(item, idx)}
               >
-                <img src={item.url} alt={item.caption} loading="lazy" />
+                <img src={item.url} alt={item.caption} loading="lazy" decoding="async" />
                 {item.caption && (
                   <div
                     style={{

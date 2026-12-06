@@ -13,7 +13,7 @@ const RIBBON_PROJECTS = [
     filterKey: "SOFTWARE",
     slug: "hayatabad-school-erp",
     liveUrl: "https://hyatabadschool.vercel.app/",
-    posterUrl: "/images/projects/hayatabad-school.jpg",
+    posterUrl: "/images/projects/hayatabad-school.webp",
     aspect: 1.72,
     tag: "01 / SOFTWARE",
   },
@@ -23,7 +23,7 @@ const RIBBON_PROJECTS = [
     filterKey: "WEB & APPS",
     slug: "foodie-pizza-delivery",
     liveUrl: "https://foodie-pizza.vercel.app/",
-    posterUrl: "/images/projects/foodie-pizza.jpg",
+    posterUrl: "/images/projects/foodie-pizza.webp",
     aspect: 1.68,
     tag: "02 / WEB & APPS",
   },
@@ -33,7 +33,7 @@ const RIBBON_PROJECTS = [
     filterKey: "WEB & APPS",
     slug: "emerging-edge-lms",
     liveUrl: "https://school.emergingedge.tech/",
-    posterUrl: "/images/projects/emerging-edge.jpg",
+    posterUrl: "/images/projects/emerging-edge.webp",
     aspect: 1.72,
     tag: "03 / ED-TECH",
   },
@@ -43,7 +43,7 @@ const RIBBON_PROJECTS = [
     filterKey: "DESIGN SYSTEMS",
     slug: "veloce-luxury-footwear",
     liveUrl: "https://veloce-me.vercel.app/",
-    posterUrl: "/images/projects/veloce-shoes.jpg",
+    posterUrl: "/images/projects/veloce-shoes.webp",
     aspect: 1.78,
     tag: "04 / DESIGN SYSTEM",
   },
@@ -53,7 +53,7 @@ const RIBBON_PROJECTS = [
     filterKey: "SOFTWARE",
     slug: "federal-college-portal",
     liveUrl: "https://fedralportal.oneapp.dev/",
-    posterUrl: "/images/projects/federal-college.jpg",
+    posterUrl: "/images/projects/federal-college.webp",
     aspect: 1.62,
     tag: "05 / SOFTWARE",
   },
@@ -63,7 +63,7 @@ const RIBBON_PROJECTS = [
     filterKey: "CREATIVE & 3D",
     slug: "tripora-travel-expeditions",
     liveUrl: "https://travel-tripora.vercel.app/",
-    posterUrl: "/images/projects/tripora-travel.jpg",
+    posterUrl: "/images/projects/tripora-travel.webp",
     aspect: 1.66,
     tag: "06 / CREATIVE & 3D",
   },
@@ -73,7 +73,7 @@ const RIBBON_PROJECTS = [
     filterKey: "SOFTWARE",
     slug: "national-university-portal",
     liveUrl: "https://fedralportal.oneapp.dev/",
-    posterUrl: "/images/malik-working.jpg",
+    posterUrl: "/images/malik-working.webp",
     aspect: 1.56,
     tag: "07 / WEB PORTAL",
   },
@@ -419,7 +419,7 @@ export default function FeaturedProjects() {
       return;
     }
 
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isPhone ? 1.5 : 2));
     renderer.setSize(vw, vh);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.setClearColor(0x000000, 0);
@@ -429,8 +429,8 @@ export default function FeaturedProjects() {
     let k = (2 * H) / vh;
 
     const reflTarget = new THREE.WebGLRenderTarget(
-      Math.max(1, Math.floor(vw / 2)),
-      Math.max(1, Math.floor(vh / 2)),
+      Math.max(1, Math.floor(vw / 3)),
+      Math.max(1, Math.floor(vh / 3)),
       {
         minFilter: THREE.LinearFilter,
         magFilter: THREE.LinearFilter,
@@ -438,6 +438,7 @@ export default function FeaturedProjects() {
       }
     );
     const reflCamera = camera.clone();
+    const reflViewProj = new THREE.Matrix4();
 
     let target = 0;
     let current = 0;
@@ -681,6 +682,7 @@ export default function FeaturedProjects() {
             loadedTex.needsUpdate = true;
             mat.uniforms.u_mediaTex.value = loadedTex;
             fallbackTex.dispose();
+            wakeLoop();
           },
           undefined,
           () => {}
@@ -738,8 +740,9 @@ export default function FeaturedProjects() {
       isPhone = vw <= 649;
       U = isPhone ? vw / 390 : vw / 1500;
 
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isPhone ? 1.5 : 2));
       renderer.setSize(vw, vh);
-      reflTarget.setSize(Math.max(1, Math.floor(vw / 2)), Math.max(1, Math.floor(vh / 2)));
+      reflTarget.setSize(Math.max(1, Math.floor(vw / 3)), Math.max(1, Math.floor(vh / 3)));
 
       camera.aspect = vw / vh;
       camera.updateProjectionMatrix();
@@ -816,14 +819,25 @@ export default function FeaturedProjects() {
       if (!destroyed) setIsReady(true);
     });
 
+    let needsRender = true;
+    const wakeLoop = () => {
+      needsRender = true;
+      if (!destroyed && isSectionVisible && !document.hidden && !animId) {
+        lastTime = performance.now();
+        animId = requestAnimationFrame(animate);
+      }
+    };
+
     controlsRef.current = {
       next: () => {
         soundEngine.playClick();
         pending += isPhone ? 280 : 420;
+        wakeLoop();
       },
       prev: () => {
         soundEngine.playClick();
         pending -= isPhone ? 280 : 420;
+        wakeLoop();
       },
       gotoFilter: (filterName) => {
         soundEngine.playClick();
@@ -837,6 +851,7 @@ export default function FeaturedProjects() {
         if (foundIdx >= 0 && cards[foundIdx]) {
           target = cards[foundIdx].baseX + cards[foundIdx].width / 2 - vw / 2;
           setActiveProject(RIBBON_PROJECTS[foundIdx]);
+          wakeLoop();
         }
       },
     };
@@ -861,6 +876,7 @@ export default function FeaturedProjects() {
       } else {
         target += delta * 1.25;
       }
+      wakeLoop();
     };
 
     const handlePointerDown = (e) => {
@@ -871,6 +887,7 @@ export default function FeaturedProjects() {
       lastMoveTime = performance.now();
       dragDistance = 0;
       canvas.setPointerCapture?.(e.pointerId);
+      wakeLoop();
     };
 
     const handlePointerMove = (e) => {
@@ -887,6 +904,7 @@ export default function FeaturedProjects() {
         target += dx * 1.4;
         lastPointerX = clientX;
         lastMoveTime = performance.now();
+        wakeLoop();
       }
 
       if (!isPhone && !isDragging) {
@@ -898,8 +916,11 @@ export default function FeaturedProjects() {
             foundHover = idx;
           }
         });
-        hoveredCardIndex = foundHover;
-        canvas.style.cursor = foundHover !== -1 ? "pointer" : "grab";
+        if (foundHover !== hoveredCardIndex) {
+          hoveredCardIndex = foundHover;
+          canvas.style.cursor = foundHover !== -1 ? "pointer" : "grab";
+          wakeLoop();
+        }
       }
     };
 
@@ -914,6 +935,7 @@ export default function FeaturedProjects() {
       if (dtPointer < 150) {
         target += deltaX * 0.45;
       }
+      wakeLoop();
 
       if (dragDistance < 6) {
         const rect = canvas.getBoundingClientRect();
@@ -937,31 +959,46 @@ export default function FeaturedProjects() {
     const handleResize = () => {
       if (resizeTimer) clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
-        if (!destroyed) computeLayout();
+        if (!destroyed) {
+          computeLayout();
+          wakeLoop();
+        }
       }, 100);
     };
     window.addEventListener("resize", handleResize);
 
     canvas.addEventListener("wheel", handleWheel, { passive: false });
     canvas.addEventListener("pointerdown", handlePointerDown);
-    window.addEventListener("pointermove", handlePointerMove);
+    window.addEventListener("pointermove", handlePointerMove, { passive: true });
     window.addEventListener("pointerup", handlePointerUp);
     window.addEventListener("pointercancel", handlePointerUp);
 
     const sectionObserver = new IntersectionObserver(
       ([entry]) => {
         isSectionVisible = entry.isIntersecting;
+        if (isSectionVisible) {
+          wakeLoop();
+        } else if (animId) {
+          cancelAnimationFrame(animId);
+          animId = null;
+        }
       },
       { threshold: 0.02 }
     );
     sectionObserver.observe(container);
 
-    const animate = (timestamp) => {
-      if (destroyed) return;
-      if (!isSectionVisible) {
-        animId = requestAnimationFrame(animate);
-        return;
+    const handleVisibility = () => {
+      if (!document.hidden && isSectionVisible) wakeLoop();
+      else if (animId) {
+        cancelAnimationFrame(animId);
+        animId = null;
       }
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
+
+    function animate(timestamp) {
+      animId = null;
+      if (destroyed || !isSectionVisible || document.hidden) return;
 
       const dt = Math.min((timestamp - lastTime) / 1000, 0.05);
       lastTime = timestamp;
@@ -990,9 +1027,16 @@ export default function FeaturedProjects() {
 
       floorMat.uniforms.u_alpha.value = THREE.MathUtils.lerp(floorMat.uniforms.u_alpha.value, 0.9, dt * 1.5);
 
+      let anyAnimating =
+        Math.abs(target - current) > 0.04 ||
+        Math.abs(pending) > 0.04 ||
+        isDragging ||
+        floorMat.uniforms.u_alpha.value < 0.895;
+
       cards.forEach((card, idx) => {
         card.alphaVal = THREE.MathUtils.lerp(card.alphaVal, 1.0, dt * 2.5);
         card.material.uniforms.u_alpha.value = card.alphaVal;
+        if (card.alphaVal < 0.996) anyAnimating = true;
 
         const isHov = hoveredCardIndex === idx;
         const targetHov = isHov ? 1.0 : 0.0;
@@ -1001,6 +1045,7 @@ export default function FeaturedProjects() {
           targetHov,
           isHov ? 1 - Math.exp(-8 * dt) : 1 - Math.exp(-6 * dt)
         );
+        if (Math.abs(card.hoverVal - targetHov) > 0.004) anyAnimating = true;
         card.material.uniforms.u_hover.value = card.hoverVal;
 
         card.material.uniforms.u_sheetW.value = W;
@@ -1026,10 +1071,10 @@ export default function FeaturedProjects() {
       });
 
       frameCount++;
-      if (frameCount % 8 === 0 && loopL > 0) {
+      if ((frameCount % 8 === 0 || !anyAnimating) && loopL > 0) {
         const norm = (((current % loopL) + loopL) % loopL) / loopL;
         const st = Math.min(3, Math.max(0, Math.floor(norm * 4)));
-        setStageIndex(st);
+        setStageIndex((prev) => (prev === st ? prev : st));
 
         let closestDist = Infinity;
         let closestCard = cards[0];
@@ -1049,7 +1094,7 @@ export default function FeaturedProjects() {
       const shouldReflect =
         !isPhone &&
         floorMesh.visible &&
-        (Math.abs(vel) > 0.0005 || isDragging || Math.abs(pending) > 0.01 || frameCount % 3 === 0);
+        (Math.abs(vel) > 0.0005 || isDragging || Math.abs(pending) > 0.01 || needsRender);
       if (shouldReflect) {
         floorMesh.visible = false;
         renderer.setRenderTarget(reflTarget);
@@ -1058,14 +1103,17 @@ export default function FeaturedProjects() {
         renderer.setRenderTarget(null);
         floorMesh.visible = true;
 
-        const reflViewProj = new THREE.Matrix4();
         reflViewProj.multiplyMatrices(reflCamera.projectionMatrix, reflCamera.matrixWorldInverse);
         floorMat.uniforms.u_reflViewProj.value.copy(reflViewProj);
+        needsRender = false;
       }
 
       renderer.render(scene, camera);
-      animId = requestAnimationFrame(animate);
-    };
+
+      if (anyAnimating) {
+        animId = requestAnimationFrame(animate);
+      }
+    }
 
     animId = requestAnimationFrame(animate);
 
@@ -1074,6 +1122,7 @@ export default function FeaturedProjects() {
       if (animId) cancelAnimationFrame(animId);
       if (resizeTimer) clearTimeout(resizeTimer);
       sectionObserver.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibility);
 
       canvas.removeEventListener("wheel", handleWheel);
       canvas.removeEventListener("pointerdown", handlePointerDown);

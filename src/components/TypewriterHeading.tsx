@@ -11,18 +11,18 @@ import {
 } from '../utils/typewriter';
 
 export const TypewriterHeading: React.FC = () => {
+  const [prefersReduced] = useState(() =>
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
   const [phraseIndex, setPhraseIndex] = useState(0);
-  const [displayedText, setDisplayedText] = useState('');
+  const [displayedText, setDisplayedText] = useState(() =>
+    prefersReduced ? HERO_ROTATING_PHRASES[0] : ''
+  );
   const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    // Check if user prefers reduced motion
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-
-    if (prefersReducedMotion) {
-      setDisplayedText(HERO_ROTATING_PHRASES[0]);
+    if (prefersReduced) {
       return;
     }
 
@@ -49,13 +49,15 @@ export const TypewriterHeading: React.FC = () => {
         }, 30);
       } else {
         // Finished deleting: pause then switch to next phrase
-        setIsDeleting(false);
-        setPhraseIndex((prev) => getNextPhraseIndex(prev));
+        timer = setTimeout(() => {
+          setIsDeleting(false);
+          setPhraseIndex((prev) => getNextPhraseIndex(prev));
+        }, 40);
       }
     }
 
     return () => clearTimeout(timer);
-  }, [displayedText, isDeleting, phraseIndex]);
+  }, [displayedText, isDeleting, phraseIndex, prefersReduced]);
 
   return (
     <div className="flex flex-col select-none max-w-lg">

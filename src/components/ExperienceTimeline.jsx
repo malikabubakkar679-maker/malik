@@ -206,7 +206,7 @@ export default function ExperienceTimeline() {
                         {lines.map((lineText, lineIdx) => (
                           <span
                             key={lineIdx}
-                            className="exp-read-line block transition-colors will-change-transform"
+                            className="exp-read-line block"
                           >
                             {lineText}
                           </span>

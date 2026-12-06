@@ -3,16 +3,21 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from "react-route
 import CustomCursor from "./components/CustomCursor";
 import Preloader from "./components/Preloader";
 import Home from "./components/Home";
-import InquiryDrawer from "./components/InquiryDrawer";
 import { useSmoothScroll } from "./hooks/useSmoothScroll";
-import "./styles/index.css";
 
 const ProjectDetail = lazy(() => import("./components/ProjectDetail"));
+const InquiryDrawer = lazy(() => import("./components/InquiryDrawer"));
 
 function AppContent() {
   const [isIntroReady, setIsIntroReady] = useState(false);
   const [isInquiryOpen, setIsInquiryOpen] = useState(false);
+  const [hasMountedInquiry, setHasMountedInquiry] = useState(false);
   const location = useLocation();
+
+  const openInquiry = React.useCallback(() => {
+    setHasMountedInquiry(true);
+    setIsInquiryOpen(true);
+  }, []);
 
   useEffect(() => {
     const cleanUrl = `https://malikabubakkar.vercel.app${location.pathname}`;
@@ -50,7 +55,7 @@ function AppContent() {
           element={
             <Home
               isIntroReady={isIntroReady}
-              onOpenInquiry={() => setIsInquiryOpen(true)}
+              onOpenInquiry={openInquiry}
             />
           }
         />
@@ -67,17 +72,21 @@ function AppContent() {
           element={
             <Home
               isIntroReady={isIntroReady}
-              onOpenInquiry={() => setIsInquiryOpen(true)}
+              onOpenInquiry={openInquiry}
             />
           }
         />
       </Routes>
 
-      {/* Interactive Project Inquiry Drawer */}
-      <InquiryDrawer
-        isOpen={isInquiryOpen}
-        onClose={() => setIsInquiryOpen(false)}
-      />
+      {/* Interactive Project Inquiry Drawer (loaded on demand) */}
+      {hasMountedInquiry && (
+        <Suspense fallback={null}>
+          <InquiryDrawer
+            isOpen={isInquiryOpen}
+            onClose={() => setIsInquiryOpen(false)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

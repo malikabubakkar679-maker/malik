@@ -1,7 +1,8 @@
-// Lightweight PWA Service Worker for Malik Abubakkar Portfolio
-const CACHE_NAME = "malik-portfolio-v1";
+// Lightweight PWA Service Worker for Abubakar Zewar Portfolio
+const CACHE_NAME = "malik-portfolio-v2";
+const STATIC_ASSET_RE = /\/(assets|images|fonts)\//;
 
-self.addEventListener("install", (event) => {
+self.addEventListener("install", () => {
   self.skipWaiting();
 });
 
@@ -20,8 +21,31 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
-  // Let network handle requests with cache fallback
+  const { request } = event;
+  if (request.method !== "GET") return;
+
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  // Cache-first with background revalidation for immutable bundles, fonts & images
+  if (STATIC_ASSET_RE.test(url.pathname)) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then(async (cache) => {
+        const cached = await cache.match(request);
+        const networkPromise = fetch(request)
+          .then((res) => {
+            if (res && res.ok) cache.put(request, res.clone());
+            return res;
+          })
+          .catch(() => cached);
+        return cached || networkPromise;
+      })
+    );
+    return;
+  }
+
+  // Network-first for HTML / API / dynamic routes
   event.respondWith(
-    fetch(event.request).catch(() => caches.match(event.request))
+    fetch(request).catch(() => caches.match(request))
   );
 });

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { X, Sparkles, UserCheck } from "lucide-react";
+import { X, Sparkles } from "lucide-react";
 
 const BG_IMAGE_URL =
   "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260729_022513_486985a2-ac8c-4278-91a8-071dcd9fcaff.png&w=1280&q=85";
@@ -33,8 +33,6 @@ export default function MarcusEditorialHero({
   const navItems = ["Story", "Jobs", "Message"];
   const socialItems = ["Instagram", "TikTok", "YouTube"];
 
-  const displayName =
-    currentNameMode === "marcus" ? "Marcus — Bennet" : "Malik — Abubakkar";
   const brandName = currentNameMode === "marcus" ? "Marcus" : "Malik";
   const portraitSrc = useUserPortrait
     ? USER_CUSTOM_PORTRAIT_URL

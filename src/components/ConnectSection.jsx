@@ -15,7 +15,6 @@ import {
   Cloud,
   Palette,
 } from "lucide-react";
-import confetti from "canvas-confetti";
 import { PERSONAL_INFO } from "../data/portfolioData";
 import { soundEngine } from "../utils/audioUtils";
 import { sendContactEmail } from "../utils/resendEmail";
@@ -95,6 +94,7 @@ export default function ConnectSection() {
       setStatus("success");
       setFormData({ name: "", email: "", budget: "$2k – $8k (Freelance MVP)", message: "" });
       try {
+        const { default: confetti } = await import("canvas-confetti");
         confetti({
           particleCount: 90,
           spread: 75,

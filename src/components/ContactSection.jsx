@@ -4,7 +4,6 @@ import { soundEngine } from "../utils/audioUtils";
 import { sendContactEmail } from "../utils/resendEmail";
 import confetti from "canvas-confetti";
 import {
-  Mail,
   ArrowUpRight,
   Send,
   CheckCircle2,

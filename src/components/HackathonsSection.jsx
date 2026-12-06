@@ -127,8 +127,11 @@ export default function HackathonsSection() {
             <img
               src={current.image}
               alt={`${current.event} showcase`}
+              width="960"
+              height="536"
               className="w-full h-full object-cover"
-              loading="eager"
+              loading="lazy"
+              decoding="async"
             />
             <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#0F172A] text-white font-mono text-[11px] font-bold uppercase tracking-wider shadow-md">
               <Trophy className="w-3.5 h-3.5 text-[#60A5FA]" />
