@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import * as THREE from "three";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { soundEngine } from "../utils/audioUtils";
@@ -384,6 +383,13 @@ export default function FeaturedProjects() {
     if (!container || !canvas) return;
 
     let destroyed = false;
+    let cleanupScene = () => {};
+    let loadObserver;
+
+    const initializeScene = async () => {
+    const THREE = await import("three");
+    if (destroyed) return;
+
     let animId = null;
     let isSectionVisible = true;
     let frameCount = 0;
@@ -1088,6 +1094,39 @@ export default function FeaturedProjects() {
       floorMat.dispose();
       reflTarget.dispose();
       renderer.dispose();
+    };
+    };
+
+    const startScene = () => {
+      if (destroyed) return;
+      loadObserver?.disconnect();
+      initializeScene()
+        .then((cleanup) => {
+          if (!cleanup) return;
+          if (destroyed) cleanup();
+          else cleanupScene = cleanup;
+        })
+        .catch((error) => {
+          console.error("Unable to load the project showcase.", error);
+        });
+    };
+
+    if ("IntersectionObserver" in window) {
+      loadObserver = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) startScene();
+        },
+        { rootMargin: "800px 0px" }
+      );
+      loadObserver.observe(container);
+    } else {
+      startScene();
+    }
+
+    return () => {
+      destroyed = true;
+      loadObserver?.disconnect();
+      cleanupScene();
     };
   }, []);
 

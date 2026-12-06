@@ -319,6 +319,8 @@ export default function CertificationsSection() {
                       src={c.image}
                       alt={c.title}
                       className="w-12 h-12 rounded-lg object-cover shrink-0 border border-black/10"
+                      loading="lazy"
+                      decoding="async"
                     />
                     <div className="min-w-0">
                       <span

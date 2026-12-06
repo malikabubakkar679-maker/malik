@@ -9,7 +9,7 @@ export const PERSONAL_INFO = {
   location: "Islamabad & Peshawar, Pakistan • Serving Clients Globally",
   status: "AVAILABLE FOR FREELANCE, FULL-STACK, AI & CLOUD COMMISSIONS",
   email: "malikabubakkar523@gmail.com",
-  heroImage: "/images/hero-portrait-cutout.png",
+  heroImage: "/images/hero-portrait-cutout.jpg",
   aboutImage: "/images/abubakar-podium.jpg",
   workingImage: "/images/malik-working.webp",
   heroIntro:

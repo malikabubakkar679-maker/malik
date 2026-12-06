@@ -160,7 +160,7 @@ export default function AboutSection() {
                 src={PERSONAL_INFO.aboutImage}
                 alt="Abubakar Zewar (Malik Abubakkar) speaking at tech podium in Islamabad"
                 className="w-full h-full object-cover object-top"
-                loading="eager"
+                loading="lazy"
                 decoding="async"
               />
               <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0F172A]/90 via-[#0F172A]/45 to-transparent pointer-events-none" />

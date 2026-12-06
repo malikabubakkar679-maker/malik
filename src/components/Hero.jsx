@@ -563,7 +563,7 @@ export default function Hero({ onOpenInquiry }) {
           <FourPointStar className="hero-stagger-in absolute top-[18%] right-[14%] w-4.5 h-4.5 text-[#2563EB]/80 z-10 anim-float" />
 
           <img
-            src="/images/hero-portrait-cutout.png"
+            src="/images/hero-portrait-cutout.jpg"
             alt="Abubakar Zewar (Malik Abubakkar) — Software Engineer & AI Developer"
             className="hero-portrait-reveal relative z-20 w-full max-w-[390px] lg:max-w-[500px] xl:max-w-[565px] max-h-[74vh] lg:max-h-[82vh] h-auto object-contain object-bottom pointer-events-none select-none drop-shadow-[0_24px_45px_rgba(15,23,42,0.12)] translate-y-2"
             style={{
@@ -659,8 +659,10 @@ export default function Hero({ onOpenInquiry }) {
             aria-hidden="true"
           />
           <img
-            src="/images/hero-portrait-cutout.png"
+            src="/images/hero-portrait-cutout.jpg"
             alt="Abubakar Zewar Portrait"
+            width="1024"
+            height="1024"
             className="hero-portrait-reveal relative z-20 w-[235px] sm:w-[270px] h-auto object-contain select-none drop-shadow-[0_18px_32px_rgba(15,23,42,0.12)]"
             style={{
               maskImage: "linear-gradient(to bottom, black 82%, transparent 100%)",
@@ -668,6 +670,7 @@ export default function Hero({ onOpenInquiry }) {
             }}
             loading="eager"
             decoding="async"
+            fetchPriority="high"
           />
         </div>
 

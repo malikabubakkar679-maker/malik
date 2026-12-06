@@ -1,19 +1,18 @@
-import React, { useEffect, useState } from "react";
+import React, { lazy, Suspense, useEffect, useState } from "react";
 import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 import CustomCursor from "./components/CustomCursor";
 import Preloader from "./components/Preloader";
 import Home from "./components/Home";
-import ProjectDetail from "./components/ProjectDetail";
 import InquiryDrawer from "./components/InquiryDrawer";
-import AdminPanel from "./components/AdminPanel";
 import { useSmoothScroll } from "./hooks/useSmoothScroll";
 import "./styles/index.css";
+
+const ProjectDetail = lazy(() => import("./components/ProjectDetail"));
 
 function AppContent() {
   const [isIntroReady, setIsIntroReady] = useState(false);
   const [isInquiryOpen, setIsInquiryOpen] = useState(false);
   const location = useLocation();
-  const isAdminRoute = location.pathname.startsWith("/admin");
 
   useEffect(() => {
     const cleanUrl = `https://malikabubakkar.vercel.app${location.pathname}`;
@@ -34,16 +33,15 @@ function AppContent() {
     setIsIntroReady(true);
   }, []);
 
-  // Initialize Lenis smooth scroll; locks when modal is open or disabled on admin
-  useSmoothScroll(isInquiryOpen || isAdminRoute);
+  useSmoothScroll(isInquiryOpen);
 
   return (
     <div className="portfolio-app-root">
       {/* Custom Cursor System */}
       <CustomCursor />
 
-      {/* Cinematic Session-Aware Preloader (Disabled on Admin) */}
-      {!isAdminRoute && <Preloader onComplete={handleIntroComplete} />}
+      {/* Cinematic Session-Aware Preloader */}
+      <Preloader onComplete={handleIntroComplete} />
 
       {/* Route Switcher */}
       <Routes>
@@ -56,8 +54,14 @@ function AppContent() {
             />
           }
         />
-        <Route path="/work/:slug" element={<ProjectDetail />} />
-        <Route path="/admin" element={<AdminPanel />} />
+        <Route
+          path="/work/:slug"
+          element={
+            <Suspense fallback={null}>
+              <ProjectDetail />
+            </Suspense>
+          }
+        />
         <Route
           path="*"
           element={
@@ -70,12 +74,10 @@ function AppContent() {
       </Routes>
 
       {/* Interactive Project Inquiry Drawer */}
-      {!isAdminRoute && (
-        <InquiryDrawer
-          isOpen={isInquiryOpen}
-          onClose={() => setIsInquiryOpen(false)}
-        />
-      )}
+      <InquiryDrawer
+        isOpen={isInquiryOpen}
+        onClose={() => setIsInquiryOpen(false)}
+      />
     </div>
   );
 }
